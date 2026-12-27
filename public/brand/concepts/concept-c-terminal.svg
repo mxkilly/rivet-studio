@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-labelledby="concept-c-title">
+  <title id="concept-c-title">ULX Codes — Concept C: Terminal Window</title>
+  <defs>
+    <radialGradient id="c-aurora-a" cx="890" cy="40" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5B7CFF" stop-opacity="0.24"/>
+      <stop offset="0.55" stop-color="#5B7CFF" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#5B7CFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="c-aurora-b" cx="60" cy="980" r="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5EE7FF" stop-opacity="0.14"/>
+      <stop offset="0.5" stop-color="#5B7CFF" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#5B7CFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="c-aurora-c" cx="940" cy="920" r="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9D6BFF" stop-opacity="0.18"/>
+      <stop offset="0.5" stop-color="#FF5FD2" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#FF5FD2" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="c-grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M50 0H0V50" fill="none" stroke="#E8EEFF" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="c-win-fill" x1="500" y1="230" x2="500" y2="770" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#121724"/>
+      <stop offset="0.5" stop-color="#0C1019"/>
+      <stop offset="1" stop-color="#080A10"/>
+    </linearGradient>
+    <linearGradient id="c-win-rim" x1="150" y1="230" x2="850" y2="770" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5EE7FF" stop-opacity="0.75"/>
+      <stop offset="0.36" stop-color="#5B7CFF" stop-opacity="0.4"/>
+      <stop offset="0.68" stop-color="#9D6BFF" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#FF5FD2" stop-opacity="0.8"/>
+    </linearGradient>
+    <filter id="c-win-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="58"/>
+    </filter>
+    <filter id="c-cursor-glow" x="-140%" y="-50%" width="380%" height="200%">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+  </defs>
+
+  <!-- Obsidian field -->
+  <rect width="1000" height="1000" fill="#07080C"/>
+  <rect width="1000" height="1000" fill="url(#c-aurora-a)"/>
+  <rect width="1000" height="1000" fill="url(#c-aurora-b)"/>
+  <rect width="1000" height="1000" fill="url(#c-aurora-c)"/>
+  <rect width="1000" height="1000" fill="url(#c-grid)"/>
+
+  <!-- Window glow -->
+  <rect x="170" y="250" width="660" height="500" rx="46" fill="#5B7CFF" opacity="0.34" filter="url(#c-win-glow)"/>
+
+  <!-- Terminal window -->
+  <rect x="150" y="230" width="700" height="540" rx="46" fill="url(#c-win-fill)"/>
+  <rect x="151" y="231" width="698" height="538" rx="45" fill="none" stroke="url(#c-win-rim)" stroke-width="2"/>
+  <rect x="152.5" y="232.5" width="695" height="535" rx="43.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1.5"/>
+
+  <!-- Title bar -->
+  <circle cx="198" cy="268" r="9" fill="#FF5FD2"/>
+  <circle cx="232" cy="268" r="9" fill="#9D6BFF"/>
+  <circle cx="266" cy="268" r="9" fill="#5EE7FF"/>
+  <g transform="translate(265.57 -117.31) scale(0.46875)" fill="none" stroke="#9AA3B8" stroke-width="4.6" stroke-linecap="butt" stroke-linejoin="miter" opacity="0.85">
+    <path d="M435.95 830.81 A13.7 13.7 0 1 1 435.95 813.19"/>
+    <circle cx="466.85" cy="822" r="13.7"/>
+    <path d="M494.55 806 V838 M494.55 808.3 H505.55 A13.7 13.7 0 0 1 505.55 835.7 H494.55"/>
+    <path d="M553.25 808.3 H533.25 V835.7 H553.25 M533.25 822 H550.25"/>
+    <path d="M584.5 809.9 A10.5 6.85 0 1 0 577.75 822 A10.5 6.85 0 1 1 571 834.1"/>
+  </g>
+  <line x1="151.5" y1="304" x2="848.5" y2="304" stroke="#E8EEFF" stroke-opacity="0.1" stroke-width="1.5"/>
+
+  <!-- Prompt line: > ULX + cursor -->
+  <path d="M233 503 L267 537 L233 571" fill="none" stroke="#8CEBFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(222.12 305) scale(0.58)" fill="none" stroke="#F3F5FA" stroke-width="56" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M164 280 V392 A100 100 0 0 0 364 392 V280"/>
+    <path d="M406 280 V492 H596"/>
+    <path d="M636 280 L836 520 M836 280 L636 520"/>
+  </g>
+  <rect x="749.24" y="459" width="26" height="156" rx="7" fill="#8CEBFF" opacity="0.6" filter="url(#c-cursor-glow)"/>
+  <rect x="749.24" y="459" width="26" height="156" rx="7" fill="#8CEBFF"/>
+</svg>

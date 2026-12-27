@@ -1,0 +1,470 @@
+/* ==========================================================================
+   Case study — per-project identities (Prismatic Obsidian / dark)
+   Same four identities as the light variants, expressed in glass:
+   tonal panels, inset highlights, one per-project hue glow, and the
+   project's accent reserved for numerals, rules, and selected states.
+     harbor-health  → "Tidal"      deep-teal glass, 20px radii
+     ledgerly       → "Ledger"     emerald hairlines, sharp 10px glass
+     cedar-and-stone→ "Atelier"    warm apricot glass, arch, ember quote
+     northline-ops  → "Console"    amber console tiles, route dashes
+   ========================================================================== */
+
+/* ---------- Shared scaffolding ------------------------------------------ */
+
+html[data-theme="dark"] .case-page {
+  --case-accent: var(--signal-ink);
+  --case-accent-line: rgba(143, 212, 226, 0.28);
+  --case-glow: 0 18px 50px -34px rgba(143, 212, 226, 0.5);
+}
+
+html[data-theme="dark"] .case-page .case-metric__num,
+html[data-theme="dark"] .case-page .case-approach__num,
+html[data-theme="dark"] .case-page .case-spec__stack span {
+  color: var(--case-accent);
+}
+
+html[data-theme="dark"] .case-page .case-built svg {
+  color: var(--case-accent);
+}
+
+html[data-theme="dark"] .case-page .case-facts dt {
+  color: var(--case-accent);
+}
+
+/* ========================================================================
+   01 · Harbor Health — "Tidal"
+   ======================================================================== */
+
+html[data-theme="dark"] .case--harbor-health {
+  --case-accent: #79e4ee;
+  --case-accent-line: rgba(121, 228, 238, 0.28);
+  --case-glow: 0 18px 50px -34px rgba(64, 214, 224, 0.55);
+}
+
+html[data-theme="dark"] .case--harbor-health .case-head {
+  background:
+    radial-gradient(900px 380px at 50% 0%, rgba(121, 228, 238, 0.06), transparent 64%),
+    var(--paper);
+}
+
+/* Facts: frosted chips on the tide band. */
+html[data-theme="dark"] .case--harbor-health .case-facts {
+  gap: 12px;
+}
+
+html[data-theme="dark"] .case--harbor-health .case-facts > div,
+html[data-theme="dark"] .case--harbor-health .case-facts > div:first-child {
+  border: 1px solid rgba(121, 228, 238, 0.2);
+  border-radius: 18px;
+  background: rgba(121, 228, 238, 0.05);
+  box-shadow: var(--panel-inset);
+  backdrop-filter: blur(8px);
+  padding: 14px 18px 16px;
+}
+
+html[data-theme="dark"] .case--harbor-health .case-showcase {
+  background:
+    radial-gradient(940px 440px at 50% -8%, rgba(64, 214, 224, 0.12), transparent 64%),
+    var(--white);
+}
+
+html[data-theme="dark"] .case--harbor-health .case-figure .artifact-frame {
+  border-radius: 24px;
+}
+
+/* Metrics: frosted tide cards. */
+html[data-theme="dark"] .case--harbor-health .case-metrics__grid {
+  gap: 14px;
+  border-top: 0;
+}
+
+html[data-theme="dark"] .case--harbor-health .case-metric,
+html[data-theme="dark"] .case--harbor-health .case-metric:first-child,
+html[data-theme="dark"] .case--harbor-health .case-metric:last-child {
+  border: 1px solid rgba(121, 228, 238, 0.26);
+  border-radius: 20px;
+  background: var(--panel-bg);
+  box-shadow: var(--panel-inset), var(--case-glow);
+  backdrop-filter: blur(10px);
+  padding: 24px clamp(18px, 2.6vw, 32px);
+}
+
+html[data-theme="dark"] .case--harbor-health .case-metric dd {
+  color: var(--case-accent);
+}
+
+/* Approach: frosted panels with a tide-line left bar. */
+html[data-theme="dark"] .case--harbor-health .case-approach {
+  gap: 12px;
+}
+
+html[data-theme="dark"] .case--harbor-health .case-approach__item,
+html[data-theme="dark"] .case--harbor-health .case-approach__item:first-child {
+  border: 1px solid rgba(121, 228, 238, 0.22);
+  border-left: 3px solid var(--case-accent);
+  border-radius: 18px;
+  background: var(--panel-bg);
+  box-shadow: var(--panel-inset);
+  backdrop-filter: blur(10px);
+  padding: 22px clamp(16px, 2.2vw, 28px);
+}
+
+html[data-theme="dark"] .case--harbor-health .case-spec__tags .tag {
+  border-color: rgba(121, 228, 238, 0.3);
+  border-radius: var(--radius-pill);
+  background: rgba(121, 228, 238, 0.06);
+}
+
+/* Quote: carbon with a deep-teal horizon. */
+html[data-theme="dark"] .case--harbor-health .case-quote {
+  background:
+    radial-gradient(760px 380px at 88% 0%, rgba(64, 214, 224, 0.16), transparent 62%),
+    var(--carbon);
+}
+
+html[data-theme="dark"] .case--harbor-health .case-quote__text p::before {
+  content: "\201C";
+  color: var(--case-accent);
+}
+
+html[data-theme="dark"] .case--harbor-health .case-quote .monogram {
+  background:
+    linear-gradient(var(--paper), var(--paper)) padding-box,
+    linear-gradient(135deg, #79e4ee, rgba(121, 228, 238, 0.3)) border-box;
+  color: var(--ink);
+}
+
+/* ========================================================================
+   02 · Ledgerly — "Ledger"
+   ======================================================================== */
+
+html[data-theme="dark"] .case--ledgerly {
+  --case-accent: #6fe3a1;
+  --case-accent-line: rgba(111, 227, 161, 0.28);
+  --case-glow: 0 18px 50px -34px rgba(111, 227, 161, 0.45);
+}
+
+html[data-theme="dark"] .case--ledgerly .case-facts {
+  border-top: 3px double rgba(111, 227, 161, 0.55);
+}
+
+/* Showcase: emerald ledger-grid paper. */
+html[data-theme="dark"] .case--ledgerly .case-showcase {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(111, 227, 161, 0.05) 27px 28px),
+    repeating-linear-gradient(90deg, transparent 0 27px, rgba(111, 227, 161, 0.04) 27px 28px),
+    radial-gradient(900px 400px at 50% 0%, rgba(111, 227, 161, 0.05), transparent 64%),
+    var(--white);
+}
+
+html[data-theme="dark"] .case--ledgerly .case-figure .artifact-frame {
+  border-radius: var(--radius-sm);
+}
+
+/* Metrics: ledger rows — mono label left, emerald figure right. */
+html[data-theme="dark"] .case--ledgerly .case-metrics__grid {
+  border-top: 3px double rgba(111, 227, 161, 0.55);
+}
+
+html[data-theme="dark"] .case--ledgerly .case-metric,
+html[data-theme="dark"] .case--ledgerly .case-metric:first-child,
+html[data-theme="dark"] .case--ledgerly .case-metric:last-child {
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  border-left: 0;
+  border-top: 0;
+  border-bottom: 1px dashed rgba(111, 227, 161, 0.25);
+  padding: 18px 0;
+}
+
+html[data-theme="dark"] .case--ledgerly .case-metric dt {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 14px;
+  max-width: none;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+html[data-theme="dark"] .case--ledgerly .case-metric dd {
+  font-family: var(--font-mono);
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--case-accent);
+}
+
+html[data-theme="dark"] .case--ledgerly .case-built {
+  border-top: 3px double rgba(111, 227, 161, 0.55);
+}
+
+html[data-theme="dark"] .case--ledgerly .case-built li {
+  border-bottom: 1px dashed rgba(111, 227, 161, 0.22);
+}
+
+html[data-theme="dark"] .case--ledgerly .case-spec__tags .tag {
+  border-color: rgba(111, 227, 161, 0.3);
+  border-radius: var(--radius-sm);
+}
+
+/* Quote: glass with an emerald horizon. */
+html[data-theme="dark"] .case--ledgerly .case-quote {
+  background:
+    radial-gradient(760px 380px at 88% 0%, rgba(111, 227, 161, 0.13), transparent 62%),
+    var(--carbon);
+}
+
+html[data-theme="dark"] .case--ledgerly .case-quote__text p::before {
+  content: "\201C";
+  color: var(--case-accent);
+}
+
+html[data-theme="dark"] .case--ledgerly .case-quote .monogram {
+  background:
+    linear-gradient(var(--paper), var(--paper)) padding-box,
+    linear-gradient(135deg, #6fe3a1, rgba(111, 227, 161, 0.3)) border-box;
+  color: var(--ink);
+}
+
+/* ========================================================================
+   03 · Cedar & Stone — "Atelier"
+   ======================================================================== */
+
+html[data-theme="dark"] .case--cedar-and-stone {
+  --case-accent: #ffb37e;
+  --case-accent-line: rgba(255, 179, 126, 0.3);
+  --case-glow: 0 22px 60px -36px rgba(255, 158, 94, 0.5);
+}
+
+html[data-theme="dark"] .case--cedar-and-stone .case-head {
+  background:
+    radial-gradient(900px 380px at 50% 0%, rgba(255, 158, 94, 0.06), transparent 64%),
+    var(--paper);
+}
+
+html[data-theme="dark"] .case--cedar-and-stone .case-head .page-intro__title {
+  font-variation-settings: "wdth" 110;
+  letter-spacing: -0.028em;
+}
+
+html[data-theme="dark"] .case--cedar-and-stone .case-facts {
+  border-top-color: rgba(255, 179, 126, 0.5);
+}
+
+/* Showcase: ember wash and a glowing arch over the storefront. */
+html[data-theme="dark"] .case--cedar-and-stone .case-showcase {
+  background:
+    radial-gradient(940px 460px at 50% -10%, rgba(255, 158, 94, 0.1), transparent 64%),
+    var(--white);
+}
+
+html[data-theme="dark"] .case--cedar-and-stone .case-figure .artifact-frame {
+  border-radius: 120px 120px var(--radius-md) var(--radius-md);
+  box-shadow: 0 34px 90px -54px rgba(255, 158, 94, 0.55);
+}
+
+/* Metrics: warm glass tiles. */
+html[data-theme="dark"] .case--cedar-and-stone .case-metrics__grid {
+  gap: 14px;
+  border-top: 0;
+}
+
+html[data-theme="dark"] .case--cedar-and-stone .case-metric,
+html[data-theme="dark"] .case--cedar-and-stone .case-metric:first-child,
+html[data-theme="dark"] .case--cedar-and-stone .case-metric:last-child {
+  border: 1px solid rgba(255, 179, 126, 0.26);
+  border-radius: 20px;
+  background: var(--panel-bg);
+  box-shadow: var(--panel-inset), var(--case-glow);
+  backdrop-filter: blur(10px);
+  padding: 24px clamp(18px, 2.6vw, 32px);
+}
+
+html[data-theme="dark"] .case--cedar-and-stone .case-metric dd {
+  color: var(--case-accent);
+}
+
+/* Approach: open editorial stack on warm glass panels. */
+html[data-theme="dark"] .case--cedar-and-stone .case-approach {
+  gap: 12px;
+}
+
+html[data-theme="dark"] .case--cedar-and-stone .case-approach__item,
+html[data-theme="dark"] .case--cedar-and-stone .case-approach__item:first-child {
+  border: 1px solid rgba(255, 179, 126, 0.2);
+  border-radius: 20px;
+  background: var(--panel-bg);
+  box-shadow: var(--panel-inset);
+  backdrop-filter: blur(10px);
+  padding: 24px clamp(16px, 2.2vw, 28px);
+}
+
+html[data-theme="dark"] .case--cedar-and-stone .case-approach__item h3 {
+  font-variation-settings: "wdth" 108;
+  letter-spacing: -0.02em;
+}
+
+html[data-theme="dark"] .case--cedar-and-stone .case-spec__tags .tag {
+  border-color: rgba(255, 179, 126, 0.32);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 179, 126, 0.06);
+}
+
+/* Quote: a warm ember-lit panel instead of the cold carbon band. */
+html[data-theme="dark"] .case--cedar-and-stone .case-quote {
+  background:
+    radial-gradient(760px 380px at 88% 0%, rgba(255, 158, 94, 0.14), transparent 62%),
+    radial-gradient(620px 400px at 4% 100%, rgba(140, 69, 35, 0.2), transparent 64%),
+    #120c07;
+}
+
+html[data-theme="dark"] .case--cedar-and-stone .case-quote__text p::before {
+  content: "\201C";
+  color: var(--case-accent);
+}
+
+html[data-theme="dark"] .case--cedar-and-stone .case-quote .monogram {
+  background:
+    linear-gradient(#171009, #171009) padding-box,
+    linear-gradient(135deg, #ffb37e, rgba(255, 179, 126, 0.3)) border-box;
+  color: var(--ink);
+}
+
+@media (max-width: 480px) {
+  html[data-theme="dark"] .case--cedar-and-stone .case-figure .artifact-frame {
+    border-radius: 84px 84px var(--radius-md) var(--radius-md);
+  }
+}
+
+/* ========================================================================
+   04 · Northline Ops — "Field Console"
+   ======================================================================== */
+
+html[data-theme="dark"] .case--northline-ops {
+  --case-accent: #ffc46b;
+  --case-accent-line: rgba(255, 196, 107, 0.3);
+  --case-glow: 0 18px 50px -34px rgba(255, 196, 107, 0.45);
+}
+
+html[data-theme="dark"] .case--northline-ops .case-head {
+  background:
+    radial-gradient(900px 380px at 50% 0%, rgba(255, 196, 107, 0.05), transparent 64%),
+    var(--paper);
+}
+
+/* Facts read as a status bar: each label carries an amber signal dot. */
+html[data-theme="dark"] .case--northline-ops .case-facts dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+html[data-theme="dark"] .case--northline-ops .case-facts dt::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 1px;
+  background: var(--case-accent);
+  box-shadow: 0 0 8px rgba(255, 196, 107, 0.6);
+}
+
+/* Showcase: console grid under an amber wash. */
+html[data-theme="dark"] .case--northline-ops .case-showcase {
+  background:
+    radial-gradient(940px 420px at 50% -8%, rgba(255, 196, 107, 0.08), transparent 62%),
+    repeating-linear-gradient(0deg, transparent 0 31px, rgba(240, 235, 226, 0.03) 31px 32px),
+    repeating-linear-gradient(90deg, transparent 0 31px, rgba(240, 235, 226, 0.03) 31px 32px),
+    var(--white);
+}
+
+html[data-theme="dark"] .case--northline-ops .case-figure .artifact-frame {
+  border-radius: var(--radius-sm);
+}
+
+/* Metrics: console readout tiles. */
+html[data-theme="dark"] .case--northline-ops .case-metrics__grid {
+  gap: 12px;
+  border-top: 0;
+}
+
+html[data-theme="dark"] .case--northline-ops .case-metric,
+html[data-theme="dark"] .case--northline-ops .case-metric:first-child,
+html[data-theme="dark"] .case--northline-ops .case-metric:last-child {
+  border: 1px solid rgba(255, 196, 107, 0.26);
+  border-radius: var(--radius-sm);
+  background: var(--panel-bg);
+  box-shadow: var(--panel-inset), var(--case-glow);
+  backdrop-filter: blur(10px);
+  padding: 20px clamp(16px, 2.4vw, 28px);
+}
+
+html[data-theme="dark"] .case--northline-ops .case-metric dd {
+  color: var(--case-accent);
+}
+
+html[data-theme="dark"] .case--northline-ops .case-metric dt {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Approach: log entries on a dashed amber route line. */
+html[data-theme="dark"] .case--northline-ops .case-approach__item,
+html[data-theme="dark"] .case--northline-ops .case-approach__item:first-child {
+  border-top: 0;
+  border-left: 2px dashed rgba(255, 196, 107, 0.35);
+  padding: 20px 0 22px clamp(14px, 2vw, 22px);
+}
+
+/* Built list: dense three-up grid. */
+html[data-theme="dark"] .case--northline-ops .case-built {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top-color: rgba(255, 196, 107, 0.5);
+}
+
+html[data-theme="dark"] .case--northline-ops .case-spec__tags .tag {
+  border-color: rgba(255, 196, 107, 0.32);
+  border-radius: var(--radius-sm);
+}
+
+/* Quote: carbon with an amber horizon. */
+html[data-theme="dark"] .case--northline-ops .case-quote {
+  background:
+    radial-gradient(760px 380px at 88% 0%, rgba(255, 196, 107, 0.13), transparent 62%),
+    var(--carbon);
+}
+
+html[data-theme="dark"] .case--northline-ops .case-quote__text p::before {
+  content: "\201C";
+  color: var(--case-accent);
+}
+
+html[data-theme="dark"] .case--northline-ops .case-quote__author em {
+  font-family: var(--font-mono);
+  letter-spacing: 0.03em;
+}
+
+html[data-theme="dark"] .case--northline-ops .case-quote .monogram {
+  background:
+    linear-gradient(var(--paper), var(--paper)) padding-box,
+    linear-gradient(135deg, #ffc46b, rgba(255, 196, 107, 0.3)) border-box;
+  color: var(--ink);
+}
+
+@media (max-width: 960px) {
+  html[data-theme="dark"] .case--northline-ops .case-built {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  html[data-theme="dark"] .case--northline-ops .case-built {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

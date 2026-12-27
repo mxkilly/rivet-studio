@@ -1,0 +1,275 @@
+html[data-theme="light"] .services-list-section {
+  border-bottom: 1px solid var(--line);
+}
+
+html[data-theme="light"] .services-list__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 32px;
+  margin-bottom: clamp(28px, 3.6vw, 44px);
+}
+
+html[data-theme="light"] .services-list__title {
+  font-size: clamp(1.6rem, 2.6vw, 2.35rem);
+  font-weight: 800;
+  font-variation-settings: "wdth" 106;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  max-width: 20ch;
+}
+
+html[data-theme="light"] .services-list__bar .mono {
+  padding-bottom: 4px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+/* Included baseline ------------------------------------------------------ */
+
+html[data-theme="light"] .services-included {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  column-gap: clamp(28px, 5vw, 80px);
+  row-gap: 30px;
+  margin-top: clamp(56px, 6.6vw, 96px);
+  padding-top: clamp(36px, 4vw, 56px);
+  border-top: 1px solid var(--ink);
+}
+
+html[data-theme="light"] .services-included__intro .eyebrow {
+  margin-bottom: 18px;
+}
+
+html[data-theme="light"] .services-included__intro h2 {
+  max-width: 13ch;
+  margin-bottom: 16px;
+}
+
+html[data-theme="light"] .services-included__intro > p:last-child {
+  color: var(--muted);
+  line-height: 1.62;
+  max-width: 38ch;
+}
+
+html[data-theme="light"] .services-included__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+
+html[data-theme="light"] .services-included__grid li {
+  padding: 20px 24px 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+html[data-theme="light"] .services-included__grid li:nth-child(even) {
+  padding-left: 24px;
+  padding-right: 0;
+  border-left: 1px solid var(--line);
+}
+
+html[data-theme="light"] .services-included__grid li:nth-last-child(-n + 2) {
+  border-bottom: 0;
+  padding-bottom: 4px;
+}
+
+html[data-theme="light"] .services-included__num {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--signal-ink);
+}
+
+html[data-theme="light"] .services-included__grid h3 {
+  margin-top: 12px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+html[data-theme="light"] .services-included__grid p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Engagement shapes ------------------------------------------------------ */
+
+html[data-theme="light"] .engagement-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+html[data-theme="light"] .engagement {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 26px clamp(20px, 2.6vw, 36px) 32px;
+  border-left: 1px solid var(--line);
+}
+
+html[data-theme="light"] .engagement:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+html[data-theme="light"] .engagement:last-child {
+  padding-right: 0;
+}
+
+html[data-theme="light"] .engagement__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
+}
+
+html[data-theme="light"] .engagement__code {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+html[data-theme="light"] .engagement__length {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+html[data-theme="light"] .engagement__name {
+  margin-top: 30px;
+  font-size: clamp(1.8rem, 2.7vw, 2.4rem);
+  font-weight: 800;
+  font-variation-settings: "wdth" 108;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+html[data-theme="light"] .engagement__best {
+  margin-top: 8px;
+  color: var(--signal);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+html[data-theme="light"] .engagement__text {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.62;
+  max-width: 38ch;
+}
+
+html[data-theme="light"] .engagement__list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  width: 100%;
+}
+
+html[data-theme="light"] .engagement__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+html[data-theme="light"] .engagement__list svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+html[data-theme="light"] .services-help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 32px;
+  margin-top: 28px;
+}
+
+html[data-theme="light"] .services-help p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  max-width: 62ch;
+}
+
+@media (max-width: 1000px) {
+  html[data-theme="light"] .services-included {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-theme="light"] .services-included__intro h2,
+  html[data-theme="light"] .services-included__intro > p:last-child {
+    max-width: 52ch;
+  }
+
+  html[data-theme="light"] .engagement-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-theme="light"] .engagement,
+  html[data-theme="light"] .engagement:first-child,
+  html[data-theme="light"] .engagement:last-child {
+    padding: 26px 0 28px;
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  html[data-theme="light"] .engagement:last-child {
+    border-bottom: 0;
+    padding-bottom: 8px;
+  }
+
+  html[data-theme="light"] .engagement__text {
+    max-width: 58ch;
+  }
+}
+
+@media (max-width: 640px) {
+  html[data-theme="light"] .services-included__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-theme="light"] .services-included__grid li,
+  html[data-theme="light"] .services-included__grid li:nth-child(even) {
+    padding: 18px 0 20px;
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  html[data-theme="light"] .services-included__grid li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+}
+

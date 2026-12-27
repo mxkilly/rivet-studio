@@ -1,0 +1,280 @@
+/* ==========================================================================
+   Studio desk — private admin panel (Build Sheet / light)
+   Flat per DESIGN.md: tinted surfaces, hairlines, no shadows or glass.
+   The desk renders inside the root layout (header + footer intact) and uses
+   the shared .btn classes; everything else is desk-scoped.
+   ========================================================================== */
+
+html[data-theme="light"] .desk {
+  max-width: 960px;
+  margin-inline: auto;
+  padding: clamp(36px, 6vw, 72px) clamp(20px, 4vw, 40px) clamp(72px, 9vw, 110px);
+}
+
+/* ---------- Login ---------- */
+
+html[data-theme="light"] .desk-login {
+  display: grid;
+  place-items: center;
+  min-height: min(72vh, 720px);
+}
+
+html[data-theme="light"] .desk-login__card {
+  width: min(460px, 100%);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  padding: clamp(28px, 4vw, 44px);
+}
+
+html[data-theme="light"] .desk-login__title {
+  margin-top: 10px;
+  font-size: clamp(1.8rem, 3.4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+html[data-theme="light"] .desk-login__form {
+  display: grid;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+html[data-theme="light"] .desk-login__back {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+html[data-theme="light"] .desk-login__back:hover {
+  color: var(--ink);
+}
+
+/* ---------- Dashboard chrome ---------- */
+
+html[data-theme="light"] .desk__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 32px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--ink);
+}
+
+html[data-theme="light"] .desk__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+html[data-theme="light"] .desk__title {
+  margin-top: 8px;
+  font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.032em;
+}
+
+html[data-theme="light"] .desk__note {
+  margin-top: 10px;
+  max-width: 58ch;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+html[data-theme="light"] .desk__head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+html[data-theme="light"] .desk__banner {
+  margin-top: 22px;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--signal);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  padding: 13px 16px;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+html[data-theme="light"] .desk__banner--error {
+  border-left-color: #b3261e;
+  background: #fdf3f2;
+  color: #7c1d18;
+}
+
+html[data-theme="light"] .desk-login .desk__banner {
+  margin-top: 18px;
+}
+
+/* ---------- Sections ---------- */
+
+html[data-theme="light"] .desk__section {
+  margin-top: clamp(24px, 4vw, 38px);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  padding: clamp(20px, 3vw, 30px);
+}
+
+html[data-theme="light"] .desk__section-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+html[data-theme="light"] .desk__section-meta {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+html[data-theme="light"] .desk__form {
+  margin-top: 18px;
+}
+
+html[data-theme="light"] .desk__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+
+html[data-theme="light"] .desk__pair {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 12px;
+}
+
+html[data-theme="light"] .desk__field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+html[data-theme="light"] .desk__field > span {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+html[data-theme="light"] .desk__field input,
+html[data-theme="light"] .desk__field textarea {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  padding: 10px 12px;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+html[data-theme="light"] .desk__field textarea {
+  resize: vertical;
+}
+
+html[data-theme="light"] .desk__field input:focus-visible,
+html[data-theme="light"] .desk__field textarea:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 1px;
+  border-color: var(--signal);
+}
+
+html[data-theme="light"] .desk__field--wide {
+  grid-column: 1 / -1;
+}
+
+html[data-theme="light"] .desk__fieldset {
+  margin: 0;
+  padding: 18px 0 4px;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+html[data-theme="light"] .desk__fieldset:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+
+html[data-theme="light"] .desk__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  padding: 0;
+  font-size: 0.975rem;
+  font-weight: 700;
+}
+
+html[data-theme="light"] .desk__legend-meta {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+html[data-theme="light"] .desk__fieldset .desk__grid {
+  margin-top: 14px;
+}
+
+html[data-theme="light"] .desk__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+html[data-theme="light"] .desk__footnote {
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.03em;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  html[data-theme="light"] .desk__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-theme="light"] .desk__pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-theme="light"] .desk__head-actions {
+    width: 100%;
+  }
+
+  html[data-theme="light"] .desk__actions .btn {
+    width: 100%;
+  }
+}

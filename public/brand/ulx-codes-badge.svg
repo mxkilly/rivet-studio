@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="ulx-codes-badge-title">
+  <title id="ulx-codes-badge-title">ULX Codes</title>
+  <defs>
+    <linearGradient id="ulxc-prism" x1="8" y1="8" x2="504" y2="504" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5EE7FF"/>
+      <stop offset="0.36" stop-color="#5B7CFF"/>
+      <stop offset="0.68" stop-color="#9D6BFF"/>
+      <stop offset="1" stop-color="#FF5FD2"/>
+    </linearGradient>
+    <linearGradient id="ulxc-plate" x1="256" y1="18" x2="256" y2="494" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#161C2C"/>
+      <stop offset="0.5" stop-color="#0D111B"/>
+      <stop offset="1" stop-color="#090B12"/>
+    </linearGradient>
+    <radialGradient id="ulxc-plate-glow" cx="256" cy="280" r="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5EE7FF" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#5EE7FF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="ulxc-slash-glow" x="-80%" y="-30%" width="260%" height="160%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <!-- Prism tile emblem -->
+  <g>
+    <rect x="8" y="8" width="496" height="496" rx="118" fill="url(#ulxc-prism)"/>
+    <rect x="18" y="18" width="476" height="476" rx="108" fill="url(#ulxc-plate)"/>
+    <rect x="18" y="18" width="476" height="476" rx="108" fill="url(#ulxc-plate-glow)"/>
+    <rect x="19.5" y="19.5" width="473" height="473" rx="106.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1.5"/>
+
+    <!-- code glyph: </> -->
+    <path d="M186 174 L116 256 L186 338 M326 174 L396 256 L326 338" fill="none" stroke="#F3F5FA" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M236 342 L276 168" fill="none" stroke="#8CEBFF" stroke-width="30" stroke-linecap="round" opacity="0.55" filter="url(#ulxc-slash-glow)"/>
+    <path d="M236 342 L276 168" fill="none" stroke="#8CEBFF" stroke-width="30" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,186 @@
+# Rivet Studio
+
+A complete, production-minded marketing site for **Rivet Studio** — a fictional digital studio offering website design, software engineering, e-commerce, mobile apps, and AI automation.
+
+The site ships in **two themes** with a header toggle — **light by default**, persisted in `localStorage`, applied before first paint (no flash):
+
+- **“The Build Sheet”** (light, default) — paper canvas, black ink, a single vermillion accent, hairline rules, broadsheet-scale type, and a carbon command bar.
+- **“Prismatic Obsidian”** (dark) — obsidian canvas, ice-cyan accent, prismatic gradients, pill controls, and a spectral aperture hero.
+
+No stock photography, no generated images — every visual on the site, including the four product interfaces in the case studies, is drawn in HTML, CSS, and SVG.
+
+> **Sample content notice.** Rivet Studio, its team, clients, metrics, quotes, and prices are sample launch content for this concept. Everything lives in `lib/` so it can be replaced in one place. The privacy note and terms are template documents — have a lawyer review them before relying on them.
+
+## Stack
+
+- **Next.js 16** (App Router, React 19, TypeScript, Turbopack build)
+- **Plain CSS** — every stylesheet exists twice under `styles/light/` and `styles/dark/`, scoped to `html[data-theme="light"]` / `html[data-theme="dark"]` and imported side by side at each usage site. No Tailwind, no CSS-in-JS.
+- **Self-hosted variable fonts** — Archivo (wdth 62–125, wght 100–900) and Geist Mono, subsets in `app/fonts/`.
+- **lucide-react** icons.
+- **Playwright + axe-core** for the automated visual, interaction, and accessibility QA suite.
+
+## Quick start
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+```
+
+Production build:
+
+```bash
+npm run build
+npm run start
+```
+
+Checks:
+
+```bash
+npm run typecheck  # tsc --noEmit
+npm run lint       # eslint .
+npm run qa         # builds, starts next on :4317, runs scripts/qa.mjs
+node scripts/qa.mjs  # run QA only against an existing build (or QA_BASE_URL)
+```
+
+The QA suite writes full-page screenshots (1440 / 390 / 360 px) and `report.json` to `qa-artifacts/` (gitignored). It needs a Chromium binary for Playwright:
+
+```bash
+npx playwright install chromium
+```
+
+## Deployment (Vercel)
+
+The project is a standard Next.js app and deploys to [Vercel](https://vercel.com) with zero configuration — push the repo, import it, and Vercel detects the framework automatically.
+
+1. **Import the repository** at vercel.com/new (or `vercel` from the CLI). Framework preset: **Next.js**. Build command `next build`, output default — nothing to change.
+2. **Environment variables** — add these under Project → Settings → Environment Variables (Production, Preview, Development as needed):
+
+   | Variable | Required | Notes |
+   | --- | --- | --- |
+   | `NEXT_PUBLIC_SITE_URL` | Yes | Your production origin, e.g. `https://rivet.studio`. Used for canonical URLs, Open Graph, JSON-LD, sitemap, robots. |
+   | `RESEND_API_KEY` | Optional | Enables real email delivery of project briefs. |
+   | `CONTACT_TO_EMAIL` | Optional | Recipient inbox (comma-separated allowed). Required with `RESEND_API_KEY`. |
+   | `CONTACT_FROM_EMAIL` | Optional | Verified Resend sender. |
+   | `CONTACT_WEBHOOK_URL` | Optional | Alternative to Resend: any endpoint accepting POST JSON. |
+
+   Without a delivery provider the contact form runs in honest **demo mode** (saves the brief, says so, shows the reference ID).
+3. **Filesystem notes** — Vercel mounts the project read-only; only `/tmp` is writable. The contact route already falls back to a temp-dir brief log, so nothing breaks. The in-memory rate limit is per-instance (best-effort); swap in Upstash/Redis if you need it globally.
+4. **Custom domain** — add it under Project → Settings → Domains, then update `NEXT_PUBLIC_SITE_URL` to match so metadata and canonical URLs are correct.
+5. **Security headers** are set in `next.config.ts` (`headers()`) and apply on Vercel automatically.
+
+Local production checks before deploying:
+
+```bash
+npm run build
+npm run start        # or: node node_modules/next/dist/bin/next start
+node scripts/qa.mjs  # QA against http://127.0.0.1:4317 or QA_BASE_URL
+```
+
+## Environment variables
+
+Copy `.env.example` to `.env.local` and adjust as needed.
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Public origin used for canonical URLs, Open Graph, JSON-LD, sitemap, robots. Defaults to `https://rivet.studio`. |
+| `RESEND_API_KEY` | Optional. Resend API key for real email delivery of project briefs. |
+| `CONTACT_TO_EMAIL` | Recipient inbox (comma-separated allowed). Required with `RESEND_API_KEY`. |
+| `CONTACT_FROM_EMAIL` | Verified Resend sender, e.g. `Rivet Studio <briefs@rivet.studio>`. |
+| `CONTACT_WEBHOOK_URL` | Optional alternative: any endpoint that accepts a POST JSON payload. |
+
+### How the contact form behaves
+
+1. **Validation** is shared between the browser and the server (`lib/contact-schema.ts`).
+2. **`POST /api/contact`** (`app/api/contact/route.ts`) validates the payload, silently absorbs honeypot spam, applies a simple in-memory rate limit (6 accepted briefs per 10 minutes per address), and saves accepted briefs to `.data/inquiries.json` — or, on read-only serverless filesystems like Vercel, to a temp-dir log.
+3. **Delivery**:
+   - With `RESEND_API_KEY` + `CONTACT_TO_EMAIL`, briefs are emailed via Resend.
+   - Otherwise, with `CONTACT_WEBHOOK_URL`, briefs are POSTed as JSON (`event: "contact.inquiry"`, `id`, `receivedAt`, `inquiry`, `text`).
+   - If a provider is configured but fails, the brief is still logged and the UI says **“Saved — but not delivered”** with a direct email fallback.
+   - With neither configured, the form runs in **demo mode**: it says plainly that the brief was saved locally and **not delivered to an inbox**, shows the reference ID, and gives `hello@rivet.studio` as the real way to reach a person.
+
+The in-memory rate limiter and the brief log are intentionally simple. The log falls back to `os.tmpdir()` when the project directory is read-only (serverless), so briefs are never silently dropped — but temp logs are per-instance and ephemeral. On serverless or multi-instance hosting, replace the rate limiter and log with a durable store (Upstash, Redis, a database) and a transactional email provider.
+
+## Routes
+
+| Route | What it covers |
+| --- | --- |
+| `/` | Hero, **Build Sheet live estimator**, studio facts, client strip, services accordion, featured work, operating standards (carbon band), process, pricing summary, FAQ, CTA. |
+| `/services` | Six services in detail, shared baseline, engagement shapes, FAQ. Supports deep links like `/services#ai-automation`. |
+| `/work` | Filterable case-study index (`?focus=web-apps`, `e-commerce`, `ai-automation`). |
+| `/work/[slug]` | Four case studies with code-native product artifacts, metrics, challenge, approach, scope, stack, quote, next case. |
+| `/process` | Four-phase tabbed explorer with fictional artifacts for each phase, operating rules, team, toolkit, FAQ. |
+| `/pricing` | Three engagements, 12-row comparison table, price factors, payment terms, FAQ. Deep-linkable `/pricing#sprint`, `#project`, `#partner`. |
+| `/contact` | Project brief with client + server validation, focus management, honest success states. `?type=website\|web-app\|ecommerce\|automation\|mobile\|not-sure` preselects the service server-side. |
+| `/privacy`, `/terms` | Plain-English sample legal pages with sticky section navigation. |
+| `/api/contact` | `POST` only (GET returns 405). |
+| `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, `/og.png` | Generated metadata routes and static brand assets. |
+| 404 | Friendly not-found page with HTTP 404 status and wayfinding links. |
+
+## Project layout
+
+```
+app/
+  layout.tsx           metadata, fonts, theme init, skip link, header/footer, Organization JSON-LD
+  page.tsx + styles/   homepage
+  services/ work/ process/ pricing/ contact/ privacy/ terms/
+  work/[slug]/         case study template
+  api/contact/route.ts contact endpoint
+  sitemap.ts robots.ts manifest.ts not-found.tsx icon.svg apple-icon.png
+components/
+  SiteHeader / SiteFooter / CtaBand / FaqSection / PageIntro / Reveal
+  BuildSheet / ServiceAccordion / ProcessExplorer / ContactForm
+  ThemeToggle          light/dark switch (localStorage + no-flash init)
+  Logo                 dual mark: Build Sheet (light) + Prismatic (dark)
+  ProjectRow + artifacts/ (Harbor Health, Ledgerly, Cedar & Stone, Northline Ops)
+styles/
+  light/               "The Build Sheet" — scoped to html[data-theme="light"]
+  dark/                "Prismatic Obsidian" — scoped to html[data-theme="dark"]
+lib/
+  site.ts build-sheets.ts services.ts projects.ts process.ts
+  pricing.ts faqs.ts testimonials.ts artifacts.ts schema.ts contact-schema.ts fonts.ts
+scripts/
+  qa.mjs               Playwright + axe QA sweep and interaction tests
+  generate-assets.mjs  regenerates og.png and app icons
+public/
+  og.png icon-192.png icon-512.png
+DESIGN.md              locked direction, reference notes, tokens, decision ledger
+```
+
+## Design system summary
+
+Two themes share one markup tree; every rule is scoped under `html[data-theme="light"]` or `html[data-theme="dark"]`.
+
+**Light — “The Build Sheet” (default):**
+
+- **Surfaces:** paper `#F4F3EE`, white, carbon `#151513`, signal `#D93A10` (`#FF6A3B` for text/actions on carbon), success `#1F7A4A` / `#6FE3A1`.
+- **Shape:** flat. 4px control radius, 6px panel radius, pill only for status. No drop shadows, no gradients, no glass.
+- **Type:** Archivo display at weight 800 / width 106–114 for headlines; Geist Mono uppercase for labels and annotations; 16–18px body copy capped near 65ch.
+
+**Dark — “Prismatic Obsidian”:**
+
+- **Surfaces:** obsidian `#07080C`, ice-cyan signal `#8CEBFF`, prismatic cyan→violet→magenta gradients, glassy carbon panels.
+- **Shape:** 10px control / 20px panel / 28px card radii, pill buttons, soft glows and drop shadows.
+
+**Shared:**
+
+- **Motion:** purposeful, short, state-driven. Scroll reveals are armed only for content below the fold and disabled entirely under `prefers-reduced-motion`. No `transition: all`.
+- **Artifacts:** the four product UIs are built from semantic HTML + CSS + inline SVG inside a `role="img"` frame with an accessible label. They use `container-type: inline-size` and `font-size: calc(100cqw / 64)`, so the entire mock scales like an image while staying sharp at any width.
+
+More background, reference synthesis, and the decision ledger are in [`DESIGN.md`](./DESIGN.md).
+
+## Accessibility & QA
+
+- Every page has one `<h1>`, a skip link, labeled landmarks, visible focus rings, and a logical heading order.
+- Tabs (Build Sheet, Process explorer) and the service accordion implement the WAI-ARIA patterns with arrow/Home/End keyboard support. The mobile menu uses a native `<dialog>` with Escape, backdrop, focus containment, and scroll lock.
+- The contact form uses `noValidate` with custom accessible validation: error summary, `aria-invalid`, `aria-describedby`, inline messages, focus on the first invalid field, a polite success state, and reduced-motion-safe loading.
+- `scripts/qa.mjs` sweeps every route at 1440 / 390 / 360 px, checks console errors, HTTP status, H1 count, overflow, artifact scaling, internal links and hash targets, runs axe-core (WCAG 2.0/2.1/2.2 A/AA + best practices) on every route, and exercises the interactive flows end to end including the contact API.
+
+## Regenerating brand images
+
+`og.png`, `icon-192.png`, `icon-512.png`, and `app/apple-icon.png` were rendered from HTML using Playwright:
+
+```bash
+node scripts/generate-assets.mjs
+```
+
+Edit the templates in that script to change the card copy or layout.

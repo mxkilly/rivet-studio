@@ -1,0 +1,166 @@
+/* ==========================================================================
+   Systems / advantage section — Prismatic Obsidian (dark)
+   Rounded glass panels with inset highlight; ice-cyan marks the recommended path.
+   ========================================================================== */
+
+html[data-theme="dark"] .systems__compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+
+html[data-theme="dark"] .systems__compare-card {
+  position: relative;
+  padding: clamp(22px, 2.6vw, 34px);
+  background: var(--panel-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--panel-inset);
+  backdrop-filter: blur(10px);
+}
+
+html[data-theme="dark"] .systems__compare-card--old {
+  background: linear-gradient(180deg, rgba(14, 17, 24, 0.6), rgba(7, 8, 12, 0.85));
+  border-color: var(--carbon-line);
+}
+
+/* The recommended path gets an ice-cyan rim and a faint spectrum wash. */
+html[data-theme="dark"] .systems__compare-card--new {
+  border-color: rgba(143, 212, 226, 0.4);
+  box-shadow:
+    var(--panel-inset),
+    0 0 0 1px rgba(143, 212, 226, 0.12),
+    0 18px 50px -30px rgba(143, 212, 226, 0.5);
+}
+
+html[data-theme="dark"] .systems__compare-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+html[data-theme="dark"] .systems__compare-card--new .systems__compare-label {
+  color: var(--signal-ink);
+}
+
+html[data-theme="dark"] .systems__compare-label::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: var(--line-strong);
+}
+
+html[data-theme="dark"] .systems__compare-card--new .systems__compare-label::before {
+  background: var(--signal);
+  box-shadow: 0 0 10px rgba(143, 212, 226, 0.7);
+}
+
+html[data-theme="dark"] .systems__compare-headline {
+  font-size: clamp(1.2rem, 1.7vw, 1.55rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" 104;
+  line-height: 1.18;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+  margin-bottom: 10px;
+  text-wrap: balance;
+}
+
+html[data-theme="dark"] .systems__compare-text {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  max-width: 46ch;
+}
+
+/* Capability cards -------------------------------------------------------- */
+
+html[data-theme="dark"] .systems__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 22px);
+}
+
+html[data-theme="dark"] .systems__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding: clamp(22px, 2.4vw, 30px);
+  background: var(--panel-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--panel-inset);
+  backdrop-filter: blur(10px);
+  transition:
+    border-color var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+
+html[data-theme="dark"] .systems__card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+html[data-theme="dark"] .systems__card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border: 1px solid rgba(143, 212, 226, 0.28);
+  border-radius: var(--radius-sm);
+  background: var(--signal-soft);
+  color: var(--signal-ink);
+  margin-bottom: 18px;
+}
+
+html[data-theme="dark"] .systems__card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" 104;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+html[data-theme="dark"] .systems__card-text {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.62;
+}
+
+html[data-theme="dark"] .systems__card-tag {
+  margin-top: auto;
+  padding-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+/* Responsive -------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  html[data-theme="dark"] .systems__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-theme="dark"] .systems__compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

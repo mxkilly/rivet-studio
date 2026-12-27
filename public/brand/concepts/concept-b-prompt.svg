@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-labelledby="concept-b-title">
+  <title id="concept-b-title">ULX Codes — Concept B: Prism Wordmark</title>
+  <defs>
+    <radialGradient id="b-aurora-a" cx="890" cy="30" r="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9D6BFF" stop-opacity="0.26"/>
+      <stop offset="0.5" stop-color="#5B7CFF" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#5B7CFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="b-aurora-b" cx="70" cy="980" r="820" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5EE7FF" stop-opacity="0.16"/>
+      <stop offset="0.5" stop-color="#5B7CFF" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#5B7CFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="b-halo" cx="500" cy="430" r="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5EE7FF" stop-opacity="0.12"/>
+      <stop offset="0.6" stop-color="#5B7CFF" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#5B7CFF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="b-grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M50 0H0V50" fill="none" stroke="#E8EEFF" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="b-prism-x" x1="636" y1="280" x2="836" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5EE7FF"/>
+      <stop offset="0.4" stop-color="#5B7CFF"/>
+      <stop offset="0.72" stop-color="#9D6BFF"/>
+      <stop offset="1" stop-color="#FF5FD2"/>
+    </linearGradient>
+    <linearGradient id="b-prism-rule" x1="250" y1="600" x2="750" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5EE7FF" stop-opacity="0"/>
+      <stop offset="0.14" stop-color="#5EE7FF" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#9D6BFF" stop-opacity="0.9"/>
+      <stop offset="0.86" stop-color="#FF5FD2" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#FF5FD2" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="b-cursor-glow" x="-140%" y="-60%" width="380%" height="220%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <!-- Obsidian field -->
+  <rect width="1000" height="1000" fill="#07080C"/>
+  <rect width="1000" height="1000" fill="url(#b-aurora-a)"/>
+  <rect width="1000" height="1000" fill="url(#b-aurora-b)"/>
+  <rect width="1000" height="1000" fill="url(#b-grid)"/>
+  <rect width="1000" height="1000" fill="url(#b-halo)"/>
+
+  <!-- Monumental ULX wordmark -->
+  <g fill="none" stroke-width="56" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M164 280 V392 A100 100 0 0 0 364 392 V280" stroke="#F3F5FA"/>
+    <path d="M406 280 V492 H596" stroke="#F3F5FA"/>
+    <path d="M636 280 L836 520 M836 280 L636 520" stroke="url(#b-prism-x)"/>
+  </g>
+
+  <!-- Prismatic hairline -->
+  <line x1="250" y1="600" x2="750" y2="600" stroke="url(#b-prism-rule)" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Terminal prompt: > CODES + cursor -->
+  <g transform="translate(0 0)">
+    <path d="M333 668 L357 692 L333 716" fill="none" stroke="#8CEBFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(-182.5 -438.25) scale(1.375)" fill="none" stroke="#F3F5FA" stroke-width="4.6" stroke-linecap="butt" stroke-linejoin="miter">
+      <path d="M435.95 830.81 A13.7 13.7 0 1 1 435.95 813.19"/>
+      <circle cx="466.85" cy="822" r="13.7"/>
+      <path d="M494.55 806 V838 M494.55 808.3 H505.55 A13.7 13.7 0 0 1 505.55 835.7 H494.55"/>
+      <path d="M553.25 808.3 H533.25 V835.7 H553.25 M533.25 822 H550.25"/>
+      <path d="M584.5 809.9 A10.5 6.85 0 1 0 577.75 822 A10.5 6.85 0 1 1 571 834.1"/>
+    </g>
+    <rect x="649.5" y="666" width="22" height="52" rx="6" fill="#8CEBFF" opacity="0.6" filter="url(#b-cursor-glow)"/>
+    <rect x="649.5" y="666" width="22" height="52" rx="6" fill="#8CEBFF"/>
+  </g>
+</svg>

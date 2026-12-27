@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Systems / advantage section — Build Sheet (light)
+   Flat, ink-bordered, shadow-free. Signal-orange marks the recommended path.
+   ========================================================================== */
+
+html[data-theme="light"] .systems__compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line-strong);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+
+html[data-theme="light"] .systems__compare-card {
+  position: relative;
+  padding: clamp(22px, 2.6vw, 34px);
+  background: var(--white);
+}
+
+html[data-theme="light"] .systems__compare-card--old {
+  background: var(--paper);
+}
+
+/* The recommended path gets a signal rule and a brighter surface. */
+html[data-theme="light"] .systems__compare-card--new {
+  background: var(--white);
+  box-shadow: inset 3px 0 0 var(--signal);
+}
+
+html[data-theme="light"] .systems__compare-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+html[data-theme="light"] .systems__compare-card--new .systems__compare-label {
+  color: var(--signal-ink);
+}
+
+html[data-theme="light"] .systems__compare-label::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: var(--line-strong);
+}
+
+html[data-theme="light"] .systems__compare-card--new .systems__compare-label::before {
+  background: var(--signal);
+}
+
+html[data-theme="light"] .systems__compare-headline {
+  font-size: clamp(1.2rem, 1.7vw, 1.55rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" 104;
+  line-height: 1.18;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+  margin-bottom: 10px;
+  text-wrap: balance;
+}
+
+html[data-theme="light"] .systems__compare-text {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  max-width: 46ch;
+}
+
+/* Capability cards -------------------------------------------------------- */
+
+html[data-theme="light"] .systems__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 22px);
+}
+
+html[data-theme="light"] .systems__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding: clamp(22px, 2.4vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  transition:
+    border-color var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out);
+}
+
+html[data-theme="light"] .systems__card:hover {
+  border-color: var(--ink);
+}
+
+html[data-theme="light"] .systems__card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+html[data-theme="light"] .systems__card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" 104;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+html[data-theme="light"] .systems__card-text {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.62;
+}
+
+html[data-theme="light"] .systems__card-tag {
+  margin-top: auto;
+  padding-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+/* Responsive -------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  html[data-theme="light"] .systems__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-theme="light"] .systems__compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-theme="light"] .systems__compare-card--new {
+    box-shadow: inset 0 3px 0 var(--signal);
+  }
+}

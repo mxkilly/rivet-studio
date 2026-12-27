@@ -1,0 +1,367 @@
+html[data-theme="light"] .project-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: clamp(26px, 4.6vw, 68px);
+  align-items: center;
+  padding-block: clamp(28px, 3.8vw, 52px);
+  border-top: 1px solid var(--ink);
+}
+
+html[data-theme="light"] .project-row + .project-row {
+  border-top-color: var(--line);
+}
+
+html[data-theme="light"] .project-row--reverse .project-row__artifact {
+  order: 2;
+}
+
+html[data-theme="light"] .project-row--reverse .project-row__copy {
+  order: 1;
+}
+
+html[data-theme="light"] .project-row__artifact {
+  min-width: 0;
+}
+
+html[data-theme="light"] .project-row__artifact .artifact-frame {
+  transition:
+    border-color var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+
+html[data-theme="light"] .project-row:hover .artifact-frame {
+  border-color: var(--signal);
+  transform: translateY(-3px);
+}
+
+html[data-theme="light"] .project-row__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+html[data-theme="light"] .project-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  width: 100%;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+html[data-theme="light"] .project-row__meta span:first-child {
+  color: var(--ink);
+}
+
+html[data-theme="light"] .project-row__title {
+  margin-top: 20px;
+  font-size: clamp(1.65rem, 2.65vw, 2.5rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" 106;
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+}
+
+html[data-theme="light"] .project-row__link {
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+html[data-theme="light"] .project-row__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+html[data-theme="light"] .project-row__link:focus-visible {
+  outline: none;
+}
+
+html[data-theme="light"] .project-row__link:focus-visible::after {
+  outline: 2px solid var(--signal);
+  outline-offset: 5px;
+  border-radius: var(--radius-sm);
+}
+
+html[data-theme="light"] .project-row:hover .project-row__link {
+  color: var(--signal);
+}
+
+html[data-theme="light"] .project-row__summary {
+  margin-top: 16px;
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: 1.015rem;
+  line-height: 1.62;
+}
+
+html[data-theme="light"] .project-row__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 18px;
+  width: 100%;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+html[data-theme="light"] .project-row__metrics div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  min-width: 0;
+}
+
+html[data-theme="light"] .project-row__metrics dt {
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+html[data-theme="light"] .project-row__metrics dd {
+  font-size: clamp(1.3rem, 1.9vw, 1.7rem);
+  font-weight: 800;
+  font-variation-settings: "wdth" 106;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+html[data-theme="light"] .project-row__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 20px;
+}
+
+html[data-theme="light"] .project-row__cta {
+  margin-top: 26px;
+  font-size: 0.9rem;
+}
+
+html[data-theme="light"] .project-row:hover .project-row__cta {
+  color: var(--signal);
+  border-color: var(--signal);
+}
+
+html[data-theme="light"] .project-row:hover .project-row__cta svg {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 980px) {
+  html[data-theme="light"] .project-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 28px;
+    padding-block: 28px 40px;
+  }
+
+  html[data-theme="light"] .project-row--reverse .project-row__artifact,
+  html[data-theme="light"] .project-row--reverse .project-row__copy {
+    order: initial;
+  }
+
+  html[data-theme="light"] .project-row__copy {
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 520px) {
+  html[data-theme="light"] .project-row__metrics {
+    gap: 12px 10px;
+  }
+
+  html[data-theme="light"] .project-row__metrics dd {
+    font-size: 1.28rem;
+  }
+
+  html[data-theme="light"] .project-row__tags li:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Per-project identities on work rows (home + /work index)
+   ProjectRow carries .case--{slug}; the token blocks in case-variants.css
+   (imported by ProjectRow) supply --case-* per project, so each row echoes
+   the identity of its case study: Tidal chips, Ledger double rules, Atelier
+   arches, Console readouts. Light stays flat per DESIGN.md: tints and
+   hairlines only, no shadows or glass.
+   ========================================================================== */
+
+/* ---------- 01 · Harbor Health — "Tidal" ---------- */
+
+html[data-theme="light"] .project-row.case--harbor-health .project-row__meta span:first-child {
+  color: var(--case-accent-ink);
+}
+
+html[data-theme="light"] .project-row.case--harbor-health .project-row__artifact .artifact-frame {
+  border-radius: 22px;
+}
+
+html[data-theme="light"] .project-row.case--harbor-health:hover .artifact-frame {
+  border-color: var(--case-accent);
+}
+
+html[data-theme="light"] .project-row.case--harbor-health .project-row__metrics dd {
+  color: var(--case-accent-ink);
+}
+
+html[data-theme="light"] .project-row.case--harbor-health .project-row__tags .tag {
+  border-color: var(--case-accent-line);
+  border-radius: var(--radius-pill);
+  background: var(--case-accent-soft);
+}
+
+html[data-theme="light"] .project-row.case--harbor-health:hover .project-row__cta {
+  color: var(--case-accent-ink);
+  border-color: var(--case-accent-ink);
+}
+
+/* ---------- 02 · Ledgerly — "Ledger" ---------- */
+
+html[data-theme="light"] .work-list .project-row.case--ledgerly,
+html[data-theme="light"] .home-work .project-row.case--ledgerly {
+  border-top: 3px double var(--case-accent);
+}
+
+html[data-theme="light"] .project-row.case--ledgerly .project-row__artifact .artifact-frame {
+  border-radius: var(--case-radius);
+}
+
+html[data-theme="light"] .project-row.case--ledgerly:hover .artifact-frame {
+  border-color: var(--case-accent);
+}
+
+html[data-theme="light"] .project-row.case--ledgerly .project-row__metrics {
+  border-top: 3px double var(--case-accent-line);
+}
+
+html[data-theme="light"] .project-row.case--ledgerly .project-row__metrics dt {
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+html[data-theme="light"] .project-row.case--ledgerly .project-row__metrics dd {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--case-accent-ink);
+}
+
+html[data-theme="light"] .project-row.case--ledgerly .project-row__tags .tag {
+  border-color: var(--case-accent-line);
+  border-radius: var(--case-radius);
+}
+
+html[data-theme="light"] .project-row.case--ledgerly:hover .project-row__cta {
+  color: var(--case-accent-ink);
+  border-color: var(--case-accent-ink);
+}
+
+/* ---------- 03 · Cedar & Stone — "Atelier" ---------- */
+
+html[data-theme="light"] .project-row.case--cedar-and-stone .project-row__artifact .artifact-frame {
+  border-radius: 96px 96px var(--radius-md) var(--radius-md);
+}
+
+html[data-theme="light"] .project-row.case--cedar-and-stone:hover .artifact-frame {
+  border-color: var(--case-accent);
+}
+
+html[data-theme="light"] .project-row.case--cedar-and-stone .project-row__metrics dd {
+  color: var(--case-accent-ink);
+}
+
+html[data-theme="light"] .project-row.case--cedar-and-stone .project-row__metrics dt {
+  border-top: 1px solid var(--case-accent-line);
+  padding-top: 10px;
+}
+
+html[data-theme="light"] .project-row.case--cedar-and-stone .project-row__tags .tag {
+  border-color: var(--case-accent-line);
+  border-radius: var(--radius-pill);
+  background: var(--case-accent-soft);
+}
+
+html[data-theme="light"] .project-row.case--cedar-and-stone:hover .project-row__cta {
+  color: var(--case-accent-ink);
+  border-color: var(--case-accent-ink);
+}
+
+@media (max-width: 520px) {
+  html[data-theme="light"] .project-row.case--cedar-and-stone .project-row__artifact .artifact-frame {
+    border-radius: 72px 72px var(--radius-md) var(--radius-md);
+  }
+}
+
+/* ---------- 04 · Northline Ops — "Field Console" ---------- */
+
+html[data-theme="light"] .project-row.case--northline-ops .project-row__meta span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+html[data-theme="light"] .project-row.case--northline-ops .project-row__meta span:first-child::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 1px;
+  background: var(--case-accent);
+}
+
+html[data-theme="light"] .project-row.case--northline-ops .project-row__artifact .artifact-frame {
+  border-radius: var(--case-radius);
+}
+
+html[data-theme="light"] .project-row.case--northline-ops:hover .artifact-frame {
+  border-color: var(--case-accent);
+}
+
+html[data-theme="light"] .project-row.case--northline-ops .project-row__metrics div {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--case-radius);
+  background: var(--white);
+  padding: 14px 16px;
+}
+
+html[data-theme="light"] .project-row.case--northline-ops .project-row__metrics dt {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+html[data-theme="light"] .project-row.case--northline-ops .project-row__metrics dd {
+  color: var(--case-accent-ink);
+}
+
+html[data-theme="light"] .project-row.case--northline-ops .project-row__tags .tag {
+  border-color: var(--case-accent-line);
+  border-radius: var(--case-radius);
+}
+
+html[data-theme="light"] .project-row.case--northline-ops:hover .project-row__cta {
+  color: var(--case-accent-ink);
+  border-color: var(--case-accent-ink);
+}
+
+@media (max-width: 520px) {
+  html[data-theme="light"] .project-row.case--northline-ops .project-row__metrics div {
+    padding: 10px 12px;
+  }
+}
+

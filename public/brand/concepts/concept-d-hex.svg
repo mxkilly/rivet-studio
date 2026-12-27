@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-labelledby="concept-d-title">
+  <title id="concept-d-title">ULX Codes — Concept D: Hex Badge</title>
+  <defs>
+    <pattern id="d-grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M50 0H0V50" fill="none" stroke="#11110F" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Paper field -->
+  <rect width="1000" height="1000" fill="#F4F3EE"/>
+  <rect width="1000" height="1000" fill="url(#d-grid)"/>
+
+  <g transform="translate(0 34)">
+    <!-- Vermillion offset hexagon (print offset) -->
+    <polygon points="500,150 716.5,275 716.5,525 500,650 283.5,525 283.5,275" transform="translate(18 18)" fill="#EA4A1C"/>
+
+    <!-- Ink hexagon -->
+    <polygon points="500,150 716.5,275 716.5,525 500,650 283.5,525 283.5,275" fill="#11110F"/>
+    <polygon points="500,175 694.86,287.5 694.86,512.5 500,625 305.14,512.5 305.14,287.5" fill="none" stroke="#F4F3EE" stroke-opacity="0.22" stroke-width="2"/>
+
+    <!-- ULX monogram inside the hexagon -->
+    <g transform="translate(260 208) scale(0.48)" fill="none" stroke-width="56" stroke-linecap="butt" stroke-linejoin="miter">
+      <path d="M164 280 V392 A100 100 0 0 0 364 392 V280" stroke="#F4F3EE"/>
+      <path d="M406 280 V492 H596" stroke="#F4F3EE"/>
+      <path d="M636 280 L836 520 M836 280 L636 520" stroke="#EA4A1C"/>
+    </g>
+
+    <!-- CODES mono label + vermillion cursor -->
+    <g transform="translate(-14.5 -66)">
+      <g fill="none" stroke="#11110F" stroke-width="4.6" stroke-linecap="butt" stroke-linejoin="miter">
+        <path d="M435.95 830.81 A13.7 13.7 0 1 1 435.95 813.19"/>
+        <circle cx="466.85" cy="822" r="13.7"/>
+        <path d="M494.55 806 V838 M494.55 808.3 H505.55 A13.7 13.7 0 0 1 505.55 835.7 H494.55"/>
+        <path d="M553.25 808.3 H533.25 V835.7 H553.25 M533.25 822 H550.25"/>
+        <path d="M584.5 809.9 A10.5 6.85 0 1 0 577.75 822 A10.5 6.85 0 1 1 571 834.1"/>
+      </g>
+      <rect x="606.55" y="806" width="13" height="32" rx="2.5" fill="#EA4A1C"/>
+    </g>
+  </g>
+</svg>
