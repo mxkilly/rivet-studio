@@ -9,16 +9,26 @@
 //
 // The panel lives at a non-guessable path (ADMIN_PATH) on purpose — /admin
 // is the first thing every scanner tries.
+//
+// Protection (phase 1):
+//   • Failed login attempts are counted in a sliding 15-minute window.
+//   • After 5 failures the desk locks out for 15 minutes.
+//   • The session cookie is httpOnly, sameSite=strict, secure in production.
 // ==========================================================================
 
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 
-export const ADMIN_PATH = "/desk-7k4m9x";
+export const ADMIN_PATH = "/ulxcodesadmin";
 export const ADMIN_COOKIE = "rivet_desk_session";
 
 const SESSION_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
+const FAILURE_MAX = 5;
+const FAILURE_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
+const LOCKOUT_MS = 15 * 60 * 1000; // 15 minutes
 
 const encoder = new TextEncoder();
+
+const failures = new Map<string, { count: number; firstAt: number }>();
 
 function getSecret(): string {
   return process.env.ADMIN_SESSION_SECRET ?? "rivet-desk-dev-secret-change-before-production";
@@ -40,6 +50,45 @@ function safeEqual(a: string, b: string): boolean {
     diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
   }
   return diff === 0;
+}
+
+async function clientKey(): Promise<string> {
+  const store = await headers();
+  const forwarded = store.get("x-forwarded-for") ?? "";
+  const ip = forwarded.split(",")[0]?.trim() || store.get("x-real-ip") || "unknown";
+  return `desk:${ip}`;
+}
+
+function now(): number {
+  return Date.now();
+}
+
+export async function recordFailure(): Promise<void> {
+  const key = await clientKey();
+  const entry = failures.get(key);
+  const t = now();
+  if (!entry || t - entry.firstAt > FAILURE_WINDOW_MS) {
+    failures.set(key, { count: 1, firstAt: t });
+    return;
+  }
+  entry.count += 1;
+}
+
+export async function clearFailures(): Promise<void> {
+  failures.delete(await clientKey());
+}
+
+export async function isLockedOut(): Promise<{ locked: boolean; retryAfterMs: number }> {
+  const entry = failures.get(await clientKey());
+  if (!entry) return { locked: false, retryAfterMs: 0 };
+  const t = now();
+  if (entry.count < FAILURE_MAX) return { locked: false, retryAfterMs: 0 };
+  if (t - entry.firstAt > FAILURE_WINDOW_MS + LOCKOUT_MS) {
+    failures.delete(await clientKey());
+    return { locked: false, retryAfterMs: 0 };
+  }
+  const retryAfterMs = entry.firstAt + FAILURE_WINDOW_MS + LOCKOUT_MS - t;
+  return { locked: retryAfterMs > 0, retryAfterMs: Math.max(0, retryAfterMs) };
 }
 
 export function checkPassword(input: string): boolean {
@@ -83,7 +132,7 @@ export async function createAdminSession(): Promise<void> {
   const store = await cookies();
   store.set(ADMIN_COOKIE, await createSessionToken(), {
     httpOnly: true,
-    sameSite: "lax",
+    sameSite: "strict",
     secure: process.env.NODE_ENV === "production",
     path: "/",
     maxAge: SESSION_MAX_AGE_MS / 1000,
@@ -94,7 +143,7 @@ export async function clearAdminSession(): Promise<void> {
   const store = await cookies();
   store.set(ADMIN_COOKIE, "", {
     httpOnly: true,
-    sameSite: "lax",
+    sameSite: "strict",
     secure: process.env.NODE_ENV === "production",
     path: "/",
     maxAge: 0,

@@ -1,5 +1,5 @@
-import "../../styles/light/legal.css";
-import "../../styles/dark/legal.css";
+import "@/styles/light/legal.css";
+import "@/styles/dark/legal.css";
 
 import type { Metadata } from "next";
 import Link from "next/link";

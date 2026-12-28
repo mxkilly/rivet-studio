@@ -1,5 +1,5 @@
-import "../../../styles/light/industries.css";
-import "../../../styles/dark/industries.css";
+import "@/styles/light/industries.css";
+import "@/styles/dark/industries.css";
 
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -13,7 +13,7 @@ import { PageIntro } from "@/components/PageIntro";
 import { ProjectArtifact } from "@/components/artifacts/ProjectArtifact";
 import { Reveal } from "@/components/Reveal";
 import { getIndustry, industries } from "@/lib/industries";
-import { getProject } from "@/lib/projects";
+import { getContent, getWork } from "@/lib/content";
 import { ogImage, twitterImage } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
 
@@ -61,7 +61,8 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
     notFound();
   }
 
-  const proof = getProject(industry.proofSlug);
+  const content = await getContent();
+  const proof = getWork(content, industry.proofSlug);
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",

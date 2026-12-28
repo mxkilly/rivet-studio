@@ -7,6 +7,7 @@ const crews = [
     progress: 62,
     status: "On site",
     tone: "green",
+    jobs: 14,
   },
   {
     id: "Crew 07",
@@ -16,6 +17,7 @@ const crews = [
     progress: 35,
     status: "En route",
     tone: "blue",
+    jobs: 12,
   },
   {
     id: "Crew 19",
@@ -25,6 +27,7 @@ const crews = [
     progress: 80,
     status: "On site",
     tone: "green",
+    jobs: 16,
   },
   {
     id: "Crew 23",
@@ -34,6 +37,17 @@ const crews = [
     progress: 20,
     status: "Delayed",
     tone: "amber",
+    jobs: 8,
+  },
+  {
+    id: "Crew 31",
+    lead: "Renee T. + 2",
+    route: "Route E · 7 stops",
+    next: "310 Oak St · 10:40",
+    progress: 90,
+    status: "On site",
+    tone: "green",
+    jobs: 11,
   },
 ];
 
@@ -132,6 +146,22 @@ export function NorthlineMock() {
           <span className="nl-nav-label nl-nav-label--second">Billing</span>
           <span className="nl-nav-item">Invoices</span>
           <span className="nl-nav-item">Clients</span>
+          <span className="nl-nav-item">Fleet</span>
+        </div>
+
+        <div className="nl-metrics">
+          <div className="nl-stat">
+            <strong>320</strong>
+            <span>Crews onboarded</span>
+          </div>
+          <div className="nl-stat">
+            <strong>96.4%</strong>
+            <span>On-time arrival</span>
+          </div>
+          <div className="nl-stat">
+            <strong>6.2 hrs</strong>
+            <span>Saved per dispatcher</span>
+          </div>
         </div>
 
         <div className="nl-user">
@@ -148,6 +178,9 @@ export function NorthlineMock() {
           <div>
             <span className="nl-crumb">Operations / Dispatch</span>
             <h3>Tuesday board</h3>
+            <p className="nl-top-sub">
+              142 jobs today · 87 complete · 3 need attention.
+            </p>
           </div>
           <div className="nl-top-right">
             <span className="nl-live">
@@ -182,7 +215,6 @@ export function NorthlineMock() {
               <h4>Routes in motion</h4>
               <span className="nl-link">All 42 crews →</span>
             </div>
-
             <ul>
               {crews.map((crew) => (
                 <li key={crew.id} className="nl-crew">
@@ -196,6 +228,9 @@ export function NorthlineMock() {
                   <div className="nl-crew-mid">
                     <span>{crew.route}</span>
                     <span>Next: {crew.next}</span>
+                  </div>
+                  <div className="nl-crew-bottom">
+                    <span>{crew.jobs} jobs today</span>
                   </div>
                   <div className="nl-progress">
                     <i style={{ width: `${crew.progress}%` }} />
@@ -224,6 +259,33 @@ export function NorthlineMock() {
                 <span>From today&apos;s photos and field notes. Ready for review.</span>
               </div>
               <span className="nl-btn nl-btn--ghost">Review</span>
+            </section>
+
+            <section className="nl-alerts">
+              <div className="nl-panel-head">
+                <h4>Exceptions</h4>
+                <span className="nl-link">View all →</span>
+              </div>
+              <ul className="nl-alert-list">
+                <li className="nl-alert-row nl-alert-row--warn">
+                  <span className="nl-alert-time">10:42</span>
+                  <span className="nl-alert-text">
+                    <strong>Crew 23</strong> — access blocked at 77 Quarry Ln. Client notified.
+                  </span>
+                </li>
+                <li className="nl-alert-row nl-alert-row--info">
+                  <span className="nl-alert-time">09:18</span>
+                  <span className="nl-alert-text">
+                    <strong>Crew 07</strong> — running 12 min behind on Route C.
+                  </span>
+                </li>
+                <li className="nl-alert-row nl-alert-row--ok">
+                  <span className="nl-alert-time">08:50</span>
+                  <span className="nl-alert-text">
+                    <strong>Crew 12</strong> — job complete at 1240 Elm St. Proof uploaded.
+                  </span>
+                </li>
+              </ul>
             </section>
           </div>
         </div>

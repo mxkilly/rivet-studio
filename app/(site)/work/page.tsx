@@ -1,5 +1,5 @@
-import "../../styles/light/work.css";
-import "../../styles/dark/work.css";
+import "@/styles/light/work.css";
+import "@/styles/dark/work.css";
 
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -8,8 +8,9 @@ import { CtaBand } from "@/components/CtaBand";
 import { PageIntro } from "@/components/PageIntro";
 import { ProjectRow } from "@/components/ProjectRow";
 import { Reveal } from "@/components/Reveal";
+import { getContent, getWorks } from "@/lib/content";
 import { ogImage } from "@/lib/metadata";
-import { categoryFilters, projects } from "@/lib/projects";
+import { categoryFilters } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "Selected work",
@@ -38,17 +39,19 @@ function resolveFocus(value: string | string[] | undefined) {
 export default async function WorkPage({ searchParams }: WorkPageProps) {
   const params = await searchParams;
   const focus = resolveFocus(params.focus);
-  const filtered = focus === "all" ? projects : projects.filter((project) => project.categories.includes(focus as never));
+  const content = await getContent();
+  const works = getWorks(content);
+  const filtered = focus === "all" ? works : works.filter((project) => project.categories.includes(focus as never));
 
   const countFor = (value: string) =>
-    value === "all" ? projects.length : projects.filter((project) => project.categories.includes(value as never)).length;
+    value === "all" ? works.length : works.filter((project) => project.categories.includes(value as never)).length;
 
   return (
     <>
       <PageIntro
         eyebrow="Selected work"
         crumbs={[{ label: "Home", href: "/" }, { label: "Work" }]}
-        meta="04 case studies · 2025–2026"
+        meta={`${String(works.length).padStart(2, "0")} case studies · 2025–2026`}
         title={
           <>
             Proof, in working
@@ -86,7 +89,7 @@ export default async function WorkPage({ searchParams }: WorkPageProps) {
               })}
             </ul>
             <p className="work-filter__status" aria-live="polite">
-              Showing {String(filtered.length).padStart(2, "0")} of {String(projects.length).padStart(2, "0")} builds
+              Showing {String(filtered.length).padStart(2, "0")} of {String(works.length).padStart(2, "0")} builds
             </p>
           </nav>
 

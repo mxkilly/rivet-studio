@@ -14,6 +14,53 @@ html[data-theme="light"] .contact-layout {
   align-items: start;
 }
 
+html[data-theme="light"] .contact-form-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+html[data-theme="light"] .contact-trust {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+html[data-theme="light"] .contact-trust__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 18px 12px;
+  text-align: center;
+  border-right: 1px solid var(--line);
+}
+
+html[data-theme="light"] .contact-trust__item:last-child {
+  border-right: none;
+}
+
+html[data-theme="light"] .contact-trust__num {
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-variation-settings: "wdth" 106;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+html[data-theme="light"] .contact-trust__label {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 html[data-theme="light"] .contact-aside {
   position: sticky;
   top: calc(var(--header-h) + 26px);
@@ -155,6 +202,12 @@ html[data-theme="light"] .contact-next li span:not(.contact-next__num) {
   line-height: 1.58;
 }
 
+html[data-theme="light"] .contact-aside__card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
 html[data-theme="light"] .contact-aside__note {
   padding-left: 14px;
   border-left: 2px solid var(--signal);
@@ -235,6 +288,10 @@ html[data-theme="light"] .contact-strip__meta {
     row-gap: 44px;
   }
 
+  html[data-theme="light"] .contact-form-wrap {
+    gap: 20px;
+  }
+
   html[data-theme="light"] .contact-aside {
     position: static;
     display: grid;
@@ -254,8 +311,7 @@ html[data-theme="light"] .contact-strip__meta {
     order: 3;
   }
 
-  html[data-theme="light"] .contact-aside__note,
-  html[data-theme="light"] .contact-aside__links {
+  html[data-theme="light"] .contact-aside__card {
     grid-column: 1 / -1;
   }
 }

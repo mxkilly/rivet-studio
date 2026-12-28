@@ -1,5 +1,5 @@
-import "../../styles/light/industries.css";
-import "../../styles/dark/industries.css";
+import "@/styles/light/industries.css";
+import "@/styles/dark/industries.css";
 
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -8,7 +8,7 @@ import { ArrowUpRight } from "lucide-react";
 import { CtaBand } from "@/components/CtaBand";
 import { PageIntro } from "@/components/PageIntro";
 import { Reveal } from "@/components/Reveal";
-import { getProject } from "@/lib/projects";
+import { getContent, getWork } from "@/lib/content";
 import { industries } from "@/lib/industries";
 import { ogImage } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
@@ -27,7 +27,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function IndustriesPage() {
+export default async function IndustriesPage() {
+  const content = await getContent();
+
   return (
     <>
       <PageIntro
@@ -56,7 +58,7 @@ export default function IndustriesPage() {
         <div className="container">
           <ul className="industry-grid">
             {industries.map((industry, index) => {
-              const proof = getProject(industry.proofSlug);
+              const proof = getWork(content, industry.proofSlug);
               return (
                 <Reveal as="li" key={industry.slug} className="industry-grid__item" delay={index * 60}>
                   <Link href={`/industries/${industry.slug}`} className="industry-card">

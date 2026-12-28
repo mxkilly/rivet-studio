@@ -1,5 +1,5 @@
-import "../../styles/light/process.css";
-import "../../styles/dark/process.css";
+import "@/styles/light/process.css";
+import "@/styles/dark/process.css";
 
 import type { Metadata } from "next";
 import Link from "next/link";

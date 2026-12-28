@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { projects } from "@/lib/projects";
+import { getContent, getWorks } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
 
 const lastModified = new Date("2026-12-22T00:00:00.000Z");
@@ -18,7 +18,8 @@ const staticPages: { path: string; changeFrequency: ChangeFrequency; priority: n
   { path: "/terms", changeFrequency: "yearly", priority: 0.2 },
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const content = await getContent();
   const staticRoutes: MetadataRoute.Sitemap = staticPages.map(({ path, changeFrequency, priority }) => ({
     url: `${siteConfig.url}${path === "/" ? "" : path}`,
     lastModified,
@@ -26,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority,
   }));
 
-  const caseStudies: MetadataRoute.Sitemap = projects.map((project) => ({
+  const caseStudies: MetadataRoute.Sitemap = getWorks(content).map((project) => ({
     url: `${siteConfig.url}/work/${project.slug}`,
     lastModified,
     changeFrequency: "monthly",

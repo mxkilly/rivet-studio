@@ -1,9 +1,9 @@
-import "../../../styles/light/work.css";
-import "../../../styles/dark/work.css";
-import "../../../styles/light/case-study.css";
-import "../../../styles/dark/case-study.css";
-import "../../../styles/light/case-variants.css";
-import "../../../styles/dark/case-variants.css";
+import "@/styles/light/work.css";
+import "@/styles/dark/work.css";
+import "@/styles/light/case-study.css";
+import "@/styles/dark/case-study.css";
+import "@/styles/light/case-variants.css";
+import "@/styles/dark/case-variants.css";
 
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -15,21 +15,23 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageIntro } from "@/components/PageIntro";
 import { ProjectArtifact } from "@/components/artifacts/ProjectArtifact";
 import { Reveal } from "@/components/Reveal";
+import { getContent, getWork, getWorks } from "@/lib/content";
 import { ogImage, twitterImage } from "@/lib/metadata";
-import { getProject, projects } from "@/lib/projects";
 import { siteConfig } from "@/lib/site";
 
 type CasePageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+export async function generateStaticParams() {
+  const content = await getContent();
+  return getWorks(content).map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({ params }: CasePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProject(slug);
+  const content = await getContent();
+  const project = getWork(content, slug);
 
   if (!project) {
     return { title: "Case study not found" };
@@ -57,14 +59,16 @@ export async function generateMetadata({ params }: CasePageProps): Promise<Metad
 
 export default async function CaseStudyPage({ params }: CasePageProps) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const content = await getContent();
+  const project = getWork(content, slug);
 
   if (!project) {
     notFound();
   }
 
-  const currentIndex = projects.findIndex((item) => item.slug === project.slug);
-  const nextProject = projects[(currentIndex + 1) % projects.length];
+  const works = getWorks(content);
+  const currentIndex = works.findIndex((item) => item.slug === project.slug);
+  const nextProject = works[(currentIndex + 1) % works.length];
 
   const caseSchema = {
     "@context": "https://schema.org",
@@ -89,7 +93,7 @@ export default async function CaseStudyPage({ params }: CasePageProps) {
             { label: "Work", href: "/work" },
             { label: project.client },
           ]}
-          meta={`Case ${project.index} / 04 · ${project.categoryLabels.join(" · ")}`}
+          meta={`Case ${project.index} / ${String(works.length).padStart(2, "0")} · ${project.categoryLabels.join(" · ")}`}
           title={project.title}
           lead={project.summary}
         >

@@ -11,7 +11,7 @@ export type Project = {
   year: string;
   timeline: string;
   featured: boolean;
-  categories: ProjectCategory[];
+  categories: string[];
   categoryLabels: string[];
   title: string;
   metaTitle: string;
@@ -426,10 +426,3 @@ export const projects: Project[] = [
   },
 ];
 
-export function getProject(slug: string): Project | undefined {
-  return projects.find((project) => project.slug === slug);
-}
-
-export function getFeaturedProjects(): Project[] {
-  return projects.filter((project) => project.featured);
-}

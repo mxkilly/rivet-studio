@@ -8,7 +8,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
-import { ThemeToggle } from "./ThemeToggle";
 import { mainNav, serviceNav, siteConfig } from "@/lib/site";
 
 function isActive(pathname: string, href: string) {
@@ -97,7 +96,6 @@ export function SiteHeader({ availability, slots, location, responseTime }: Site
             </nav>
 
             <div className="site-header__actions">
-              <ThemeToggle />
               <button
                 ref={menuButtonRef}
                 type="button"
@@ -119,7 +117,6 @@ export function SiteHeader({ availability, slots, location, responseTime }: Site
           <div className="mobile-menu__top">
             <Logo variant="light" />
             <div className="mobile-menu__top-actions">
-              <ThemeToggle onDark />
               <button type="button" className="mobile-menu__close" onClick={closeMenu}>
                 <span>Close</span>
                 <X size={20} aria-hidden="true" strokeWidth={1.8} />

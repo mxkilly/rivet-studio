@@ -1,5 +1,5 @@
-import "../../styles/light/contact.css";
-import "../../styles/dark/contact.css";
+import "@/styles/light/contact.css";
+import "@/styles/dark/contact.css";
 
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -69,7 +69,23 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
       <section className="section section--white contact-page" aria-label="Project brief and contact details">
         <div className="container contact-layout">
-          <ContactForm defaultService={defaultService} />
+          <div className="contact-form-wrap">
+            <ContactForm defaultService={defaultService} />
+            <div className="contact-trust" aria-label="Why work with us">
+              <div className="contact-trust__item">
+                <span className="contact-trust__num">12+</span>
+                <span className="contact-trust__label">Years building</span>
+              </div>
+              <div className="contact-trust__item">
+                <span className="contact-trust__num">40+</span>
+                <span className="contact-trust__label">Projects shipped</span>
+              </div>
+              <div className="contact-trust__item">
+                <span className="contact-trust__num">1 day</span>
+                <span className="contact-trust__label">Reply time</span>
+              </div>
+            </div>
+          </div>
 
           <aside className="contact-aside" aria-label="Other ways to reach us">
             <div className="contact-direct on-dark theme-carbon">
@@ -122,20 +138,22 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               </ol>
             </div>
 
-            <p className="contact-aside__note">
-              No sales sequence, no discovery-call maze. If we&apos;re not the right fit, we&apos;ll say so in the
-              first reply and point you somewhere better.
-            </p>
+            <div className="contact-aside__card">
+              <p className="contact-aside__note">
+                No sales sequence, no discovery-call maze. If we&apos;re not the right fit, we&apos;ll say so in the
+                first reply and point you somewhere better.
+              </p>
 
-            <div className="contact-aside__links">
-              <Link href="/pricing" className="text-link">
-                See pricing first
-                <ArrowUpRight size={15} aria-hidden="true" strokeWidth={2} />
-              </Link>
-              <Link href="/work" className="text-link">
-                Read the case studies
-                <ArrowUpRight size={15} aria-hidden="true" strokeWidth={2} />
-              </Link>
+              <div className="contact-aside__links">
+                <Link href="/pricing" className="text-link">
+                  See pricing first
+                  <ArrowUpRight size={15} aria-hidden="true" strokeWidth={2} />
+                </Link>
+                <Link href="/work" className="text-link">
+                  Read the case studies
+                  <ArrowUpRight size={15} aria-hidden="true" strokeWidth={2} />
+                </Link>
+              </div>
             </div>
           </aside>
         </div>

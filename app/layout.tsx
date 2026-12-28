@@ -2,13 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "../styles/light/globals.css";
 import "../styles/dark/globals.css";
 
-import { BackToTop } from "@/components/BackToTop";
-import { JsonLd } from "@/components/JsonLd";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
-import { getContent } from "@/lib/content";
 import { archivo, geistMono } from "@/lib/fonts";
-import { organizationSchema } from "@/lib/schema";
 import { siteConfig } from "@/lib/site";
 
 const defaultTitle = "Rivet Studio by ULX LINK — Websites & software, built to hold.";
@@ -85,9 +79,10 @@ export const viewport: Viewport = {
 
 const themeInitScript = `(function(){var theme="light";try{if(window.localStorage.getItem("rivet-theme")==="dark"){theme="dark";}}catch(e){}var root=document.documentElement;root.dataset.theme=theme;root.style.colorScheme=theme;var updateMeta=function(){var meta=document.querySelector('meta[name="theme-color"]');if(meta){meta.setAttribute("content",theme==="dark"?"#07080C":"#F4F3EE");}};updateMeta();if(!document.querySelector('meta[name="theme-color"]')){document.addEventListener("DOMContentLoaded",updateMeta,{once:true});}})();`;
 
-export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const content = await getContent();
-
+// Root layout is intentionally a thin shell: fonts, theme bootstrap, and the
+// document element. The public site chrome lives in app/(site)/layout.tsx and
+// the admin renders chrome-free, so neither inherits the other's header/footer.
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
@@ -98,23 +93,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body>
-        <a className="skip-link" href="#main">
-          Skip to content
-        </a>
-        <SiteHeader
-          availability={content.availability.booking}
-          slots={content.availability.slots}
-          location={content.availability.location}
-          responseTime={content.availability.responseTime}
-        />
-        <main id="main" tabIndex={-1}>
-          {children}
-        </main>
-        <SiteFooter />
-        <BackToTop />
-        <JsonLd data={organizationSchema} />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

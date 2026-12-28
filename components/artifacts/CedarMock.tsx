@@ -13,7 +13,7 @@ function ChairArt() {
         <path d="M38 122H382M38 186H382M38 250H382M124 58V312M210 58V312M296 58V312" />
       </g>
       <text x="56" y="84" fill="#9B917D" fontFamily="ui-monospace, monospace" fontSize="9" letterSpacing="1.4">
-        ALDER / 01
+        ALDER / 03
       </text>
       <ellipse cx="214" cy="288" rx="128" ry="14" fill="#D8CEBB" />
 
@@ -40,7 +40,7 @@ function ChairArt() {
       <path d="M128 224C176 240 262 238 314 210" stroke="#C79A6B" strokeWidth="3.5" strokeLinecap="round" opacity="0.7" />
       <path d="M166 286L288 284" stroke="#B08454" strokeWidth="5" strokeLinecap="round" opacity="0.85" />
 
-      {/* Cushion button details */}
+      {/* Cushion buttons */}
       <circle cx="186" cy="146" r="3.5" fill="#495A40" />
       <circle cx="222" cy="142" r="3.5" fill="#495A40" />
       <circle cx="206" cy="118" r="3.5" fill="#495A40" />
@@ -58,6 +58,12 @@ const swatches = [
   { name: "Ochre wool", color: "#C3974A", active: false },
   { name: "Slate linen", color: "#6E7B84", active: false },
   { name: "Clay weave", color: "#B0705A", active: false },
+];
+
+const reviews = [
+  { author: "E. Rollins", rating: 5, text: "The best chair we own. Ages beautifully." },
+  { author: "T. Moreau", rating: 5, text: "Shipped fast, assembly was minutes, feels heirloom-quality." },
+  { author: "L. Park", rating: 4, text: "Gorgeous in person. Lead time was worth the wait." },
 ];
 
 export function CedarMock() {
@@ -167,6 +173,21 @@ export function CedarMock() {
               <span>White-glove delivery</span>
               <span>10-year frame warranty</span>
               <span>30-day home trial</span>
+            </div>
+
+            <div className="cd-reviews">
+              <span className="cd-section-head">What owners say</span>
+              <ul className="cd-review-list">
+                {reviews.map((review) => (
+                  <li key={review.author} className="cd-review">
+                    <span className="cd-review-author">
+                      <strong>{review.author}</strong>
+                      <span className="cd-review-rating">{Array(review.rating).fill("★").join("")}</span>
+                    </span>
+                    <p>{review.text}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>

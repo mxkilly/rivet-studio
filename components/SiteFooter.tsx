@@ -4,6 +4,7 @@ import "../styles/dark/site-footer.css";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 import { getContent } from "@/lib/content";
 import { footerNav, legalNav, serviceNav, siteConfig } from "@/lib/site";
 
@@ -29,6 +30,7 @@ export async function SiteFooter() {
               <span className="live-dot live-dot--bright" aria-hidden="true" />
               {content.availability.booking} · {content.availability.slots}
             </p>
+            <ThemeToggle className="site-footer__theme-toggle" />
           </div>
 
           <nav className="site-footer__col" aria-label="Explore">

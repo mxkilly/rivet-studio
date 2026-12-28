@@ -278,3 +278,135 @@ html[data-theme="light"] .desk__footnote {
     width: 100%;
   }
 }
+
+/* ---------- Tabs ---------- */
+
+html[data-theme="light"] .desk-tabs__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+html[data-theme="light"] .desk-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: 2px solid transparent;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  margin-bottom: -1px;
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+html[data-theme="light"] .desk-tabs__tab:hover {
+  color: var(--ink);
+}
+
+html[data-theme="light"] .desk-tabs__tab.is-active {
+  color: var(--ink);
+  border-color: var(--line-strong);
+  border-bottom-color: var(--white);
+}
+
+/* ---------- Works list ---------- */
+
+html[data-theme="light"] .desk__works-toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+html[data-theme="light"] .desk__works-list {
+  margin-top: 10px;
+}
+
+html[data-theme="light"] .desk__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+html[data-theme="light"] .desk__table th,
+html[data-theme="light"] .desk__table td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+html[data-theme="light"] .desk__table th {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 2px solid var(--ink);
+}
+
+html[data-theme="light"] .desk__table--center {
+  text-align: center;
+}
+
+html[data-theme="light"] .desk__table--right {
+  text-align: right;
+}
+
+html[data-theme="light"] .desk__table--empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 30px;
+}
+
+html[data-theme="light"] .desk__btn--danger {
+  color: #b3261e;
+}
+
+html[data-theme="light"] .desk__btn--danger:hover {
+  color: #7c1d18;
+}
+
+/* ---------- Work editor ---------- */
+
+html[data-theme="light"] .desk__form--editor {
+  margin-top: 10px;
+}
+
+html[data-theme="light"] .desk__editor-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 4px;
+}
+
+html[data-theme="light"] .desk__field--checkbox {
+  grid-template-columns: 22px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+html[data-theme="light"] .desk__field--checkbox input {
+  width: auto;
+  margin: 0;
+}
+
+/* ---------- Responsive extras ---------- */
+
+@media (max-width: 640px) {
+  html[data-theme="light"] .desk__table th,
+  html[data-theme="light"] .desk__table td {
+    padding: 8px 6px;
+    font-size: 0.85rem;
+  }
+}

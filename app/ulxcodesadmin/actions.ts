@@ -11,10 +11,13 @@ import { redirect } from "next/navigation";
 
 import {
   ADMIN_PATH,
+  clearFailures,
   checkPassword,
   clearAdminSession,
   createAdminSession,
   isAdminAuthenticated,
+  isLockedOut,
+  recordFailure,
 } from "@/lib/admin";
 import { getContent, saveContent, type AdminContent } from "@/lib/content";
 
@@ -51,10 +54,18 @@ function lines(formData: FormData, key: string, fallback: string[]): string[] {
 /* ---------- Session ------------------------------------------------------ */
 
 export async function loginAction(formData: FormData): Promise<void> {
+  const lockout = await isLockedOut();
+  if (lockout.locked) {
+    redirect(`${ADMIN_PATH}?locked=1&retry=${lockout.retryAfterMs}`);
+  }
+
   const password = formData.get("password");
   if (typeof password !== "string" || !checkPassword(password)) {
+    await recordFailure();
     redirect(`${ADMIN_PATH}?error=1`);
   }
+
+  await clearFailures();
   await createAdminSession();
   redirect(ADMIN_PATH);
 }
@@ -65,6 +76,19 @@ export async function logoutAction(): Promise<void> {
 }
 
 /* ---------- Content sections --------------------------------------------- */
+
+export async function saveBrandAction(formData: FormData): Promise<void> {
+  await saveSection((current) => ({
+    ...current,
+    brand: {
+      founderName: str(formData, "brand-founder-name", current.brand.founderName),
+      foundedYear: str(formData, "brand-founded-year", current.brand.foundedYear),
+      tagline: str(formData, "brand-tagline", current.brand.tagline),
+      description: str(formData, "brand-description", current.brand.description),
+      priceRange: str(formData, "brand-price-range", current.brand.priceRange),
+    },
+  }));
+}
 
 export async function saveFactsAction(formData: FormData): Promise<void> {
   await saveSection((current) => ({
@@ -85,6 +109,22 @@ export async function saveAvailabilityAction(formData: FormData): Promise<void> 
       location: str(formData, "location", current.availability.location),
       responseTime: str(formData, "response-time", current.availability.responseTime),
     },
+  }));
+}
+
+export async function saveContactChannelsAction(formData: FormData): Promise<void> {
+  await saveSection((current) => ({
+    ...current,
+    contactChannels: JSON.parse(
+      str(formData, "contact-channels", JSON.stringify(current.contactChannels)),
+    ),
+  }));
+}
+
+export async function saveSocialsAction(formData: FormData): Promise<void> {
+  await saveSection((current) => ({
+    ...current,
+    socials: JSON.parse(str(formData, "socials", JSON.stringify(current.socials))),
   }));
 }
 
@@ -142,4 +182,42 @@ export async function saveBuildSheetsAction(formData: FormData): Promise<void> {
       note: str(formData, `sheet-${index}-note`, item.note),
     })),
   }));
+}
+
+export async function saveProjectsAction(formData: FormData): Promise<void> {
+  await saveSection((current) => {
+    const raw = str(formData, "projects", JSON.stringify(current.projects));
+    let parsed: AdminContent["projects"] = current.projects;
+    try {
+      parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) parsed = current.projects;
+    } catch {
+      parsed = current.projects;
+    }
+    return { ...current, projects: parsed };
+  });
+}
+
+export async function toggleProjectFeaturedAction(formData: FormData): Promise<void> {
+  await saveSection((current) => {
+    const slug = str(formData, "slug", "");
+    if (!slug) return current;
+    return {
+      ...current,
+      projects: current.projects.map((p) =>
+        p.slug === slug ? { ...p, featured: !p.featured } : p,
+      ),
+    };
+  });
+}
+
+export async function deleteProjectAction(formData: FormData): Promise<void> {
+  await saveSection((current) => {
+    const slug = str(formData, "slug", "");
+    if (!slug) return current;
+    return {
+      ...current,
+      projects: current.projects.filter((p) => p.slug !== slug),
+    };
+  });
 }

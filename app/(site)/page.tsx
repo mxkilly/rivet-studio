@@ -1,7 +1,7 @@
-import "../styles/light/home.css";
-import "../styles/dark/home.css";
-import "../styles/light/systems.css";
-import "../styles/dark/systems.css";
+import "@/styles/light/home.css";
+import "@/styles/dark/home.css";
+import "@/styles/light/systems.css";
+import "@/styles/dark/systems.css";
 
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -14,10 +14,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { ProjectRow } from "@/components/ProjectRow";
 import { Reveal } from "@/components/Reveal";
 import { ServiceAccordion } from "@/components/ServiceAccordion";
-import { getContent, getBuildSheets, servicePriceMap } from "@/lib/content";
+import { getContent, getBuildSheets, getFeaturedWorks, servicePriceMap } from "@/lib/content";
 import { homeFaqs } from "@/lib/faqs";
 import { phases, standards } from "@/lib/process";
-import { getFeaturedProjects } from "@/lib/projects";
 import { capabilities } from "@/lib/services";
 import { clientWordmarks, siteConfig } from "@/lib/site";
 import { testimonials } from "@/lib/testimonials";
@@ -47,7 +46,7 @@ const faqSchema = {
 
 export default async function HomePage() {
   const content = await getContent();
-  const featured = getFeaturedProjects();
+  const featured = getFeaturedWorks(content);
 
   return (
     <>

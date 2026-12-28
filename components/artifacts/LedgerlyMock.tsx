@@ -1,10 +1,10 @@
 const months = [
-  { label: "Oct", value: 48, net: 0.82 },
-  { label: "Nov", value: 59, net: 0.84 },
-  { label: "Dec", value: 54, net: 0.8 },
-  { label: "Jan", value: 69, net: 0.86 },
-  { label: "Feb", value: 78, net: 0.87 },
-  { label: "Mar", value: 92, net: 0.88 },
+  { label: "Oct", gross: 48, fees: 12, net: 36 },
+  { label: "Nov", gross: 59, fees: 14, net: 45 },
+  { label: "Dec", gross: 54, fees: 13, net: 41 },
+  { label: "Jan", gross: 69, fees: 16, net: 53 },
+  { label: "Feb", gross: 78, fees: 17, net: 61 },
+  { label: "Mar", gross: 92, fees: 20, net: 72 },
 ];
 
 const channels = [
@@ -17,9 +17,11 @@ const channels = [
 ];
 
 const payouts = [
-  { creator: "Mara Ellison", initials: "ME", channel: "Shopify", gross: "$18,420.00", fees: "−$1,106.20", net: "$17,313.80", status: "Scheduled" },
-  { creator: "Otis & Wren", initials: "OW", channel: "Stripe", gross: "$11,860.50", fees: "−$683.14", net: "$11,177.36", status: "Scheduled" },
-  { creator: "Field Notes Co.", initials: "FN", channel: "Gumroad", gross: "$6,240.00", fees: "−$312.00", net: "$5,928.00", status: "Review" },
+  { creator: "Mara Ellison", initials: "ME", channel: "Shopify", gross: "$18,420.00", fees: "−$1,106.20", net: "$17,313.80", status: "Scheduled", date: "Mar 28" },
+  { creator: "Otis & Wren", initials: "OW", channel: "Stripe", gross: "$11,860.50", fees: "−$683.14", net: "$11,177.36", status: "Scheduled", date: "Mar 28" },
+  { creator: "Field Notes Co.", initials: "FN", channel: "Gumroad", gross: "$6,240.00", fees: "−$312.00", net: "$5,928.00", status: "Review", date: "Mar 27" },
+  { creator: "Luna Vale", initials: "LV", channel: "Patreon", gross: "$4,980.00", fees: "−$249.00", net: "$4,731.00", status: "Review", date: "Mar 26" },
+  { creator: "Studio Prisma", initials: "SP", channel: "TikTok Shop", gross: "$3,200.00", fees: "−$192.00", net: "$3,008.00", status: "Paid", date: "Mar 25" },
 ];
 
 export function LedgerlyMock() {
@@ -45,12 +47,22 @@ export function LedgerlyMock() {
           <span className="ld-nav-label ld-nav-label--second">Finance</span>
           <span className="ld-nav-item">Reports</span>
           <span className="ld-nav-item">Integrations</span>
+          <span className="ld-nav-item">Taxes</span>
         </div>
 
-        <div className="ld-side-card">
-          <span className="ld-side-card-label">Books closed</span>
-          <strong>February 2026</strong>
-          <em>Exported to QuickBooks</em>
+        <div className="ld-metrics">
+          <div className="ld-stat">
+            <strong>$2.4M</strong>
+            <span>Payouts reconciled</span>
+          </div>
+          <div className="ld-stat">
+            <strong>82%</strong>
+            <span>Faster month-end close</span>
+          </div>
+          <div className="ld-stat">
+            <strong>4.9 / 5</strong>
+            <span>Support rating</span>
+          </div>
         </div>
 
         <div className="ld-user">
@@ -76,11 +88,9 @@ export function LedgerlyMock() {
 
         <div className="ld-stats">
           <div className="ld-stat ld-stat--primary">
-            <span>Available balance</span>
-            <strong>$184,290.12</strong>
-            <em>
-              <b>+2.4%</b> vs February
-            </em>
+            <span className="ld-stat-label">Available balance</span>
+            <strong className="ld-stat-value">$184,290.12</strong>
+            <em className="ld-stat-delta"><b>+2.4%</b> vs February</em>
             <div className="ld-stat-spark" aria-hidden="true">
               <i style={{ height: "34%" }} />
               <i style={{ height: "46%" }} />
@@ -92,23 +102,24 @@ export function LedgerlyMock() {
             </div>
           </div>
           <div className="ld-stat">
-            <span>Next payout run</span>
-            <strong>$42,180.00</strong>
-            <em>Mar 28 · 14 creators</em>
+            <span className="ld-stat-label">Next payout run</span>
+            <strong className="ld-stat-value">$42,180.00</strong>
+            <em className="ld-stat-delta">Mar 28 · 14 creators</em>
             <div className="ld-stat-foot">
               <span className="ld-mini-avatar">ME</span>
               <span className="ld-mini-avatar">OW</span>
               <span className="ld-mini-avatar">FN</span>
-              <span className="ld-mini-avatar">+11</span>
+              <span className="ld-mini-avatar">LV</span>
+              <span className="ld-mini-avatar">+10</span>
             </div>
           </div>
           <div className="ld-stat">
-            <span>Reconciled</span>
-            <strong>94.2%</strong>
+            <span className="ld-stat-label">Reconciled</span>
+            <strong className="ld-stat-value">94.2%</strong>
             <div className="ld-progress">
               <i style={{ width: "94.2%" }} />
             </div>
-            <em>38 of 41 statements matched</em>
+            <em className="ld-stat-delta">38 of 41 statements matched</em>
           </div>
         </div>
 
@@ -117,18 +128,13 @@ export function LedgerlyMock() {
             <div className="ld-panel-head">
               <div>
                 <h4>Payout volume</h4>
-                <span>Last 6 months</span>
+                <span>Last 6 months · Gross vs. net</span>
               </div>
               <div className="ld-legend">
-                <span>
-                  <i className="is-net" /> Net
-                </span>
-                <span>
-                  <i className="is-fee" /> Fees
-                </span>
+                <span><i className="is-net" /> Net</span>
+                <span><i className="is-fee" /> Fees</span>
               </div>
             </div>
-
             <div className="ld-chart-body">
               <div className="ld-yaxis">
                 <span>$100k</span>
@@ -141,9 +147,9 @@ export function LedgerlyMock() {
                     <div className="ld-bar-track">
                       <div
                         className={`ld-bar${index === months.length - 1 ? " is-current" : ""}`}
-                        style={{ height: `${month.value}%` }}
+                        style={{ height: `${month.gross}%` }}
                       >
-                        <i style={{ height: `${month.net * 100}%` }} />
+                        <i style={{ height: `${(month.net / month.gross) * 100}%` }} />
                       </div>
                     </div>
                     <span>{month.label}</span>
@@ -155,7 +161,7 @@ export function LedgerlyMock() {
 
           <section className="ld-panel ld-channels">
             <div className="ld-panel-head">
-              <h4>By channel</h4>
+              <h4>Revenue by channel</h4>
               <span>6 connected</span>
             </div>
             <ul>
@@ -174,7 +180,7 @@ export function LedgerlyMock() {
         <section className="ld-panel ld-table">
           <div className="ld-panel-head">
             <h4>Upcoming payouts</h4>
-            <span className="ld-link">Open ledger →</span>
+            <span className="ld-link">Open full ledger →</span>
           </div>
           <div className="ld-tr ld-tr--head">
             <span>Creator</span>
@@ -183,6 +189,7 @@ export function LedgerlyMock() {
             <span>Fees</span>
             <span>Net</span>
             <span>Status</span>
+            <span>Date</span>
           </div>
           {payouts.map((payout) => (
             <div className="ld-tr" key={payout.creator}>
@@ -195,8 +202,11 @@ export function LedgerlyMock() {
               <span className="ld-fees">{payout.fees}</span>
               <span className="ld-net">{payout.net}</span>
               <span>
-                <span className={`ld-status${payout.status === "Review" ? " is-review" : ""}`}>{payout.status}</span>
+                <span className={`ld-status${payout.status === "Review" ? " is-review" : payout.status === "Paid" ? " is-paid" : ""}`}>
+                  {payout.status}
+                </span>
               </span>
+              <span>{payout.date}</span>
             </div>
           ))}
         </section>

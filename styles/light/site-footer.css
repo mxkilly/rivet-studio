@@ -70,6 +70,27 @@ html[data-theme="light"] .site-footer__status {
   color: var(--carbon-muted);
 }
 
+html[data-theme="light"] .site-footer__theme-toggle {
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--carbon-line);
+  border-radius: 0.5rem;
+  background: var(--carbon);
+  color: var(--carbon-text);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+html[data-theme="light"] .site-footer__theme-toggle:hover {
+  border-color: var(--signal-bright);
+}
+
 html[data-theme="light"] .site-footer__col {
   min-width: 0;
 }
