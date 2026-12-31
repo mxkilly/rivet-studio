@@ -53,20 +53,22 @@ npx playwright install chromium
 The project is a standard Next.js app and deploys to [Vercel](https://vercel.com) with zero configuration — push the repo, import it, and Vercel detects the framework automatically.
 
 1. **Import the repository** at vercel.com/new (or `vercel` from the CLI). Framework preset: **Next.js**. Build command `next build`, output default — nothing to change.
-2. **Environment variables** — add these under Project → Settings → Environment Variables (Production, Preview, Development as needed):
+2. **Preview deployments are non-indexable by default.** Keep `NEXT_PUBLIC_SITE_LIVE` unset until the real business content, delivery, legal pages and primary domain are ready.
+3. **Environment variables** — add these under Project → Settings → Environment Variables (Production, Preview, Development as needed):
 
    | Variable | Required | Notes |
    | --- | --- | --- |
-   | `NEXT_PUBLIC_SITE_URL` | Yes | Your production origin, e.g. `https://rivet.studio`. Used for canonical URLs, Open Graph, JSON-LD, sitemap, robots. |
+    | `NEXT_PUBLIC_SITE_URL` | Live only | Primary domain URL. Preview builds use the Vercel deployment URL if unset. |
+    | `NEXT_PUBLIC_SITE_LIVE` | Live only | Set to `true` **only after** content and contact delivery are verified. Enables indexing, sitemap and robots crawling. |
    | `RESEND_API_KEY` | Optional | Enables real email delivery of project briefs. |
    | `CONTACT_TO_EMAIL` | Optional | Recipient inbox (comma-separated allowed). Required with `RESEND_API_KEY`. |
    | `CONTACT_FROM_EMAIL` | Optional | Verified Resend sender. |
    | `CONTACT_WEBHOOK_URL` | Optional | Alternative to Resend: any endpoint accepting POST JSON. |
 
-   Without a delivery provider the contact form runs in honest **demo mode** (saves the brief, says so, shows the reference ID).
-3. **Filesystem notes** — Vercel mounts the project read-only; only `/tmp` is writable. The contact route already falls back to a temp-dir brief log, so nothing breaks. The in-memory rate limit is per-instance (best-effort); swap in Upstash/Redis if you need it globally.
-4. **Custom domain** — add it under Project → Settings → Domains, then update `NEXT_PUBLIC_SITE_URL` to match so metadata and canonical URLs are correct.
-5. **Security headers** are set in `next.config.ts` (`headers()`) and apply on Vercel automatically.
+    Without a delivery provider, Vercel rejects form submissions with HTTP 503; it never claims an enquiry was saved to ephemeral storage. Local development still supports demo mode.
+4. **Filesystem notes** — Vercel mounts the project read-only. Admin editing is disabled on Vercel until the JSON store is replaced with a durable database and production-grade authentication. In-memory rate limits are per-instance (best-effort).
+5. **Custom domain** — add it under Project → Settings → Domains only after launch content is verified; set `NEXT_PUBLIC_SITE_URL` to the primary domain and redeploy.
+6. **Security headers** are set in `next.config.ts` (`headers()`) and apply on Vercel automatically.
 
 Local production checks before deploying:
 
@@ -91,14 +93,14 @@ Copy `.env.example` to `.env.local` and adjust as needed.
 ### How the contact form behaves
 
 1. **Validation** is shared between the browser and the server (`lib/contact-schema.ts`).
-2. **`POST /api/contact`** (`app/api/contact/route.ts`) validates the payload, silently absorbs honeypot spam, applies a simple in-memory rate limit (6 accepted briefs per 10 minutes per address), and saves accepted briefs to `.data/inquiries.json` — or, on read-only serverless filesystems like Vercel, to a temp-dir log.
+2. **`POST /api/contact`** (`app/api/contact/route.ts`) validates the payload, silently absorbs honeypot spam, applies a simple in-memory rate limit (6 accepted briefs per 10 minutes per address), and saves local development briefs to `.data/inquiries.json`. Vercel accepts briefs only when an email/webhook provider confirms delivery.
 3. **Delivery**:
    - With `RESEND_API_KEY` + `CONTACT_TO_EMAIL`, briefs are emailed via Resend.
    - Otherwise, with `CONTACT_WEBHOOK_URL`, briefs are POSTed as JSON (`event: "contact.inquiry"`, `id`, `receivedAt`, `inquiry`, `text`).
-   - If a provider is configured but fails, the brief is still logged and the UI says **“Saved — but not delivered”** with a direct email fallback.
-   - With neither configured, the form runs in **demo mode**: it says plainly that the brief was saved locally and **not delivered to an inbox**, shows the reference ID, and gives `hello@rivet.studio` as the real way to reach a person.
+    - On Vercel, if a configured provider fails, the API returns HTTP 503 rather than falsely claiming to have saved the brief.
+    - Locally, with neither configured, the form runs in **demo mode**: it says plainly that the brief was saved locally and **not delivered to an inbox**. The sample `hello@rivet.studio` address must be replaced before a business launch.
 
-The in-memory rate limiter and the brief log are intentionally simple. The log falls back to `os.tmpdir()` when the project directory is read-only (serverless), so briefs are never silently dropped — but temp logs are per-instance and ephemeral. On serverless or multi-instance hosting, replace the rate limiter and log with a durable store (Upstash, Redis, a database) and a transactional email provider.
+The in-memory rate limiter and local brief log are intentionally simple. A temp log is not durable on serverless: an unsuccessful delivery on Vercel returns an error instead of claiming the brief was retained. Add a durable store and a transactional email provider before going live.
 
 ## Routes
 

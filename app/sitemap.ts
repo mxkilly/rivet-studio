@@ -19,6 +19,7 @@ const staticPages: { path: string; changeFrequency: ChangeFrequency; priority: n
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  if (process.env.NEXT_PUBLIC_SITE_LIVE !== "true") return [];
   const content = await getContent();
   const staticRoutes: MetadataRoute.Sitemap = staticPages.map(({ path, changeFrequency, priority }) => ({
     url: `${siteConfig.url}${path === "/" ? "" : path}`,

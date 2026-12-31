@@ -51,6 +51,19 @@ function lines(formData: FormData, key: string, fallback: string[]): string[] {
   return parsed.length > 0 ? parsed : fallback;
 }
 
+function optionalLink(formData: FormData, key: string, fallback: string, allowed: string[]): string {
+  const value = formData.get(key);
+  if (typeof value !== "string") return fallback;
+  const trimmed = value.trim();
+  if (!trimmed) return "";
+  try {
+    const url = new URL(trimmed);
+    return allowed.includes(url.protocol) ? trimmed : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 /* ---------- Session ------------------------------------------------------ */
 
 export async function loginAction(formData: FormData): Promise<void> {
@@ -115,16 +128,25 @@ export async function saveAvailabilityAction(formData: FormData): Promise<void> 
 export async function saveContactChannelsAction(formData: FormData): Promise<void> {
   await saveSection((current) => ({
     ...current,
-    contactChannels: JSON.parse(
-      str(formData, "contact-channels", JSON.stringify(current.contactChannels)),
-    ),
+    contactChannels: current.contactChannels.map((channel, index) => ({
+      type: channel.type,
+      label: str(formData, `channels-${index}-label`, channel.label),
+      value: str(formData, `channels-${index}-value`, channel.value),
+      href: optionalLink(formData, `channels-${index}-href`, channel.href ?? "", [
+        "mailto:", "tel:", "https:",
+      ]),
+    })),
   }));
 }
 
 export async function saveSocialsAction(formData: FormData): Promise<void> {
   await saveSection((current) => ({
     ...current,
-    socials: JSON.parse(str(formData, "socials", JSON.stringify(current.socials))),
+    socials: current.socials.map((social, index) => ({
+      platform: str(formData, `socials-${index}-platform`, social.platform),
+      handle: str(formData, `socials-${index}-handle`, social.handle),
+      url: optionalLink(formData, `socials-${index}-url`, social.url, ["https:"]),
+    })),
   }));
 }
 

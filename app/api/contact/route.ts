@@ -89,10 +89,8 @@ function inquiryFile() {
 }
 
 /**
- * Serverless platforms (Vercel and friends) mount the project directory
- * read-only — only the temp directory is writable. Prefer the repo-local log
- * for local dev; fall back to a temp-dir log so briefs are never silently
- * dropped in production. Temp logs are best-effort and per-instance.
+ * Local and self-hosted development log only. Serverless temp files are
+ * ephemeral and must never be presented as durable inquiry storage.
  */
 async function resolveInquiryFile() {
   const file = inquiryFile();
@@ -282,6 +280,18 @@ export async function POST(request: Request) {
     );
   }
 
+  // Vercel functions have no durable local filesystem. Do not accept a brief
+  // without a delivery destination or claim a failed delivery was "saved".
+  if (process.env.VERCEL && !(
+    (process.env.RESEND_API_KEY && process.env.CONTACT_TO_EMAIL) ||
+    process.env.CONTACT_WEBHOOK_URL
+  )) {
+    return jsonResponse({
+      ok: false,
+      message: "The contact form is not connected yet. Please try again after the preview is configured.",
+    }, 503);
+  }
+
   const key = clientKey(request);
   if (isRateLimited(key)) {
     return jsonResponse(
@@ -300,11 +310,24 @@ export async function POST(request: Request) {
 
   const mode = await deliver(id, receivedAt, inquiry);
 
-  // Record every accepted brief locally (even delivered ones) so nothing is lost if delivery fails.
-  try {
-    await saveInquiry({ id, receivedAt, inquiry, delivery: mode });
-  } catch (error) {
-    console.error("[contact] Could not write local inquiry log:", error);
+  if (process.env.VERCEL) {
+    if (mode !== "resend" && mode !== "webhook") {
+      return jsonResponse({
+        ok: false,
+        message: "The contact service could not confirm delivery. Please try again later.",
+      }, 503);
+    }
+  } else {
+    // Keep the development log for local QA. Never imply this file survives a
+    // serverless restart or that it backs production submissions.
+    try {
+      await saveInquiry({ id, receivedAt, inquiry, delivery: mode });
+    } catch (error) {
+      console.error("[contact] Could not write local inquiry log:", error);
+      if (mode === "demo" || mode === "saved") {
+        return jsonResponse({ ok: false, message: "The brief could not be saved. Please try again." }, 503);
+      }
+    }
   }
 
   return jsonResponse({ ok: true, id, mode });

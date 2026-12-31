@@ -5,6 +5,8 @@ import "../styles/dark/globals.css";
 import { archivo, geistMono } from "@/lib/fonts";
 import { siteConfig } from "@/lib/site";
 
+const isLive = process.env.NEXT_PUBLIC_SITE_LIVE === "true";
+
 const defaultTitle = "Rivet Studio by ULX LINK — Websites & software, built to hold.";
 const defaultDescription =
   "Rivet Studio by ULX LINK designs, builds, and cares for websites, web apps, e-commerce stores, and AI workflows. One senior team, fixed quotes, working software every Friday.";
@@ -57,11 +59,11 @@ export const metadata: Metadata = {
     images: ["/og.png"],
   },
   robots: {
-    index: true,
-    follow: true,
+    index: isLive,
+    follow: isLive,
     googleBot: {
-      index: true,
-      follow: true,
+      index: isLive,
+      follow: isLive,
       "max-image-preview": "large",
       "max-snippet": -1,
       "max-video-preview": -1,

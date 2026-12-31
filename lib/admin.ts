@@ -31,6 +31,10 @@ const encoder = new TextEncoder();
 const failures = new Map<string, { count: number; firstAt: number }>();
 
 function getSecret(): string {
+  // Never accept a production session signed with the predictable dev key.
+  if (process.env.NODE_ENV === "production" && !process.env.ADMIN_SESSION_SECRET) {
+    throw new Error("ADMIN_SESSION_SECRET is required for production admin sessions");
+  }
   return process.env.ADMIN_SESSION_SECRET ?? "rivet-desk-dev-secret-change-before-production";
 }
 
@@ -92,6 +96,8 @@ export async function isLockedOut(): Promise<{ locked: boolean; retryAfterMs: nu
 }
 
 export function checkPassword(input: string): boolean {
+  // JSON-file writes and per-instance lockouts cannot back an admin on Vercel.
+  if (process.env.VERCEL || (process.env.NODE_ENV === "production" && !process.env.ADMIN_SESSION_SECRET)) return false;
   const expected = getPassword();
   if (!expected) return false;
   return safeEqual(input, expected);
@@ -151,6 +157,7 @@ export async function clearAdminSession(): Promise<void> {
 }
 
 export async function isAdminAuthenticated(): Promise<boolean> {
+  if (process.env.VERCEL || (process.env.NODE_ENV === "production" && !process.env.ADMIN_SESSION_SECRET)) return false;
   const store = await cookies();
   return isValidSessionToken(store.get(ADMIN_COOKIE)?.value);
 }

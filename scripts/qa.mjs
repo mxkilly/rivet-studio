@@ -128,6 +128,11 @@ const routes = [
   { name: "home", path: "/", status: 200 },
   { name: "services", path: "/services", status: 200 },
   { name: "work", path: "/work", status: 200 },
+  { name: "industries", path: "/industries", status: 200 },
+  { name: "industry-healthcare", path: "/industries/healthcare", status: 200 },
+  { name: "industry-fintech", path: "/industries/fintech", status: 200 },
+  { name: "industry-ecommerce", path: "/industries/ecommerce", status: 200 },
+  { name: "industry-field-ops", path: "/industries/field-ops", status: 200 },
   { name: "process", path: "/process", status: 200 },
   { name: "pricing", path: "/pricing", status: 200 },
   { name: "contact", path: "/contact", status: 200 },
@@ -137,6 +142,9 @@ const routes = [
   { name: "case-ledgerly", path: "/work/ledgerly", status: 200 },
   { name: "case-cedar", path: "/work/cedar-and-stone", status: 200 },
   { name: "case-northline", path: "/work/northline-ops", status: 200 },
+  { name: "case-campaign", path: "/work/campaign-portfolio", status: 200 },
+  { name: "case-fresh", path: "/work/fresh-market", status: 200 },
+  { name: "case-district", path: "/work/district-hub", status: 200 },
   { name: "not-found", path: "/this-page-does-not-exist", status: 404 },
 ];
 
@@ -265,7 +273,7 @@ async function runAxe(page) {
 
 async function sweep(browser) {
   console.log("\n== Page sweep: screenshots, console, headings, overflow, artifacts, axe ==");
-  const axeTargets = new Set(["home", "services", "work", "process", "pricing", "contact", "privacy", "terms", "case-harbor", "case-ledgerly", "case-cedar", "case-northline", "not-found"]);
+  const axeTargets = new Set(routes.map((route) => route.name));
 
   for (const viewport of viewports) {
     const context = await browser.newContext({
@@ -488,7 +496,7 @@ async function testWorkFilter(page) {
   console.log("\n== Interaction: Work filters ==");
   await page.goto(`${baseURL}/work`, { waitUntil: "networkidle" });
   const allCount = await page.locator(".project-row").count();
-  assert(allCount === 4, "work", "unfiltered index shows 4 case rows", String(allCount));
+  assert(allCount === 7, "work", "unfiltered index shows 7 case rows", String(allCount));
   const ecomLink = page.locator('.work-filter__tab[href="/work?focus=e-commerce"]');
   const ecomCount = Number((await ecomLink.locator("span").innerText()).trim());
   await ecomLink.click();
@@ -505,8 +513,8 @@ async function testWorkFilter(page) {
   assert(status.includes(String(filteredCountAfter).padStart(2, "0")), "work", "live status reflects filtered count", status);
   await page.locator('.work-filter__tab[href="/work"]').click();
   await page.waitForURL((url) => url.pathname === "/work" && !url.searchParams.has("focus"));
-  await page.waitForFunction(() => document.querySelectorAll(".project-row").length === 4, undefined, { timeout: 5_000 });
-  assert((await page.locator(".project-row").count()) === 4, "work", "All filter restores all rows");
+  await page.waitForFunction(() => document.querySelectorAll(".project-row").length === 7, undefined, { timeout: 5_000 });
+  assert((await page.locator(".project-row").count()) === 7, "work", "All filter restores all rows");
 }
 
 async function testProcessExplorer(page) {

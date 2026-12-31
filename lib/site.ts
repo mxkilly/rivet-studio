@@ -7,7 +7,11 @@ export const siteConfig = {
   tagline: "Websites & software, built to hold.",
   description:
     "Rivet Studio by ULX LINK is a full-stack digital studio. We design, build, and care for websites, web apps, e-commerce stores, mobile apps, and AI automations — with one senior team from first call to launch.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://rivet.studio",
+  // Preview deployments use their own origin. Set NEXT_PUBLIC_SITE_URL to
+  // the primary custom domain before enabling indexing for a live launch.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://rivet.studio"),
   email: "hello@rivet.studio",
   location: "Remote-first · Austin, TX",
   availability: "Booking Q1 2027",

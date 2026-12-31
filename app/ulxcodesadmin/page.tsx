@@ -1,5 +1,6 @@
 import { Save } from "lucide-react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 
 import type { Metadata } from "next";
 
@@ -36,6 +37,8 @@ type DeskPageProps = {
 };
 
 export default async function DeskPage({ searchParams }: DeskPageProps) {
+  // The phase-one JSON store is read-only and non-durable on Vercel.
+  if (process.env.VERCEL) notFound();
   const params = await searchParams;
 
   if (!(await isAdminAuthenticated())) {
@@ -194,24 +197,15 @@ function DeskDashboard({
             <h2 className="desk__section-title">Contact channels</h2>
             <p className="desk__section-meta">
               Emails, phone, WhatsApp, Telegram, and location shown on /contact and in the footer.
-              Values with no href are displayed as plain text.
+              Values with no href are displayed as plain text. The channel type is fixed.
             </p>
             <form className="desk__form" action={saveContactChannelsAction}>
-              <input
-                type="hidden"
-                name="contact-channels"
-                defaultValue={JSON.stringify(content.contactChannels, null, 2)}
-              />
               <div className="desk__grid">
                 {content.contactChannels.map((channel, index) => (
                   <div key={index} className="desk__pair">
                     <label className="desk__field desk__field--narrow">
                       <span>Type</span>
-                      <input
-                        type="text"
-                        name={`channels-${index}-type`}
-                        defaultValue={channel.type}
-                      />
+                      <input type="text" value={channel.type} readOnly />
                     </label>
                     <label className="desk__field desk__field--narrow">
                       <span>Label</span>
@@ -245,11 +239,6 @@ function DeskDashboard({
               Social profile links used in the footer.
             </p>
             <form className="desk__form" action={saveSocialsAction}>
-              <input
-                type="hidden"
-                name="socials"
-                defaultValue={JSON.stringify(content.socials, null, 2)}
-              />
               <div className="desk__grid">
                 {content.socials.map((social, index) => (
                   <div key={index} className="desk__pair">

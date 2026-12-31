@@ -2,16 +2,18 @@ import type { MetadataRoute } from "next";
 
 import { siteConfig } from "@/lib/site";
 
+const isLive = process.env.NEXT_PUBLIC_SITE_LIVE === "true";
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
-        disallow: ["/api/"],
+        ...(isLive
+          ? { allow: "/", disallow: ["/api/", "/ulxcodesadmin"] }
+          : { disallow: "/" }),
       },
     ],
-    sitemap: `${siteConfig.url}/sitemap.xml`,
-    host: siteConfig.url,
+    ...(isLive ? { sitemap: `${siteConfig.url}/sitemap.xml`, host: siteConfig.url } : {}),
   };
 }

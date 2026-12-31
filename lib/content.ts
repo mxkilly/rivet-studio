@@ -402,6 +402,9 @@ export const getContent = unstable_cache(readContent, ["rivet-content"], {
 export type SaveResult = { ok: true } | { ok: false; error: string };
 
 export async function saveContent(doc: AdminContent): Promise<SaveResult> {
+  if (process.env.VERCEL) {
+    return { ok: false, error: "The admin content store is unavailable on Vercel without a database." };
+  }
   try {
     await fs.mkdir(path.dirname(CONTENT_FILE), { recursive: true });
     await fs.writeFile(CONTENT_FILE, `${JSON.stringify(doc, null, 2)}\n`, "utf8");
