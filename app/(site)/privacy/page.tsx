@@ -14,7 +14,6 @@ export const metadata: Metadata = {
   description:
     "How Rivet Studio handles the information you share through this site: what we collect, why, where it goes, and how to ask us to delete it.",
   alternates: { canonical: "/privacy" },
-  robots: { index: true, follow: true },
   openGraph: {
     title: "Privacy note — Rivet Studio",
     description: "What we collect, why we collect it, and how to have it removed. Written in plain English.",

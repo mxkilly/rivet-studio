@@ -14,7 +14,6 @@ export const metadata: Metadata = {
   description:
     "The ground rules for using the Rivet Studio website: what this site is, how estimates and pricing work, acceptable use, and the limits of liability.",
   alternates: { canonical: "/terms" },
-  robots: { index: true, follow: true },
   openGraph: {
     title: "Terms of use — Rivet Studio",
     description: "The ground rules for using this site, in plain English. Project work is governed by a signed proposal and agreement.",
