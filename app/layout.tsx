@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "../styles/light/globals.css";
 import "../styles/dark/globals.css";
 
-import { archivo, geistMono } from "@/lib/fonts";
+import { archivo, geistMono, geistSans } from "@/lib/fonts";
 import { siteConfig } from "@/lib/site";
 
 const isLive = process.env.NEXT_PUBLIC_SITE_LIVE === "true";
@@ -75,11 +75,11 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#F4F3EE",
+  themeColor: "#FFFFFF",
   colorScheme: "light dark",
 };
 
-const themeInitScript = `(function(){var theme="light";try{if(window.localStorage.getItem("rivet-theme")==="dark"){theme="dark";}}catch(e){}var root=document.documentElement;root.dataset.theme=theme;root.style.colorScheme=theme;var updateMeta=function(){var meta=document.querySelector('meta[name="theme-color"]');if(meta){meta.setAttribute("content",theme==="dark"?"#07080C":"#F4F3EE");}};updateMeta();if(!document.querySelector('meta[name="theme-color"]')){document.addEventListener("DOMContentLoaded",updateMeta,{once:true});}})();`;
+const themeInitScript = `(function(){var theme="light";try{if(window.localStorage.getItem("rivet-theme")==="dark"){theme="dark";}}catch(e){}var root=document.documentElement;root.dataset.theme=theme;root.style.colorScheme=theme;var updateMeta=function(){var meta=document.querySelector('meta[name="theme-color"]');if(meta){meta.setAttribute("content",theme==="dark"?"#07080C":"#FFFFFF");}};updateMeta();if(!document.querySelector('meta[name="theme-color"]')){document.addEventListener("DOMContentLoaded",updateMeta,{once:true});}})();`;
 
 // Root layout is intentionally a thin shell: fonts, theme bootstrap, and the
 // document element. The public site chrome lives in app/(site)/layout.tsx and
@@ -90,7 +90,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${archivo.variable} ${geistMono.variable}`}
+      className={`${archivo.variable} ${geistSans.variable} ${geistMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

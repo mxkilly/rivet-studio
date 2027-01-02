@@ -62,8 +62,7 @@ html[data-theme="light"] .systems__compare-card--new .systems__compare-label::be
 
 html[data-theme="light"] .systems__compare-headline {
   font-size: clamp(1.2rem, 1.7vw, 1.55rem);
-  font-weight: 700;
-  font-variation-settings: "wdth" 104;
+  font-weight: 600;
   line-height: 1.18;
   letter-spacing: -0.022em;
   color: var(--ink);
@@ -120,8 +119,7 @@ html[data-theme="light"] .systems__card-icon {
 
 html[data-theme="light"] .systems__card-title {
   font-size: 1.2rem;
-  font-weight: 700;
-  font-variation-settings: "wdth" 104;
+  font-weight: 600;
   line-height: 1.16;
   letter-spacing: -0.02em;
   color: var(--ink);

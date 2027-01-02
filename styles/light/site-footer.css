@@ -205,14 +205,13 @@ html[data-theme="light"] .site-footer__masthead .container > span {
   display: block;
   font-family: var(--font-display);
   font-size: clamp(2.6rem, 10.6vw, 9.4rem);
-  font-weight: 800;
-  font-variation-settings: "wdth" 114;
+  font-weight: 600;
   line-height: 0.8;
   letter-spacing: -0.06em;
   /* Rendered as a masked decorative graphic so the low-contrast ghost wordmark
      is not exposed to text-contrast checks or assistive tech as live text. */
   color: transparent;
-  background-color: #24231f;
+  background-color: #1f1f1f;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -221,7 +220,7 @@ html[data-theme="light"] .site-footer__masthead .container > span {
 }
 
 html[data-theme="light"] .site-footer__masthead-dot {
-  background-color: #5a1d0c;
+  background-color: #0070f3;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;

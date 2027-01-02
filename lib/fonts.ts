@@ -9,6 +9,15 @@ export const archivo = localFont({
   fallback: ["system-ui", "Segoe UI", "Helvetica Neue", "Arial", "sans-serif"],
 });
 
+export const geistSans = localFont({
+  src: "../app/fonts/GeistSans-Variable.woff2",
+  variable: "--font-geist-sans",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
+  fallback: ["system-ui", "Segoe UI", "Helvetica Neue", "Arial", "sans-serif"],
+});
+
 export const geistMono = localFont({
   src: "../app/fonts/GeistMono-Variable-latin.woff2",
   variable: "--font-geist-mono",

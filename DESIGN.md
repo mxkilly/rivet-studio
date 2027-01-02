@@ -4,12 +4,12 @@
 
 ## 0. Theme system
 
-The site ships **two complete themes** over one markup tree, switched by a header toggle (`components/ThemeToggle.tsx`). **Light is the default** for new visitors; the choice persists in `localStorage` under `rivet-theme`, is applied by an inline no-flash script in `app/layout.tsx` before first paint, and keeps `theme-color` / `color-scheme` in sync.
+The site ships **two complete themes** over one markup tree, switched by a visible toggle in the header, mobile menu, and footer (`components/ThemeToggle.tsx`). **Light is the default** for new visitors; the choice persists in `localStorage` under `rivet-theme`, is applied by an inline no-flash script in `app/layout.tsx` before first paint, and keeps `theme-color` / `color-scheme` in sync (`#FFFFFF` light / `#07080C` dark).
 
 | Theme | Direction | Where it lives |
 | --- | --- | --- |
-| **Light (default)** | “The Build Sheet” — paper `#F4F3EE`, black ink `#11110F`, vermillion `#D93A10`, hairline rules, square 4–6px controls, carbon command bar. The original pre-redesign direction, restored. | `styles/light/*.css`, scoped to `html[data-theme="light"]` |
-| **Dark** | “Prismatic Obsidian (refined)” — warm obsidian `#0A0908` (espresso-tinted charcoal, not blue-black), softened cyan `#8FD4E2`, prismatic gradients, pill controls, 10/20/28px radii, spectral aperture hero. Documented below. | `styles/dark/*.css`, scoped to `html[data-theme="dark"]` |
+| **Light (default)** | **Vercel/Geist monochrome** — white canvas `#FFFFFF`, neutral grays `#FAFAFA` / `#EBEBEB`, ink `#171717`, carbon `#0A0A0A`, hairline rules, Geist Sans display/body, 6px control / 12px panel radii, black primary CTAs, and one Vercel-blue accent (`#0070F3` logo pin, `#0064E2` link ink). Keeps the existing light layout and content, restyled toward `vercel.com`. | `styles/light/*.css`, scoped to `html[data-theme="light"]` |
+| **Dark** | “Prismatic Obsidian (refined)” — warm obsidian `#0A0908` (espresso-tinted charcoal, not blue-black), softened cyan `#8FD4E2`, prismatic gradients, pill controls, 10/20/28px radii, Archivo display type, spectral aperture hero. Documented below. | `styles/dark/*.css`, scoped to `html[data-theme="dark"]` |
 
 **Architecture rules:**
 
@@ -18,8 +18,25 @@ The site ships **two complete themes** over one markup tree, switched by a heade
 - Shared `@keyframes` bodies are identical across themes, so animation names are never theme-suffixed.
 - Theme-exclusive markup is hidden by CSS, not conditionally rendered: the hero aperture artwork (`.hero__art`) is `display: none` in light; `Logo` renders both marks and CSS picks one.
 - The mobile menu and footer are carbon in **both** themes, so their controls stay carbon-on-dark regardless of the active theme.
+- Light-theme case studies share one neutral palette (`styles/light/case-variants.css`); per-project identity comes from shape and layout motif (rounded cards, ledger rows, arches, console density), not hue. Product artifacts inside `.artifact` frames keep their own detailed palettes as contrast artifacts.
 
-Sections 1–2 below describe the **dark** direction; the light theme's tokens are the counterpart set in `styles/light/globals.css` (paper/ink/vermillion palette, 4px/6px radii).
+Sections 1–2 below describe the **dark** direction; the light theme's tokens are the counterpart set in `styles/light/globals.css` (white/neutral-gray/ink palette, Vercel blue accent, Geist Sans, 6px/12px radii).
+
+### Light theme — Vercel/Geist monochrome
+
+```text
+Primary reference/direction: vercel.com — white canvas, black ink, hairline geometry, one blue signal.
+Preserve: white #FFFFFF canvas; neutral surfaces #FAFAFA / #F2F2F2 / #EBEBEB; ink #171717;
+          muted #666666 / #737373; carbon #0A0A0A; black primary buttons; 6px controls / 12px panels;
+          Geist Sans display + body (weight 600 headings, tight tracking); Geist Mono labels;
+          one blue accent (#0070F3 logo pin, #0064E2 link ink, #50A8FF on carbon);
+          flat surfaces, no shadows or gradients outside product artifacts.
+Role rules: blue is reserved for brand pin, links, focus rings, and rare status marks.
+            Black carries primary actions, active indices, and key emphasis.
+            Case studies stay monochrome; vary shape and layout, never hue.
+Reject: vermillion/paper "Build Sheet" palette, wide Archivo display (light only), heavy shadows,
+        glass, gradient text, multi-color case accents.
+```
 
 ## 1. Research
 
@@ -61,9 +78,9 @@ Media strategy: no stock photography, no fake headshots, no generated raster art
 Reject: vermillion-orange paper "Build Sheet" look, cream/beige editorial calm, harsh 1px solid white
         borders everywhere, square 4px controls, flat light bands, neon cyberpunk clutter, glassmorphism
         overload, gradient text buttons, emoji icons, drop-shadow slop.
-         NOTE: since the dual-theme rollout, "The Build Sheet" is restored as the light theme —
-         the reject list above governs the dark theme only; the light theme intentionally
-         embraces the paper/vermillion language.
+         NOTE: the reject list above governs the dark theme only. The light theme follows the
+         Vercel/Geist monochrome direction documented above; the old paper/vermillion
+         "Build Sheet" palette is retired for light.
 Token commitments: paper #07080C, white band #0E1118, carbon #05060A, ink #F3F5FA, muted #9AA3B8,
                   signal #8CEBFF, signal-hover #CDF7FF, dark-on-signal #05060A,
                   iris cyan #5EE7FF / blue #5B7CFF / violet #9D6BFF / magenta #FF5FD2,
@@ -143,7 +160,7 @@ Token commitments: paper #07080C, white band #0E1118, carbon #05060A, ink #F3F5F
   - CTA band and footer: soft aurora glows; footer masthead uses a masked vertical gradient with a prismatic dot.
   - Prismatic top hairline (2px spectrum, low-opacity) at the top of the status bar.
 - Motion tokens: `--dur-fast: 140ms`, `--dur: 220ms`, `--dur-slow: 360ms`; `--ease-out: cubic-bezier(0, 0, 0.2, 1)`, `--ease-emph: cubic-bezier(0.2, 0, 0, 1)`.
-- Micro-interactions: button background + arrow translate 2px, 1px hover lift, 0.97 press-scale on `:active`; accordion row 0fr→1fr height 280ms; artifact/scene switch fade 5px; artifact frames lift 3px on hover (vermillion border in light, ice glow in dark); scroll reveals lift 22px + 0.985 scale + fade over 600ms (easeOutExpo `cubic-bezier(0.16,1,0.3,1)`), one-time, with optional `left`/`right`/`scale`/`fade` variants (horizontal travel disabled below 720px), disabled for `prefers-reduced-motion`.
+- Micro-interactions: button background + arrow translate 2px, 1px hover lift, 0.97 press-scale on `:active`; accordion row 0fr→1fr height 280ms; artifact/scene switch fade 5px; artifact frames lift 3px on hover (neutral strong border in light, ice glow in dark); scroll reveals lift 22px + 0.985 scale + fade over 600ms (easeOutExpo `cubic-bezier(0.16,1,0.3,1)`), one-time, with optional `left`/`right`/`scale`/`fade` variants (horizontal travel disabled below 720px), disabled for `prefers-reduced-motion`.
 - No `transition: all`, no infinite decorative loops except the capability ticker (pauses on hover/focus) and the slow hero orbit — both become static under reduced motion.
 
 ## 5. Content & proof
@@ -152,10 +169,11 @@ All names, metrics, team profiles, and contact details are **sample launch conte
 
 ## 6. Quality gate
 
-- [ ] Canvas is obsidian; no light section backgrounds survive outside `.artifact` internals.
-- [ ] Ice-cyan is reserved for actions/active states/live marks; prismatic spectrum appears only in abstract artwork and hairlines.
-- [ ] Every text/background pair meets WCAG AA (≥4.5:1 body, ≥3:1 large); dark text on ice fills (`#05060A`).
-- [ ] Buttons are pills; panels use 20–28px radii and translucent frost hairlines; no harsh solid-white borders.
+- [ ] Dark: canvas is obsidian; no light section backgrounds survive outside `.artifact` internals.
+- [ ] Dark: ice-cyan is reserved for actions/active states/live marks; prismatic spectrum appears only in abstract artwork and hairlines.
+- [ ] Light: canvas is white/neutral; ink is monochrome; blue appears only as pin, links, focus, and rare status marks; case-study accents stay neutral.
+- [ ] Every text/background pair meets WCAG AA (≥4.5:1 body, ≥3:1 large) in both themes; dark text on ice fills (`#05060A`), white text on black light-theme actions.
+- [ ] Light controls use 6px/12px radii with hairline borders; dark buttons are pills with 20–28px panels and frost hairlines. No harsh borders.
 - [ ] Wordmark shows **Rivet Studio.** with **by ULX LINK** directly underneath in header, mobile menu, footer, metadata, and generated assets.
 - [ ] Build Sheet is keyboard-usable, announces updates, and carries scope into `/contact`; artifact aspect stays 0.625.
 - [ ] Every page has one H1 in `<main>`, semantic landmarks, skip link, visible focus rings, reduced-motion parity.

@@ -14,7 +14,7 @@ function readTheme(): Theme {
 
 function syncThemeColor(theme: Theme) {
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", theme === "dark" ? "#07080C" : "#F4F3EE");
+  if (meta) meta.setAttribute("content", theme === "dark" ? "#07080C" : "#FFFFFF");
 }
 
 function applyTheme(theme: Theme, persist: boolean) {

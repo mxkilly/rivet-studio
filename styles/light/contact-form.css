@@ -27,8 +27,7 @@ html[data-theme="light"] .contact-form__head .eyebrow {
 
 html[data-theme="light"] .contact-form__title {
   font-size: clamp(1.6rem, 2.4vw, 2.1rem);
-  font-weight: 800;
-  font-variation-settings: "wdth" 106;
+  font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.032em;
   color: var(--ink);
@@ -59,7 +58,7 @@ html[data-theme="light"] .contact-form__legend {
 
 html[data-theme="light"] .contact-form__legend span[aria-hidden] {
   color: var(--signal);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* Alerts ----------------------------------------------------------------- */
@@ -75,12 +74,12 @@ html[data-theme="light"] .contact-form__alert {
 
 html[data-theme="light"] .contact-form__summary {
   background: var(--signal-soft);
-  border: 1px solid #e9b7a6;
+  border: 1px solid rgba(180, 35, 24, 0.25);
   color: var(--ink);
 }
 
 html[data-theme="light"] .contact-form__summary strong {
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 
@@ -111,8 +110,8 @@ html[data-theme="light"] .contact-form__alert {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  background: #fdf3f1;
-  border: 1px solid #e7b6ad;
+  background: #fef3f2;
+  border: 1px solid #fecdca;
   color: var(--danger);
 }
 
@@ -161,7 +160,7 @@ html[data-theme="light"] .field legend {
 
 html[data-theme="light"] .field__req {
   color: var(--signal);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 html[data-theme="light"] .field__label-row {
@@ -336,7 +335,7 @@ html[data-theme="light"] .choice:has(input:checked) {
 }
 
 html[data-theme="light"] .choice:has(input:checked) input[type="radio"] {
-  accent-color: var(--signal-bright);
+  accent-color: var(--signal);
 }
 
 html[data-theme="light"] .choice:has(input:focus-visible) {
@@ -430,8 +429,7 @@ html[data-theme="light"] .contact-success__eyebrow {
 html[data-theme="light"] .contact-success__title {
   max-width: 18ch;
   font-size: clamp(1.85rem, 3.2vw, 2.75rem);
-  font-weight: 800;
-  font-variation-settings: "wdth" 106;
+  font-weight: 600;
   line-height: 0.98;
   letter-spacing: -0.035em;
   color: var(--ink);
@@ -467,14 +465,14 @@ html[data-theme="light"] .contact-success__demo {
   max-width: 60ch;
   padding: 16px 18px;
   background: var(--signal-soft);
-  border: 1px solid #e9b7a6;
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
 }
 
 html[data-theme="light"] .contact-success__demo strong {
   display: block;
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.005em;
   line-height: 1.4;
   color: var(--ink);
@@ -494,8 +492,8 @@ html[data-theme="light"] .contact-success__demo a {
 
 html[data-theme="light"] .contact-success__demo code {
   padding: 1px 4px;
-  background: rgba(255, 255, 255, 0.55);
-  border: 1px solid #e9b7a6;
+  background: var(--white);
+  border: 1px solid var(--line);
   border-radius: 3px;
   font-family: var(--font-mono);
   font-size: 0.86em;

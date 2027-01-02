@@ -3,7 +3,7 @@
  * Run with: node scripts/generate-assets.mjs
  * Requires Playwright Chromium (`npx playwright install chromium`).
  *
- * Design direction: "The Build Sheet" — the default light theme (see DESIGN.md).
+ * Design direction: Vercel/Geist-inspired monochrome light theme (see DESIGN.md).
  * Wordmark keeps "Rivet Studio." with "by ULX LINK" stacked directly underneath.
  */
 import { existsSync, mkdirSync, readdirSync } from "node:fs";
@@ -34,15 +34,14 @@ function findChromium() {
   return undefined;
 }
 
-const archivoUrl = pathToFileURL(path.join(appDir, "fonts", "Archivo-Variable-latin.woff2")).href;
+const geistUrl = pathToFileURL(path.join(appDir, "fonts", "GeistSans-Variable.woff2")).href;
 const monoUrl = pathToFileURL(path.join(appDir, "fonts", "GeistMono-Variable-latin.woff2")).href;
 
 const fontFaces = `
   @font-face {
-    font-family: "Archivo";
-    src: url("${archivoUrl}") format("woff2");
+    font-family: "Geist";
+    src: url("${geistUrl}") format("woff2");
     font-weight: 100 900;
-    font-stretch: 62% 125%;
     font-style: normal;
     font-display: block;
   }
@@ -55,26 +54,26 @@ const fontFaces = `
   }
 `;
 
-/** Build Sheet mark — ink plate, paper rivets, vermillion pin. */
+/** Monochrome mark — black plate, white rivets, Vercel-blue pin. */
 const markSvg = (size) => `
   <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 32 32" style="display:block">
-    <rect x="1" y="1" width="30" height="30" rx="5.5" fill="#11110F"/>
-    <circle cx="9.6" cy="9.6" r="2.15" fill="#F4F3EE"/>
-    <circle cx="22.4" cy="9.6" r="2.15" fill="#F4F3EE"/>
-    <circle cx="9.6" cy="22.4" r="2.15" fill="#F4F3EE"/>
-    <circle cx="22.4" cy="22.4" r="2.15" fill="#F4F3EE"/>
-    <circle cx="16" cy="16" r="3.6" fill="#D93A10"/>
+    <rect x="1" y="1" width="30" height="30" rx="7" fill="#171717"/>
+    <circle cx="9.6" cy="9.6" r="2.15" fill="#FFFFFF"/>
+    <circle cx="22.4" cy="9.6" r="2.15" fill="#FFFFFF"/>
+    <circle cx="9.6" cy="22.4" r="2.15" fill="#FFFFFF"/>
+    <circle cx="22.4" cy="22.4" r="2.15" fill="#FFFFFF"/>
+    <circle cx="16" cy="16" r="3.6" fill="#0070F3"/>
   </svg>`;
 
-/** PWA / touch icon — full-bleed ink plate with paper rivets and a vermillion pin. */
+/** PWA / touch icon — full-bleed ink plate with white rivets and a Vercel-blue pin. */
 const iconSvg = (size) => `
   <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 32 32" style="display:block">
-    <rect width="32" height="32" rx="7" fill="#11110F"/>
-    <circle cx="10.4" cy="10.4" r="2" fill="#F4F3EE"/>
-    <circle cx="21.6" cy="10.4" r="2" fill="#F4F3EE"/>
-    <circle cx="10.4" cy="21.6" r="2" fill="#F4F3EE"/>
-    <circle cx="21.6" cy="21.6" r="2" fill="#F4F3EE"/>
-    <circle cx="16" cy="16" r="3.3" fill="#D93A10"/>
+    <rect width="32" height="32" rx="7" fill="#171717"/>
+    <circle cx="10.4" cy="10.4" r="2" fill="#FFFFFF"/>
+    <circle cx="21.6" cy="10.4" r="2" fill="#FFFFFF"/>
+    <circle cx="10.4" cy="21.6" r="2" fill="#FFFFFF"/>
+    <circle cx="21.6" cy="21.6" r="2" fill="#FFFFFF"/>
+    <circle cx="16" cy="16" r="3.3" fill="#0070F3"/>
   </svg>`;
 
 const ogHtml = `<!doctype html>
@@ -83,24 +82,24 @@ ${fontFaces}
 * { margin: 0; box-sizing: border-box; }
 html, body { width: 1200px; height: 630px; overflow: hidden; }
 body {
-  background: #F4F3EE;
-  color: #11110F;
-  font-family: "Archivo", sans-serif;
+  background: #FFFFFF;
+  color: #171717;
+  font-family: "Geist", sans-serif;
   font-synthesis: none;
   position: relative;
 }
 .topbar {
   position: relative; z-index: 2;
-  height: 46px; background: #151513; color: #A8A69E;
-  border-bottom: 1px solid #33322E;
+  height: 46px; background: #0A0A0A; color: #A1A1A1;
+  border-bottom: 1px solid #2E2E2E;
   display: flex; align-items: center; justify-content: space-between;
   padding: 0 48px;
   font-family: "Geist Mono", monospace; font-size: 12px; font-weight: 500;
   letter-spacing: 0.1em; text-transform: uppercase;
 }
 .topbar span { display: inline-flex; align-items: center; gap: 10px; }
-.topbar .primary { color: #F2F1EC; }
-.live { width: 7px; height: 7px; border-radius: 50%; background: #6FE3A1; }
+.topbar .primary { color: #EDEDED; }
+.live { width: 7px; height: 7px; border-radius: 50%; background: #0070F3; }
 .main {
   position: relative; z-index: 2;
   padding: 40px 48px 0; display: flex; justify-content: space-between; gap: 36px;
@@ -109,37 +108,37 @@ body {
 .eyebrow {
   display: flex; align-items: center; gap: 12px;
   font-family: "Geist Mono", monospace; font-size: 12px; font-weight: 500;
-  letter-spacing: 0.1em; text-transform: uppercase; color: #5E5D57;
+  letter-spacing: 0.1em; text-transform: uppercase; color: #666666;
 }
 .eyebrow::before {
-  content: ""; width: 8px; height: 8px; background: #D93A10;
+  content: ""; width: 8px; height: 8px; background: #171717;
 }
 .lockup { display: flex; align-items: center; gap: 20px; margin-top: 24px; }
 .lockup svg { flex: none; }
 .locktext { min-width: 0; }
 .wordmark {
-  font-size: 90px; font-weight: 850; font-variation-settings: "wdth" 112;
-  line-height: 0.84; letter-spacing: -0.05em; color: #11110F; white-space: nowrap;
+  font-size: 90px; font-weight: 600;
+  line-height: 0.9; letter-spacing: -0.055em; color: #171717; white-space: nowrap;
 }
-.wordmark i { font-style: normal; color: #D93A10; }
+.wordmark i { font-style: normal; color: #0070F3; }
 .by {
   margin-top: 13px;
   font-family: "Geist Mono", monospace; font-size: 19px; font-weight: 500;
-  letter-spacing: 0.2em; line-height: 1; color: #5E5D57; white-space: nowrap;
+  letter-spacing: 0.2em; line-height: 1; color: #666666; white-space: nowrap;
 }
 .rule {
   height: 1px; margin-top: 28px;
-  background: #B9B7AE;
+  background: #EBEBEB;
 }
 .tagline {
   margin-top: 24px;
-  font-size: 42px; font-weight: 800; font-variation-settings: "wdth" 108;
-  line-height: 0.98; letter-spacing: -0.035em; color: #11110F;
+  font-size: 42px; font-weight: 600;
+  line-height: 1.05; letter-spacing: -0.045em; color: #171717;
 }
 .tagline small {
   display: block; margin-top: 15px;
   font-family: "Geist Mono", monospace; font-size: 11.5px; font-weight: 500;
-  letter-spacing: 0.09em; text-transform: uppercase; color: #5E5D57;
+  letter-spacing: 0.09em; text-transform: uppercase; color: #666666;
   line-height: 1.5;
 }
 .card {
@@ -147,43 +146,43 @@ body {
   width: 320px; flex: none; align-self: flex-start;
   margin-top: 6px;
   background: #FFFFFF;
-  border: 1px solid #11110F;
-  border-radius: 6px; overflow: hidden;
+  border: 1px solid #EBEBEB;
+  border-radius: 12px; overflow: hidden;
 }
 .card__head {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 15px 20px; background: #151513;
-  border-bottom: 1px solid #33322E;
+  padding: 15px 20px; background: #0A0A0A;
+  border-bottom: 1px solid #2E2E2E;
   font-family: "Geist Mono", monospace; font-size: 10px; font-weight: 500;
-  letter-spacing: 0.1em; text-transform: uppercase; color: #A8A69E;
+  letter-spacing: 0.1em; text-transform: uppercase; color: #A1A1A1;
 }
 .card__head span { display: inline-flex; align-items: center; gap: 9px; }
 .card__head span::before {
-  content: ""; width: 7px; height: 7px; background: #FF6A3B;
+  content: ""; width: 7px; height: 7px; background: #FFFFFF;
 }
-.card__head b { color: #FF6A3B; font-weight: 600; }
+.card__head b { color: #50A8FF; font-weight: 600; }
 .card__row {
   display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
-  padding: 19px 20px; border-bottom: 1px solid #D8D6CE;
+  padding: 19px 20px; border-bottom: 1px solid #EBEBEB;
 }
-.card__row span { font-size: 22px; font-weight: 700; font-variation-settings: "wdth" 104; letter-spacing: -0.025em; color: #11110F; }
-.card__row strong { font-family: "Geist Mono", monospace; font-size: 13px; font-weight: 600; color: #11110F; letter-spacing: 0.01em; }
-.card__row small { display: block; margin-top: 5px; font-size: 11px; color: #5E5D57; letter-spacing: 0; font-weight: 400; font-variation-settings: normal; }
-.card__row--signal strong { color: #B62E0A; }
+.card__row span { font-size: 22px; font-weight: 600; letter-spacing: -0.03em; color: #171717; }
+.card__row strong { font-family: "Geist Mono", monospace; font-size: 13px; font-weight: 600; color: #171717; letter-spacing: 0.01em; }
+.card__row small { display: block; margin-top: 5px; font-size: 11px; color: #666666; letter-spacing: 0; font-weight: 400; }
+.card__row--signal strong { color: #0064E2; }
 .card__foot {
   padding: 15px 20px;
   font-family: "Geist Mono", monospace; font-size: 9.5px; font-weight: 500;
-  letter-spacing: 0.08em; text-transform: uppercase; color: #5E5D57;
+  letter-spacing: 0.08em; text-transform: uppercase; color: #666666;
   display: flex; justify-content: space-between; gap: 8px;
 }
-.card__foot span:last-child { color: #11110F; }
+.card__foot span:last-child { color: #171717; }
 .foot {
   position: absolute; left: 48px; right: 48px; bottom: 26px; z-index: 2;
   display: flex; justify-content: space-between; align-items: center;
   font-family: "Geist Mono", monospace; font-size: 11px; font-weight: 500;
-  letter-spacing: 0.08em; text-transform: uppercase; color: #5E5D57;
+  letter-spacing: 0.08em; text-transform: uppercase; color: #666666;
 }
-.foot b { color: #11110F; font-weight: 600; }
+.foot b { color: #171717; font-weight: 600; }
 </style></head>
 <body>
   <div class="topbar">
@@ -223,7 +222,7 @@ body {
 const iconHtml = (size) => `<!doctype html>
 <html><head><meta charset="utf-8"><style>
 * { margin: 0; padding: 0; }
-html, body { width: ${size}px; height: ${size}px; overflow: hidden; background: #11110F; }
+html, body { width: ${size}px; height: ${size}px; overflow: hidden; background: #171717; }
 svg { display: block; }
 </style></head><body>${iconSvg(size)}</body></html>`;
 

@@ -141,14 +141,14 @@ export function CampaignMock() {
                   </span>
                 ))}
               </div>
-              <label className="cv-field">
+              <div className="cv-field">
                 <span>Custom amount</span>
-                <input className="cv-input" type="text" defaultValue="50" />
-              </label>
-              <label className="cv-field cv-field--check">
-                <input type="checkbox" defaultChecked />
+                <span className="cv-input">50</span>
+              </div>
+              <div className="cv-field cv-field--check">
+                <span className="cv-check" aria-hidden="true">✓</span>
                 <span>Make this a monthly gift</span>
-              </label>
+              </div>
               <span className="cv-btn cv-btn--dark cv-btn--full">Donate securely →</span>
               <p className="cv-fine">
                 Powered by Stripe · 2.2% + 30¢ processing · Receipt emailed automatically

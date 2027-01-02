@@ -12,10 +12,10 @@ type MarkProps = {
   size: number;
 };
 
-/** Build Sheet mark — ink plate, paper rivets, vermillion pin. Used by the default light theme. */
+/** Monochrome mark — black plate, white rivets, Vercel-blue pin. Used by the default light theme. */
 function BuildSheetMark({ variant, size }: MarkProps) {
-  const plate = variant === "dark" ? "#11110F" : "#F4F3EE";
-  const rivet = variant === "dark" ? "#F4F3EE" : "#151513";
+  const plate = variant === "dark" ? "#171717" : "#FAFAFA";
+  const rivet = variant === "dark" ? "#FFFFFF" : "#171717";
 
   return (
     <svg
@@ -27,12 +27,12 @@ function BuildSheetMark({ variant, size }: MarkProps) {
       aria-hidden="true"
       focusable="false"
     >
-      <rect x="1" y="1" width="30" height="30" rx="5.5" fill={plate} />
+      <rect x="1" y="1" width="30" height="30" rx="7" fill={plate} />
       <circle cx="9.6" cy="9.6" r="2.15" fill={rivet} />
       <circle cx="22.4" cy="9.6" r="2.15" fill={rivet} />
       <circle cx="9.6" cy="22.4" r="2.15" fill={rivet} />
       <circle cx="22.4" cy="22.4" r="2.15" fill={rivet} />
-      <circle cx="16" cy="16" r="3.6" fill="#D93A10" />
+      <circle cx="16" cy="16" r="3.6" fill="#0070F3" />
     </svg>
   );
 }

@@ -45,8 +45,7 @@ html[data-theme="light"] .contact-trust__item:last-child {
 
 html[data-theme="light"] .contact-trust__num {
   font-size: 1.5rem;
-  font-weight: 800;
-  font-variation-settings: "wdth" 106;
+  font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1;
   color: var(--ink);
@@ -80,6 +79,8 @@ html[data-theme="light"] .contact-direct {
 }
 
 html[data-theme="light"] .contact-direct .eyebrow {
+  display: flex;
+  width: fit-content;
   color: var(--carbon-muted);
 }
 
@@ -94,8 +95,7 @@ html[data-theme="light"] .contact-direct__email {
   border-bottom: 1px solid var(--carbon-line);
   color: var(--carbon-text);
   font-size: clamp(1.22rem, 1.7vw, 1.55rem);
-  font-weight: 700;
-  font-variation-settings: "wdth" 104;
+  font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.15;
   transition:
@@ -188,7 +188,7 @@ html[data-theme="light"] .contact-next__num {
 html[data-theme="light"] .contact-next strong {
   display: block;
   font-size: 0.9rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.012em;
   line-height: 1.35;
   color: var(--ink);

@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: CasePageProps): Promise<Metad
   }
 
   return {
-    title: project.metaTitle,
+    title: project.metaTitle.length > 45 ? `${project.client} case study` : project.metaTitle,
     description: project.summary,
     alternates: { canonical: `/work/${project.slug}` },
     openGraph: {

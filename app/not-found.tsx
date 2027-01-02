@@ -13,14 +13,14 @@ export const metadata: Metadata = {
 
 const suggestions = [
   { label: "Services", href: "/services", note: "Websites, apps, commerce, automation" },
-  { label: "Selected work", href: "/work", note: "Four builds, measured after launch" },
+  { label: "Selected work", href: "/work", note: "Case studies and product builds" },
   { label: "How we work", href: "/process", note: "Four phases, no black boxes" },
   { label: "Pricing", href: "/pricing", note: "Fixed quotes from $4,800" },
 ];
 
 export default function NotFound() {
   return (
-    <section className="not-found" aria-labelledby="not-found-title">
+    <main id="main" className="not-found" aria-labelledby="not-found-title">
       <div className="container not-found__inner">
         <div className="not-found__top">
           <p className="eyebrow">Error 404 / page missing</p>
@@ -69,6 +69,6 @@ export default function NotFound() {
           ))}
         </nav>
       </div>
-    </section>
+    </main>
   );
 }

@@ -57,7 +57,7 @@ html[data-theme="light"] .site-header__bar {
   top: 0;
   z-index: 90;
   height: var(--header-h);
-  background: rgba(244, 243, 238, 0.94);
+  background: rgba(255, 255, 255, 0.92);
   -webkit-backdrop-filter: blur(14px) saturate(1.1);
   backdrop-filter: blur(14px) saturate(1.1);
   border-bottom: 1px solid var(--line);
@@ -125,8 +125,7 @@ html[data-theme="light"] .logo__lock {
 html[data-theme="light"] .logo__word {
   font-family: var(--font-display);
   font-size: 1.28rem;
-  font-weight: 800;
-  font-variation-settings: "wdth" 112;
+  font-weight: 600;
   letter-spacing: -0.052em;
   line-height: 0.9;
   color: inherit;
@@ -314,7 +313,7 @@ html[data-theme="light"] .mobile-menu[open] {
 }
 
 html[data-theme="light"] .mobile-menu::backdrop {
-  background: rgba(17, 17, 15, 0.6);
+  background: rgba(23, 23, 23, 0.6);
 }
 
 html[data-theme="light"] .mobile-menu__inner {
@@ -376,8 +375,7 @@ html[data-theme="light"] .mobile-menu__nav a {
   min-height: 60px;
   border-bottom: 1px solid var(--carbon-line);
   font-size: clamp(1.7rem, 7.4vw, 2.3rem);
-  font-weight: 800;
-  font-variation-settings: "wdth" 110;
+  font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1;
   color: var(--carbon-text);

@@ -2,10 +2,10 @@
 
 A complete, production-minded marketing site for **Rivet Studio** — a fictional digital studio offering website design, software engineering, e-commerce, mobile apps, and AI automation.
 
-The site ships in **two themes** with a header toggle — **light by default**, persisted in `localStorage`, applied before first paint (no flash):
+The site ships in **two themes** with a visible toggle in the header (plus the mobile menu and footer) — **light by default**, persisted in `localStorage` under `rivet-theme`, applied before first paint (no flash):
 
-- **“The Build Sheet”** (light, default) — paper canvas, black ink, a single vermillion accent, hairline rules, broadsheet-scale type, and a carbon command bar.
-- **“Prismatic Obsidian”** (dark) — obsidian canvas, ice-cyan accent, prismatic gradients, pill controls, and a spectral aperture hero.
+- **Vercel/Geist monochrome** (light, default) — white canvas, neutral grays and black ink, hairline borders, Geist Sans display/body type, rounded 6/12px controls, and a single Vercel-blue accent (`#0070F3` pin, `#0064E2` link ink).
+- **“Prismatic Obsidian”** (dark) — obsidian canvas, ice-cyan accent, prismatic gradients, pill controls, Archivo display type, and a spectral aperture hero.
 
 No stock photography, no generated images — every visual on the site, including the four product interfaces in the case studies, is drawn in HTML, CSS, and SVG.
 
@@ -15,7 +15,7 @@ No stock photography, no generated images — every visual on the site, includin
 
 - **Next.js 16** (App Router, React 19, TypeScript, Turbopack build)
 - **Plain CSS** — every stylesheet exists twice under `styles/light/` and `styles/dark/`, scoped to `html[data-theme="light"]` / `html[data-theme="dark"]` and imported side by side at each usage site. No Tailwind, no CSS-in-JS.
-- **Self-hosted variable fonts** — Archivo (wdth 62–125, wght 100–900) and Geist Mono, subsets in `app/fonts/`.
+- **Self-hosted variable fonts** — Geist Sans (light display/body), Archivo (wdth 62–125, wght 100–900; dark display/body), and Geist Mono, subsets in `app/fonts/`.
 - **lucide-react** icons.
 - **Playwright + axe-core** for the automated visual, interaction, and accessibility QA suite.
 
@@ -58,14 +58,14 @@ The project is a standard Next.js app and deploys to [Vercel](https://vercel.com
 
    | Variable | Required | Notes |
    | --- | --- | --- |
-    | `NEXT_PUBLIC_SITE_URL` | Live only | Primary domain URL. Preview builds use the Vercel deployment URL if unset. |
-    | `NEXT_PUBLIC_SITE_LIVE` | Live only | Set to `true` **only after** content and contact delivery are verified. Enables indexing, sitemap and robots crawling. |
-   | `RESEND_API_KEY` | Optional | Enables real email delivery of project briefs. |
-   | `CONTACT_TO_EMAIL` | Optional | Recipient inbox (comma-separated allowed). Required with `RESEND_API_KEY`. |
-   | `CONTACT_FROM_EMAIL` | Optional | Verified Resend sender. |
-   | `CONTACT_WEBHOOK_URL` | Optional | Alternative to Resend: any endpoint accepting POST JSON. |
+   | `NEXT_PUBLIC_SITE_URL` | Live only | Primary domain URL. Preview builds use the Vercel deployment URL if unset. |
+   | `NEXT_PUBLIC_SITE_LIVE` | Live only | Set to `true` **only after** content and contact delivery are verified. Enables indexing, sitemap and robots crawling. |
+   | `RESEND_API_KEY` | Preview/Prod for contact | Enables real email delivery of project briefs. |
+   | `CONTACT_TO_EMAIL` | With Resend | Recipient inbox (comma-separated allowed). Required with `RESEND_API_KEY`. |
+   | `CONTACT_FROM_EMAIL` | With Resend | Verified Resend sender. |
+   | `CONTACT_WEBHOOK_URL` | Alternative | Alternative to Resend: any endpoint accepting POST JSON. |
 
-    Without a delivery provider, Vercel rejects form submissions with HTTP 503; it never claims an enquiry was saved to ephemeral storage. Local development still supports demo mode.
+   Without a delivery provider, Vercel rejects form submissions with HTTP 503; it never claims an enquiry was saved to ephemeral storage. Local development still supports demo mode.
 4. **Filesystem notes** — Vercel mounts the project read-only. Admin editing is disabled on Vercel until the JSON store is replaced with a durable database and production-grade authentication. In-memory rate limits are per-instance (best-effort).
 5. **Custom domain** — add it under Project → Settings → Domains only after launch content is verified; set `NEXT_PUBLIC_SITE_URL` to the primary domain and redeploy.
 6. **Security headers** are set in `next.config.ts` (`headers()`) and apply on Vercel automatically.
@@ -84,7 +84,9 @@ Copy `.env.example` to `.env.local` and adjust as needed.
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Public origin used for canonical URLs, Open Graph, JSON-LD, sitemap, robots. Defaults to `https://rivet.studio`. |
+| `NEXT_PUBLIC_SITE_URL` | Public origin used for canonical URLs, Open Graph, JSON-LD, sitemap, robots. Defaults to the Vercel deployment URL in previews, then `https://rivet.studio`. |
+| `NEXT_PUBLIC_SITE_LIVE` | Set to `true` to enable indexing, sitemap entries, and crawling. Unset keeps previews non-indexable. |
+| `ADMIN_PASSWORD` / `ADMIN_SESSION_SECRET` | Studio desk login for local/self-host use. Admin writes and login are disabled on Vercel. |
 | `RESEND_API_KEY` | Optional. Resend API key for real email delivery of project briefs. |
 | `CONTACT_TO_EMAIL` | Recipient inbox (comma-separated allowed). Required with `RESEND_API_KEY`. |
 | `CONTACT_FROM_EMAIL` | Verified Resend sender, e.g. `Rivet Studio <briefs@rivet.studio>`. |
@@ -109,7 +111,8 @@ The in-memory rate limiter and local brief log are intentionally simple. A temp 
 | `/` | Hero, **Build Sheet live estimator**, studio facts, client strip, services accordion, featured work, operating standards (carbon band), process, pricing summary, FAQ, CTA. |
 | `/services` | Six services in detail, shared baseline, engagement shapes, FAQ. Supports deep links like `/services#ai-automation`. |
 | `/work` | Filterable case-study index (`?focus=web-apps`, `e-commerce`, `ai-automation`). |
-| `/work/[slug]` | Four case studies with code-native product artifacts, metrics, challenge, approach, scope, stack, quote, next case. |
+| `/industries` | Industry-focused pages linking to relevant services, work, and proof. |
+| `/work/[slug]` | Seven case studies with code-native product artifacts, metrics, challenge, approach, scope, stack, quote, next case. |
 | `/process` | Four-phase tabbed explorer with fictional artifacts for each phase, operating rules, team, toolkit, FAQ. |
 | `/pricing` | Three engagements, 12-row comparison table, price factors, payment terms, FAQ. Deep-linkable `/pricing#sprint`, `#project`, `#partner`. |
 | `/contact` | Project brief with client + server validation, focus management, honest success states. `?type=website\|web-app\|ecommerce\|automation\|mobile\|not-sure` preselects the service server-side. |
@@ -124,7 +127,7 @@ The in-memory rate limiter and local brief log are intentionally simple. A temp 
 app/
   layout.tsx           metadata, fonts, theme init, skip link, header/footer, Organization JSON-LD
   page.tsx + styles/   homepage
-  services/ work/ process/ pricing/ contact/ privacy/ terms/
+  services/ work/ industries/ process/ pricing/ contact/ privacy/ terms/
   work/[slug]/         case study template
   api/contact/route.ts contact endpoint
   sitemap.ts robots.ts manifest.ts not-found.tsx icon.svg apple-icon.png
@@ -132,10 +135,10 @@ components/
   SiteHeader / SiteFooter / CtaBand / FaqSection / PageIntro / Reveal
   BuildSheet / ServiceAccordion / ProcessExplorer / ContactForm
   ThemeToggle          light/dark switch (localStorage + no-flash init)
-  Logo                 dual mark: Build Sheet (light) + Prismatic (dark)
+  Logo                 dual mark: monochrome/Vercel-blue (light) + Prismatic (dark)
   ProjectRow + artifacts/ (Harbor Health, Ledgerly, Cedar & Stone, Northline Ops)
 styles/
-  light/               "The Build Sheet" — scoped to html[data-theme="light"]
+  light/               Vercel/Geist monochrome — scoped to html[data-theme="light"]
   dark/                "Prismatic Obsidian" — scoped to html[data-theme="dark"]
 lib/
   site.ts build-sheets.ts services.ts projects.ts process.ts
@@ -152,11 +155,11 @@ DESIGN.md              locked direction, reference notes, tokens, decision ledge
 
 Two themes share one markup tree; every rule is scoped under `html[data-theme="light"]` or `html[data-theme="dark"]`.
 
-**Light — “The Build Sheet” (default):**
+**Light — Vercel/Geist monochrome (default):**
 
-- **Surfaces:** paper `#F4F3EE`, white, carbon `#151513`, signal `#D93A10` (`#FF6A3B` for text/actions on carbon), success `#1F7A4A` / `#6FE3A1`.
-- **Shape:** flat. 4px control radius, 6px panel radius, pill only for status. No drop shadows, no gradients, no glass.
-- **Type:** Archivo display at weight 800 / width 106–114 for headlines; Geist Mono uppercase for labels and annotations; 16–18px body copy capped near 65ch.
+- **Surfaces:** white `#FFFFFF` canvas, neutral grays `#FAFAFA` / `#F2F2F2` / `#EBEBEB`, ink `#171717`, carbon `#0A0A0A`, black primary actions, Vercel blue `#0070F3` logo pin and `#0064E2` link ink.
+- **Shape:** flat and reductive. 6px control radius, 12px panel radius, hairline borders, no drop shadows, no gradients, no glass. Case-study pages share the neutral palette and vary only by layout motif (cards, ledger rows, arches, console).
+- **Type:** Geist Sans display/body at weight 600 for headings; Geist Mono uppercase for labels and annotations; 16–18px body copy capped near 65ch.
 
 **Dark — “Prismatic Obsidian”:**
 
@@ -179,7 +182,7 @@ More background, reference synthesis, and the decision ledger are in [`DESIGN.md
 
 ## Regenerating brand images
 
-`og.png`, `icon-192.png`, `icon-512.png`, and `app/apple-icon.png` were rendered from HTML using Playwright:
+`og.png`, `icon-192.png`, `icon-512.png`, and `app/apple-icon.png` are rendered from HTML using Playwright in the light monochrome/Vercel-blue theme:
 
 ```bash
 node scripts/generate-assets.mjs

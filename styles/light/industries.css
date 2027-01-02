@@ -52,8 +52,7 @@ html[data-theme="light"] .industry-card__body {
 html[data-theme="light"] .industry-card__name {
   color: var(--ink);
   font-size: clamp(1.2rem, 1.6vw, 1.5rem);
-  font-weight: 700;
-  font-variation-settings: "wdth" 104;
+  font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
@@ -156,8 +155,7 @@ html[data-theme="light"] .industry-proof__metrics {
 html[data-theme="light"] .industry-proof__metrics dt {
   color: var(--ink);
   font-size: clamp(1.6rem, 2.4vw, 2.2rem);
-  font-weight: 800;
-  font-variation-settings: "wdth" 108;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: -0.03em;
 }
@@ -188,7 +186,7 @@ html[data-theme="light"] .industry-proof__quote figcaption strong {
   display: block;
   color: var(--ink);
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 html[data-theme="light"] .industry-proof__quote figcaption em {
@@ -238,8 +236,7 @@ html[data-theme="light"] .industry-card-detail__title {
   margin-bottom: 10px;
   color: var(--ink);
   font-size: 1.15rem;
-  font-weight: 700;
-  font-variation-settings: "wdth" 104;
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.015em;
 }
@@ -298,8 +295,7 @@ html[data-theme="light"] .industry-focus__item h3 {
   margin-bottom: 6px;
   color: var(--ink);
   font-size: 1.1rem;
-  font-weight: 700;
-  font-variation-settings: "wdth" 104;
+  font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.015em;
 }
@@ -353,8 +349,7 @@ html[data-theme="light"] .industry-next__title {
   grid-column: 1;
   color: var(--ink);
   font-size: clamp(1.1rem, 1.8vw, 1.5rem);
-  font-weight: 700;
-  font-variation-settings: "wdth" 104;
+  font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.02em;
   transition: color var(--dur-fast) var(--ease-out);

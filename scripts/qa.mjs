@@ -5,6 +5,8 @@
  *   npm run build
  *   node scripts/qa.mjs            (starts `next start` on port 4317 automatically)
  *   QA_BASE_URL=http://localhost:3000 node scripts/qa.mjs   (test an already-running server)
+ *   QA_ROUTES=home,case-campaign,not-found QA_VIEWPORTS=desktop node scripts/qa.mjs
+ *   QA_SWEEP_ONLY=1 QA_ROUTES=home QA_VIEWPORTS=desktop node scripts/qa.mjs
  *
  * Outputs screenshots and report.json to qa-artifacts/ (gitignored).
  */
@@ -153,6 +155,18 @@ const viewports = [
   { name: "mobile", width: 390, height: 844 },
   { name: "narrow", width: 360, height: 800 },
 ];
+const selectedRoutes = process.env.QA_ROUTES?.split(",").map((name) => name.trim()).filter(Boolean);
+const selectedViewports = process.env.QA_VIEWPORTS?.split(",").map((name) => name.trim()).filter(Boolean);
+if (selectedRoutes) {
+  const unknown = selectedRoutes.filter((name) => !routes.some((route) => route.name === name));
+  if (unknown.length) throw new Error(`Unknown QA route(s): ${unknown.join(", ")}`);
+  routes.splice(0, routes.length, ...routes.filter((route) => selectedRoutes.includes(route.name)));
+}
+if (selectedViewports) {
+  const unknown = selectedViewports.filter((name) => !viewports.some((viewport) => viewport.name === name));
+  if (unknown.length) throw new Error(`Unknown QA viewport(s): ${unknown.join(", ")}`);
+  viewports.splice(0, viewports.length, ...viewports.filter((viewport) => selectedViewports.includes(viewport.name)));
+}
 
 async function autoScroll(page) {
   await page.evaluate(async () => {
@@ -262,7 +276,7 @@ async function runAxe(page) {
     id: violation.id,
     impact: violation.impact,
     help: violation.help,
-    nodes: violation.nodes.slice(0, 4).map((node) => ({
+    nodes: violation.nodes.map((node) => ({
       target: node.target.join(" "),
       html: node.html.slice(0, 180),
       summary: (node.failureSummary ?? "").replace(/\s+/g, " ").slice(0, 240),
@@ -391,7 +405,7 @@ async function sweep(browser) {
             fail(
               scope,
               `axe ${violation.id} (${violation.impact ?? "n/a"}) ×${violation.nodeCount}: ${violation.help}`,
-              violation.nodes.map((n) => `${n.target} → ${n.summary}`).join(" || "),
+              violation.nodes.slice(0, 4).map((n) => `${n.target} → ${n.summary}`).join(" || "),
             );
           }
         }
@@ -537,6 +551,62 @@ async function testProcessExplorer(page) {
   await page.keyboard.press("Home");
   await page.waitForTimeout(300);
   assert((await page.locator('[role="tabpanel"]:visible').getAttribute("id")) === "phase-panel-01", "process", "Home returns to Discover");
+}
+
+async function testThemeToggle(browser) {
+  console.log("\n== Interaction: Theme toggle, persistence, dark-theme contrast ==");
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await context.newPage();
+  await page.goto(`${baseURL}/`, { waitUntil: "networkidle" });
+  const readTheme = () =>
+    page.evaluate(() => ({
+      theme: document.documentElement.dataset.theme,
+      stored: localStorage.getItem("rivet-theme"),
+      meta: document.querySelector('meta[name="theme-color"]')?.getAttribute("content"),
+      scheme: document.documentElement.style.colorScheme,
+    }));
+  const initial = await readTheme();
+  assert(initial.theme === "light" && initial.stored === null, "theme", "new visitors default to the light theme", JSON.stringify(initial));
+  assert(initial.meta?.toUpperCase() === "#FFFFFF", "theme", "light theme-color is #FFFFFF", String(initial.meta));
+
+  const headerToggle = page.locator(".site-header__actions .theme-toggle");
+  assert(await headerToggle.isVisible(), "theme", "header theme toggle is visible on desktop");
+  await headerToggle.click();
+  await page.waitForTimeout(150);
+  const dark = await readTheme();
+  assert(dark.theme === "dark" && dark.stored === "dark", "theme", "header toggle switches to dark and persists under rivet-theme", JSON.stringify(dark));
+  assert(dark.meta?.toUpperCase() === "#07080C", "theme", "dark theme-color is #07080C", String(dark.meta));
+
+  await page.reload({ waitUntil: "networkidle" });
+  const reloaded = await readTheme();
+  assert(reloaded.theme === "dark", "theme", "dark choice survives a reload before paint", JSON.stringify(reloaded));
+
+  const darkAxe = await runAxe(page);
+  assert(darkAxe.length === 0, "theme", "axe: 0 violations on home in dark theme", darkAxe.map((v) => `${v.id}×${v.nodeCount}`).join(", "));
+
+  await page.locator(".site-header__actions .theme-toggle").click();
+  await page.waitForTimeout(150);
+  const light = await readTheme();
+  assert(light.theme === "light" && light.stored === "light", "theme", "second toggle returns to light and persists", JSON.stringify(light));
+
+  await page.evaluate(() => localStorage.removeItem("rivet-theme"));
+  await page.reload({ waitUntil: "networkidle" });
+  assert((await readTheme()).theme === "light", "theme", "clearing storage restores the light default");
+  await context.close();
+
+  const mobile = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const mpage = await mobile.newPage();
+  await mpage.goto(`${baseURL}/`, { waitUntil: "networkidle" });
+  assert(await mpage.locator(".site-header__actions .theme-toggle").isVisible(), "theme", "header theme toggle is visible at 390px");
+  await mpage.locator(".menu-toggle").click();
+  await mpage.waitForTimeout(200);
+  const menuToggle = mpage.locator("dialog.mobile-menu .theme-toggle");
+  assert(await menuToggle.isVisible(), "theme", "theme toggle is available inside the mobile menu");
+  await menuToggle.click();
+  await mpage.waitForTimeout(150);
+  const mobileTheme = await mpage.evaluate(() => document.documentElement.dataset.theme);
+  assert(mobileTheme === "dark", "theme", "mobile menu toggle switches theme", String(mobileTheme));
+  await mobile.close();
 }
 
 async function testMobileMenu(browser) {
@@ -812,19 +882,22 @@ async function main() {
   try {
     await sweep(browser);
 
-    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-    const page = await context.newPage();
-    await testBuildSheet(page);
-    await testServices(page);
-    await testWorkFilter(page);
-    await testProcessExplorer(page);
-    await context.close();
+    if (process.env.QA_SWEEP_ONLY !== "1") {
+      const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const page = await context.newPage();
+      await testBuildSheet(page);
+      await testServices(page);
+      await testWorkFilter(page);
+      await testProcessExplorer(page);
+      await context.close();
 
-    await testMobileMenu(browser);
-    await testContact(browser);
-    await testReducedMotion(browser);
-    await testLinks(browser);
-    await testNotFound(browser);
+      await testThemeToggle(browser);
+      await testMobileMenu(browser);
+      await testContact(browser);
+      await testReducedMotion(browser);
+      await testLinks(browser);
+      await testNotFound(browser);
+    }
   } finally {
     await browser.close();
     if (serverProcess && !serverProcess.killed) {

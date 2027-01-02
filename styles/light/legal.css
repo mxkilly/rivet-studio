@@ -131,8 +131,7 @@ html[data-theme="light"] .legal-section__num {
 
 html[data-theme="light"] .legal-section h2 {
   font-size: clamp(1.35rem, 2vw, 1.7rem);
-  font-weight: 800;
-  font-variation-settings: "wdth" 104;
+  font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.026em;
   color: var(--ink);
@@ -141,7 +140,7 @@ html[data-theme="light"] .legal-section h2 {
 html[data-theme="light"] .legal-section h3 {
   margin-top: 22px;
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.3;
   color: var(--ink);

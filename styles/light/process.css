@@ -76,8 +76,7 @@ html[data-theme="light"] .rule__num {
 
 html[data-theme="light"] .rule h3 {
   font-size: clamp(1.2rem, 1.65vw, 1.5rem);
-  font-weight: 700;
-  font-variation-settings: "wdth" 104;
+  font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.024em;
   color: var(--carbon-text);
@@ -191,8 +190,7 @@ html[data-theme="light"] .member:nth-child(even) .member__tile-dot {
 
 html[data-theme="light"] .member__initials {
   font-size: clamp(2.9rem, 5.1vw, 5rem);
-  font-weight: 800;
-  font-variation-settings: "wdth" 114;
+  font-weight: 600;
   line-height: 0.8;
   letter-spacing: -0.055em;
   color: var(--paper);
@@ -228,8 +226,7 @@ html[data-theme="light"] .member:nth-child(even) .member__tile-base {
 html[data-theme="light"] .member__name {
   margin-top: 18px;
   font-size: 1.22rem;
-  font-weight: 700;
-  font-variation-settings: "wdth" 104;
+  font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.025em;
   color: var(--ink);
@@ -283,7 +280,7 @@ html[data-theme="light"] .team__note {
 
 html[data-theme="light"] .team__note span:first-child {
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.015em;
   color: var(--ink);
 }

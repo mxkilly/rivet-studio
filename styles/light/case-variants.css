@@ -1,11 +1,11 @@
 /* ==========================================================================
-   Case study — per-project identities (Build Sheet / light)
+   Case study — per-project identities (Vercel / light, monochrome)
    Each /work/[slug] page carries a .case-page.case--{slug} wrapper and gets
-   its own palette, shape language, and layout motif:
-     harbor-health  → "Tidal"      cool clinical teal, rounded cards
-     ledgerly       → "Ledger"     precise green hairlines, ledger rows
-     cedar-and-stone→ "Atelier"    warm clay, arches, editorial spacing
-     northline-ops  → "Console"    asphalt + amber, status dots, readouts
+   its own shape language and layout motif while sharing one neutral palette:
+     harbor-health  → "Tidal"      soft cards, rounded chips
+     ledgerly       → "Ledger"     precise hairlines, ledger rows
+     cedar-and-stone→ "Atelier"    arches, editorial spacing
+     northline-ops  → "Console"    neutral tint, status dots, readouts
    Light theme stays flat per DESIGN.md: tinted surfaces and hairlines only,
    no shadows or glass. Selectors use .case-page.case--{slug} so every rule
    outranks the shared case-study.css rules at every breakpoint.
@@ -17,8 +17,8 @@ html[data-theme="light"] .case-page {
   --case-accent: var(--signal);
   --case-accent-ink: var(--signal-ink);
   --case-accent-soft: var(--signal-soft);
-  --case-accent-line: rgba(217, 58, 16, 0.28);
-  --case-tint: var(--paper);
+  --case-accent-line: var(--line);
+  --case-tint: var(--white);
   --case-radius: var(--radius-md);
 }
 
@@ -42,11 +42,11 @@ html[data-theme="light"] .case-page .case-facts dt {
    ======================================================================== */
 
 html[data-theme="light"] .case--harbor-health {
-  --case-accent: #0c6570;
-  --case-accent-ink: #0c6570;
-  --case-accent-soft: #e9f2f2;
-  --case-accent-line: rgba(12, 101, 112, 0.24);
-  --case-tint: #f0f6f6;
+  --case-accent: #171717;
+  --case-accent-ink: #171717;
+  --case-accent-soft: #fafafa;
+  --case-accent-line: #eaeaea;
+  --case-tint: #fafafa;
   --case-radius: 16px;
 }
 
@@ -70,7 +70,7 @@ html[data-theme="light"] .case--harbor-health .case-facts > div:first-child {
 /* Showcase: a soft tide wash rising behind the artifact. */
 html[data-theme="light"] .case--harbor-health .case-showcase {
   background:
-    radial-gradient(880px 420px at 50% -10%, rgba(12, 101, 112, 0.1), transparent 65%),
+    radial-gradient(880px 420px at 50% -10%, rgba(23, 23, 23, 0.05), transparent 65%),
     var(--white);
 }
 
@@ -122,15 +122,15 @@ html[data-theme="light"] .case--harbor-health .case-spec__tags .tag {
   background: var(--case-accent-soft);
 }
 
-/* Quote band: carbon with a deep-teal horizon. */
+/* Quote band: carbon with a soft light horizon. */
 html[data-theme="light"] .case--harbor-health .case-quote {
   background:
-    radial-gradient(760px 380px at 86% 0%, rgba(23, 158, 173, 0.3), transparent 62%),
+    radial-gradient(760px 380px at 86% 0%, rgba(255, 255, 255, 0.1), transparent 62%),
     var(--carbon);
 }
 
 html[data-theme="light"] .case--harbor-health .case-quote__text p::before {
-  color: #6fd4de;
+  color: #50a8ff;
 }
 
 /* ========================================================================
@@ -139,10 +139,10 @@ html[data-theme="light"] .case--harbor-health .case-quote__text p::before {
    ======================================================================== */
 
 html[data-theme="light"] .case--ledgerly {
-  --case-accent: #1a6a45;
-  --case-accent-ink: #1a6a45;
-  --case-accent-soft: #ecf3ee;
-  --case-accent-line: rgba(26, 106, 69, 0.26);
+  --case-accent: #171717;
+  --case-accent-ink: #171717;
+  --case-accent-soft: #fafafa;
+  --case-accent-line: #eaeaea;
   --case-tint: var(--paper);
   --case-radius: 3px;
 }
@@ -159,8 +159,8 @@ html[data-theme="light"] .case--ledgerly .case-facts {
 /* Showcase: faint ledger-grid paper. */
 html[data-theme="light"] .case--ledgerly .case-showcase {
   background:
-    repeating-linear-gradient(0deg, transparent 0 27px, rgba(26, 106, 69, 0.055) 27px 28px),
-    repeating-linear-gradient(90deg, transparent 0 27px, rgba(26, 106, 69, 0.045) 27px 28px),
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(23, 23, 23, 0.05) 27px 28px),
+    repeating-linear-gradient(90deg, transparent 0 27px, rgba(23, 23, 23, 0.04) 27px 28px),
     var(--white);
 }
 
@@ -219,7 +219,7 @@ html[data-theme="light"] .case--ledgerly .case-spec__tags .tag {
   border-radius: var(--case-radius);
 }
 
-/* Quote: the band inverts into a ledger page — white, double green rules. */
+/* Quote: the band inverts into a ledger page — white, double black rules. */
 html[data-theme="light"] .case--ledgerly .case-quote {
   background: var(--white);
   color: var(--ink);
@@ -259,11 +259,11 @@ html[data-theme="light"] .case--ledgerly .case-quote .monogram {
    ======================================================================== */
 
 html[data-theme="light"] .case--cedar-and-stone {
-  --case-accent: #8a4523;
-  --case-accent-ink: #8a4523;
-  --case-accent-soft: #f4ebdc;
-  --case-accent-line: rgba(138, 69, 35, 0.28);
-  --case-tint: #f7f1e6;
+  --case-accent: #171717;
+  --case-accent-ink: #171717;
+  --case-accent-soft: #fafafa;
+  --case-accent-line: #eaeaea;
+  --case-tint: #fafafa;
   --case-radius: 18px;
 }
 
@@ -272,8 +272,7 @@ html[data-theme="light"] .case--cedar-and-stone .case-head {
 }
 
 html[data-theme="light"] .case--cedar-and-stone .case-head .page-intro__title {
-  font-variation-settings: "wdth" 110;
-  letter-spacing: -0.028em;
+  letter-spacing: -0.045em;
 }
 
 html[data-theme="light"] .case--cedar-and-stone .case-facts {
@@ -283,7 +282,7 @@ html[data-theme="light"] .case--cedar-and-stone .case-facts {
 /* Showcase: a warm wash and an arch over the storefront. */
 html[data-theme="light"] .case--cedar-and-stone .case-showcase {
   background:
-    radial-gradient(880px 460px at 50% -12%, rgba(138, 69, 35, 0.09), transparent 64%),
+    radial-gradient(880px 460px at 50% -12%, rgba(23, 23, 23, 0.05), transparent 64%),
     var(--white);
 }
 
@@ -328,7 +327,6 @@ html[data-theme="light"] .case--cedar-and-stone .case-approach__item + .case-app
 }
 
 html[data-theme="light"] .case--cedar-and-stone .case-approach__item h3 {
-  font-variation-settings: "wdth" 108;
   letter-spacing: -0.02em;
 }
 
@@ -343,16 +341,16 @@ html[data-theme="light"] .case--cedar-and-stone .case-spec__tags .tag {
   background: var(--case-accent-soft);
 }
 
-/* Quote: a cream showroom card instead of the carbon band. */
+/* Quote: a soft gray showroom card instead of the carbon band. */
 html[data-theme="light"] .case--cedar-and-stone .case-quote {
-  background: #f2e8d6;
-  color: #26180d;
+  background: var(--white);
+  color: var(--ink);
   border-top: 1px solid var(--case-accent-line);
   border-bottom: 1px solid var(--case-accent-line);
 }
 
 html[data-theme="light"] .case--cedar-and-stone .case-quote__text {
-  color: #26180d;
+  color: var(--ink);
 }
 
 html[data-theme="light"] .case--cedar-and-stone .case-quote__text p::before {
@@ -364,16 +362,16 @@ html[data-theme="light"] .case--cedar-and-stone .case-quote__author {
 }
 
 html[data-theme="light"] .case--cedar-and-stone .case-quote__author strong {
-  color: #26180d;
+  color: var(--ink);
 }
 
 html[data-theme="light"] .case--cedar-and-stone .case-quote__author em {
-  color: #6b5844;
+  color: var(--muted);
 }
 
 html[data-theme="light"] .case--cedar-and-stone .case-quote .monogram {
   background: var(--case-accent);
-  color: #f6efe2;
+  color: var(--white);
 }
 
 @media (max-width: 480px) {
@@ -384,17 +382,17 @@ html[data-theme="light"] .case--cedar-and-stone .case-quote .monogram {
 
 /* ========================================================================
    04 · Northline Ops — "Field Console"
-   Dispatch-console density: asphalt tint, amber signals, status dots,
+   Dispatch-console density: neutral tint, status dots,
    mono readouts, and dashed route lines.
    ======================================================================== */
 
 html[data-theme="light"] .case--northline-ops {
-  --case-accent: #8f5400;
-  --case-accent-ink: #8f5400;
-  --case-accent-soft: #f3efe3;
-  --case-accent-line: rgba(143, 84, 0, 0.3);
-  --case-tint: #efeee7;
-  --case-radius: 4px;
+  --case-accent: #171717;
+  --case-accent-ink: #171717;
+  --case-accent-soft: #fafafa;
+  --case-accent-line: #d4d4d4;
+  --case-tint: #fafafa;
+  --case-radius: 6px;
 }
 
 html[data-theme="light"] .case--northline-ops .case-head {
@@ -420,8 +418,8 @@ html[data-theme="light"] .case--northline-ops .case-facts dt::before {
 /* Showcase: faint asphalt hatch under an amber wash. */
 html[data-theme="light"] .case--northline-ops .case-showcase {
   background:
-    radial-gradient(880px 420px at 50% -10%, rgba(143, 84, 0, 0.08), transparent 62%),
-    repeating-linear-gradient(-45deg, transparent 0 14px, rgba(17, 17, 15, 0.022) 14px 15px),
+    radial-gradient(880px 420px at 50% -10%, rgba(23, 23, 23, 0.05), transparent 62%),
+    repeating-linear-gradient(-45deg, transparent 0 14px, rgba(23, 23, 23, 0.03) 14px 15px),
     var(--white);
 }
 
@@ -474,15 +472,15 @@ html[data-theme="light"] .case--northline-ops .case-spec__tags .tag {
   border-radius: var(--case-radius);
 }
 
-/* Quote band: carbon with an amber horizon. */
+/* Quote band: carbon with a soft light horizon. */
 html[data-theme="light"] .case--northline-ops .case-quote {
   background:
-    radial-gradient(760px 380px at 86% 0%, rgba(214, 138, 24, 0.32), transparent 62%),
+    radial-gradient(760px 380px at 86% 0%, rgba(255, 255, 255, 0.1), transparent 62%),
     var(--carbon);
 }
 
 html[data-theme="light"] .case--northline-ops .case-quote__text p::before {
-  color: #ffc46b;
+  color: #50a8ff;
 }
 
 html[data-theme="light"] .case--northline-ops .case-quote__author em {

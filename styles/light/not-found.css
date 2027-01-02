@@ -41,8 +41,7 @@ html[data-theme="light"] .not-found__grid {
 
 html[data-theme="light"] .not-found__title {
   font-size: clamp(3rem, 8.4vw, 8rem);
-  font-weight: 800;
-  font-variation-settings: "wdth" 112;
+  font-weight: 600;
   line-height: 0.86;
   letter-spacing: -0.045em;
   color: var(--ink);
@@ -123,8 +122,7 @@ html[data-theme="light"] .not-found__link-text {
 
 html[data-theme="light"] .not-found__link-text strong {
   font-size: 1.05rem;
-  font-weight: 700;
-  font-variation-settings: "wdth" 104;
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.2;
   color: var(--ink);

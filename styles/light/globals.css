@@ -1,46 +1,45 @@
 /* ==========================================================================
-   Rivet Studio — global tokens, reset, primitives
-   Design direction lives in DESIGN.md. Change tokens there first.
+   Rivet Studio — light theme (Vercel/Geist-inspired monochrome)
+   Global tokens, reset, primitives. Design direction lives in DESIGN.md.
    ========================================================================== */
 
 html[data-theme="light"] {
-  /* Surfaces */
-  --paper: #f4f3ee;
-  --paper-deep: #eceae3;
-  --white: #ffffff;
-  --ink: #11110f;
-  --ink-soft: #2b2b27;
-  --muted: #5e5d57;
-  --muted-2: #6b6a63;
-  --line: #d8d6ce;
-  --line-strong: #b9b7ae;
-  --carbon: #151513;
-  --carbon-2: #1e1d1a;
-  --carbon-3: #262521;
-  --carbon-line: #33322e;
-  --carbon-text: #f2f1ec;
-  --carbon-muted: #a8a69e;
+  /* Surfaces — white canvas, subtle gray secondary surfaces, neutral borders */
+  --paper: #ffffff;
+  --paper-deep: #f2f2f2;
+  --white: #fafafa;
+  --ink: #171717;
+  --ink-soft: #404040;
+  --muted: #666666;
+  --muted-2: #737373;
+  --line: #ebebeb;
+  --line-strong: #d4d4d4;
+  --carbon: #0a0a0a;
+  --carbon-2: #111111;
+  --carbon-3: #1a1a1a;
+  --carbon-line: #2e2e2e;
+  --carbon-text: #ededed;
+  --carbon-muted: #a1a1a1;
 
-  /* Action accent — reserved for primary actions and selected states */
-  --signal: #d93a10;
-  --signal-hover: #bc2f0b;
-  /* Text-safe signal on paper / white / soft surfaces (>= 5:1). Keep --signal for fills, rules, and large display type. */
-  --signal-ink: #b62e0a;
-  --signal-bright: #ff6a3b;
-  --signal-soft: #fbe9e2;
+  /* Action — black primary fill, Vercel blue for links/focus, white on carbon */
+  --signal: #171717;
+  --signal-hover: #383838;
+  --signal-ink: #0064e2;
+  --signal-bright: #ffffff;
+  --signal-soft: #f5f5f5;
 
   /* Status */
-  --success: #1f7a4a;
-  --success-bright: #6fe3a1;
+  --success: #0070f3;
+  --success-bright: #50a8ff;
   --danger: #b42318;
 
-  /* Type */
-  --font-display: var(--font-archivo), "Archivo", "Helvetica Neue", Arial, sans-serif;
+  /* Type — Geist Sans for display + body, Geist Mono for labels */
+  --font-display: var(--font-geist-sans), "Geist", "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-geist-mono), "Geist Mono", "SFMono-Regular", Consolas, monospace;
 
-  /* Shape — flat by design. No shadows except focus rings. */
-  --radius-sm: 4px;
-  --radius-md: 6px;
+  /* Shape — Geist-style rounded controls and panels */
+  --radius-sm: 6px;
+  --radius-md: 12px;
   --radius-pill: 999px;
   --border: 1px solid var(--line);
   --border-ink: 1px solid var(--ink);
@@ -138,7 +137,7 @@ html[data-theme="light"] h3,
 html[data-theme="light"] h4,
 html[data-theme="light"] h5,
 html[data-theme="light"] h6 {
-  font-weight: 800;
+  font-weight: 600;
   text-wrap: balance;
 }
 
@@ -237,10 +236,6 @@ html[data-theme="light"] .hairline {
   border: 0;
 }
 
-html[data-theme="light"] .wide {
-  font-variation-settings: "wdth" 112;
-}
-
 /* ---------- Typography primitives ---------- */
 
 html[data-theme="light"] .eyebrow {
@@ -285,35 +280,31 @@ html[data-theme="light"] .eyebrow--light::before {
 
 html[data-theme="light"] .display-1 {
   font-size: clamp(2.65rem, 8.2vw, 8.25rem);
-  font-weight: 800;
-  font-variation-settings: "wdth" 112;
-  line-height: 0.87;
-  letter-spacing: -0.04em;
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
   text-wrap: balance;
 }
 
 html[data-theme="light"] .display-2 {
   font-size: clamp(2.35rem, 4.8vw, 4.75rem);
-  font-weight: 800;
-  font-variation-settings: "wdth" 108;
-  line-height: 0.92;
-  letter-spacing: -0.035em;
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 
 html[data-theme="light"] .display-3 {
   font-size: clamp(1.75rem, 2.7vw, 2.6rem);
-  font-weight: 800;
-  font-variation-settings: "wdth" 106;
-  line-height: 1;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 
 html[data-theme="light"] .heading-4 {
   font-size: 1.3rem;
-  font-weight: 700;
-  font-variation-settings: "wdth" 104;
+  font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.02em;
 }
@@ -470,10 +461,9 @@ html[data-theme="light"] .page-intro__grid {
 
 html[data-theme="light"] .page-intro__title {
   font-size: clamp(2.7rem, 6.6vw, 6.4rem);
-  font-weight: 800;
-  font-variation-settings: "wdth" 112;
-  line-height: 0.88;
-  letter-spacing: -0.04em;
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
   text-wrap: balance;
 }
 
@@ -511,7 +501,6 @@ html[data-theme="light"] .btn {
   font-family: var(--font-display);
   font-size: 0.9375rem;
   font-weight: 600;
-  font-variation-settings: "wdth" 102;
   letter-spacing: -0.005em;
   line-height: 1;
   white-space: nowrap;
@@ -871,8 +860,7 @@ html[data-theme="light"] .faq-item summary {
   cursor: pointer;
   list-style: none;
   font-size: clamp(1.05rem, 1.35vw, 1.2rem);
-  font-weight: 700;
-  font-variation-settings: "wdth" 104;
+  font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.015em;
   color: var(--ink);
@@ -991,8 +979,7 @@ html[data-theme="light"] .cta-band__eyebrow {
 
 html[data-theme="light"] .cta-band__title {
   font-size: clamp(2.6rem, 6vw, 6rem);
-  font-weight: 800;
-  font-variation-settings: "wdth" 112;
+  font-weight: 600;
   line-height: 0.88;
   letter-spacing: -0.04em;
   max-width: 12ch;

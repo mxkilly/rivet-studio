@@ -83,7 +83,7 @@ export async function SiteFooter() {
 
         <div className="site-footer__bottom">
           <p>© {year} {siteConfig.name} {siteConfig.brandLine}. All rights reserved.</p>
-          <p className="site-footer__colophon">Set in Archivo &amp; Geist Mono · An {siteConfig.parent} studio</p>
+          <p className="site-footer__colophon">Set in Geist, Archivo &amp; Geist Mono · An {siteConfig.parent} studio</p>
         </div>
       </div>
 

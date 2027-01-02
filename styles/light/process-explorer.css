@@ -66,8 +66,7 @@ html[data-theme="light"] .explorer__tab-text {
 
 html[data-theme="light"] .explorer__tab-name {
   font-size: 1.15rem;
-  font-weight: 700;
-  font-variation-settings: "wdth" 104;
+  font-weight: 600;
   letter-spacing: -0.022em;
   line-height: 1.1;
 }
@@ -163,8 +162,7 @@ html[data-theme="light"] .explorer__window {
 html[data-theme="light"] .explorer__title {
   margin-top: 18px;
   font-size: clamp(1.7rem, 2.7vw, 2.4rem);
-  font-weight: 800;
-  font-variation-settings: "wdth" 106;
+  font-weight: 600;
   line-height: 1.03;
   letter-spacing: -0.032em;
   color: var(--ink);
@@ -292,7 +290,7 @@ html[data-theme="light"] .px-doc__rows dd {
 }
 
 html[data-theme="light"] .px-doc__rows dd strong {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
 }
 
@@ -381,7 +379,7 @@ html[data-theme="light"] .px-node__wire i {
   display: block;
   height: 3px;
   border-radius: 99px;
-  background: #c9c6bc;
+  background: #d4d4d4;
 }
 
 html[data-theme="light"] .px-node__wire i:first-child {
@@ -493,7 +491,7 @@ html[data-theme="light"] .px-demo__head strong {
   display: block;
   margin-top: 4px;
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.25;
 }
@@ -647,7 +645,7 @@ html[data-theme="light"] .px-launch__head strong {
   display: block;
   margin-top: 3px;
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.2;
 }

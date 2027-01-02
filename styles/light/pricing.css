@@ -130,8 +130,7 @@ html[data-theme="light"] .plan__badge {
 html[data-theme="light"] .plan__name {
   margin-top: clamp(20px, 2.4vw, 30px);
   font-size: clamp(2rem, 3vw, 2.7rem);
-  font-weight: 800;
-  font-variation-settings: "wdth" 108;
+  font-weight: 600;
   line-height: 0.95;
   letter-spacing: -0.04em;
   color: var(--ink);
@@ -163,8 +162,7 @@ html[data-theme="light"] .plan__price {
 
 html[data-theme="light"] .plan__price strong {
   font-size: clamp(1.8rem, 2.4vw, 2.25rem);
-  font-weight: 800;
-  font-variation-settings: "wdth" 106;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: -0.035em;
   font-variant-numeric: tabular-nums;
@@ -247,7 +245,7 @@ html[data-theme="light"] .plan__features li {
 }
 
 html[data-theme="light"] .plan--feature .plan__features li {
-  color: #d9d7cf;
+  color: #d4d4d4;
 }
 
 html[data-theme="light"] .plan__features svg {
@@ -265,15 +263,15 @@ html[data-theme="light"] .plan__cta {
 }
 
 html[data-theme="light"] .plan--feature .plan__cta.btn-primary {
-  background: var(--signal);
-  border-color: var(--signal);
-  color: var(--white);
+  background: var(--carbon-text);
+  border-color: var(--carbon-text);
+  color: var(--carbon);
 }
 
 html[data-theme="light"] .plan--feature .plan__cta.btn-primary:hover {
-  background: var(--signal-bright);
-  border-color: var(--signal-bright);
-  color: var(--ink);
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--carbon);
 }
 
 html[data-theme="light"] .plans-foot {
@@ -361,8 +359,7 @@ html[data-theme="light"] .compare__plan-name {
   display: block;
   padding: 18px 20px 0;
   font-size: 1.3rem;
-  font-weight: 800;
-  font-variation-settings: "wdth" 106;
+  font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.028em;
   color: var(--ink);
@@ -405,7 +402,7 @@ html[data-theme="light"] .compare tbody td {
 }
 
 html[data-theme="light"] .compare tbody td.is-featured {
-  background: #faf9f5;
+  background: #fafafa;
   font-weight: 600;
   color: var(--ink);
 }
@@ -476,8 +473,7 @@ html[data-theme="light"] .factor__num {
 html[data-theme="light"] .factor h3 {
   margin-top: clamp(20px, 2.4vw, 32px);
   font-size: clamp(1.25rem, 1.7vw, 1.5rem);
-  font-weight: 700;
-  font-variation-settings: "wdth" 104;
+  font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.025em;
   color: var(--ink);
