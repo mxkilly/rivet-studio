@@ -66,7 +66,7 @@ The project is a standard Next.js app and deploys to [Vercel](https://vercel.com
    | `CONTACT_WEBHOOK_URL` | Alternative | Alternative to Resend: any endpoint accepting POST JSON. |
 
    Without a delivery provider, Vercel rejects form submissions with HTTP 503; it never claims an enquiry was saved to ephemeral storage. Local development still supports demo mode.
-4. **Filesystem notes** — Vercel mounts the project read-only. Admin editing is disabled on Vercel until the JSON store is replaced with a durable database and production-grade authentication. In-memory rate limits are per-instance (best-effort).
+4. **Filesystem notes** — Vercel mounts the project read-only. `/ulxcodesadmin` renders as a **read-only studio desk preview** on Vercel while `NEXT_PUBLIC_SITE_LIVE` is unset and on all tagged preview deployments: every tab and field is visible, but controls are disabled and every save action is rejected server-side. Once `NEXT_PUBLIC_SITE_LIVE=true`, the production deployment returns 404 for the desk until the JSON store is replaced with a durable database and production-grade authentication. Local/self-host keeps password-gated editing. In-memory rate limits are per-instance (best-effort). Vercel Deployment Protection should stay enabled for preview deployments.
 5. **Custom domain** — add it under Project → Settings → Domains only after launch content is verified; set `NEXT_PUBLIC_SITE_URL` to the primary domain and redeploy.
 6. **Security headers** are set in `next.config.ts` (`headers()`) and apply on Vercel automatically.
 
@@ -86,7 +86,7 @@ Copy `.env.example` to `.env.local` and adjust as needed.
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Public origin used for canonical URLs, Open Graph, JSON-LD, sitemap, robots. Defaults to the Vercel deployment URL in previews, then `https://rivet.studio`. |
 | `NEXT_PUBLIC_SITE_LIVE` | Set to `true` to enable indexing, sitemap entries, and crawling. Unset keeps previews non-indexable. |
-| `ADMIN_PASSWORD` / `ADMIN_SESSION_SECRET` | Studio desk login for local/self-host use. Admin writes and login are disabled on Vercel. |
+| `ADMIN_PASSWORD` / `ADMIN_SESSION_SECRET` | Studio desk login for local/self-host use. On Vercel the desk is a read-only preview; editing and login are disabled. |
 | `RESEND_API_KEY` | Optional. Resend API key for real email delivery of project briefs. |
 | `CONTACT_TO_EMAIL` | Recipient inbox (comma-separated allowed). Required with `RESEND_API_KEY`. |
 | `CONTACT_FROM_EMAIL` | Verified Resend sender, e.g. `Rivet Studio <briefs@rivet.studio>`. |

@@ -16,12 +16,16 @@ import {
   clearAdminSession,
   createAdminSession,
   isAdminAuthenticated,
+  isDeskPreview,
   isLockedOut,
   recordFailure,
 } from "@/lib/admin";
 import { getContent, saveContent, type AdminContent } from "@/lib/content";
 
 async function requireAdmin(): Promise<void> {
+  if (isDeskPreview()) {
+    redirect(`${ADMIN_PATH}?readonly=1`);
+  }
   if (!(await isAdminAuthenticated())) {
     redirect(`${ADMIN_PATH}?error=1`);
   }
@@ -67,6 +71,9 @@ function optionalLink(formData: FormData, key: string, fallback: string, allowed
 /* ---------- Session ------------------------------------------------------ */
 
 export async function loginAction(formData: FormData): Promise<void> {
+  if (isDeskPreview()) {
+    redirect(`${ADMIN_PATH}?readonly=1`);
+  }
   const lockout = await isLockedOut();
   if (lockout.locked) {
     redirect(`${ADMIN_PATH}?locked=1&retry=${lockout.retryAfterMs}`);
@@ -84,6 +91,9 @@ export async function loginAction(formData: FormData): Promise<void> {
 }
 
 export async function logoutAction(): Promise<void> {
+  if (isDeskPreview()) {
+    redirect(ADMIN_PATH);
+  }
   await clearAdminSession();
   redirect(ADMIN_PATH);
 }

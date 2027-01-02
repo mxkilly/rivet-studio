@@ -152,6 +152,20 @@ html[data-theme="light"] .desk__form {
   margin-top: 18px;
 }
 
+html[data-theme="light"] .desk__form-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+html[data-theme="light"] .desk__form-fieldset:disabled .desk__field input,
+html[data-theme="light"] .desk__form-fieldset:disabled .desk__field textarea {
+  color: var(--ink);
+  -webkit-text-fill-color: var(--ink);
+  opacity: 1;
+}
+
 html[data-theme="light"] .desk__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

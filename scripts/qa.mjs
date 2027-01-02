@@ -92,41 +92,52 @@ async function waitForServer(url, timeoutMs = 90_000) {
   throw new Error(`Server at ${url} did not become ready: ${lastError}`);
 }
 
+function serverEnv(extra = {}) {
+  return {
+    ...process.env,
+    NODE_ENV: "production",
+    // Force honest demo mode for QA so no real email is ever sent.
+    RESEND_API_KEY: "",
+    CONTACT_TO_EMAIL: "",
+    CONTACT_FROM_EMAIL: "",
+    CONTACT_WEBHOOK_URL: "",
+    // Deterministic local credentials so the studio desk can be exercised.
+    ADMIN_PASSWORD: "qa-desk-password",
+    ADMIN_SESSION_SECRET: "qa-desk-session-secret-not-for-production-use",
+    ...extra,
+  };
+}
+
+async function startNextServer(port, extraEnv = {}) {
+  if (!existsSync(path.join(root, ".next", "BUILD_ID"))) {
+    throw new Error("No production build found. Run `npm run build` before `node scripts/qa.mjs`.");
+  }
+  const nextBin = path.join(root, "node_modules", "next", "dist", "bin", "next");
+  const proc = spawn(process.execPath, [nextBin, "start", "-p", String(port), "-H", "127.0.0.1"], {
+    cwd: root,
+    stdio: ["ignore", "pipe", "pipe"],
+    env: serverEnv(extraEnv),
+  });
+  let logs = "";
+  proc.stdout.on("data", (chunk) => (logs += chunk.toString()));
+  proc.stderr.on("data", (chunk) => (logs += chunk.toString()));
+  try {
+    await waitForServer(`http://127.0.0.1:${port}/`);
+  } catch (error) {
+    console.error(logs);
+    proc.kill();
+    throw error;
+  }
+  return proc;
+}
+
 let serverProcess = null;
 async function ensureServer() {
   if (externalBase) {
     await waitForServer(`${baseURL}/`);
     return;
   }
-  if (!existsSync(path.join(root, ".next", "BUILD_ID"))) {
-    throw new Error("No production build found. Run `npm run build` before `node scripts/qa.mjs`.");
-  }
-  const nextBin = path.join(root, "node_modules", "next", "dist", "bin", "next");
-  serverProcess = spawn(process.execPath, [nextBin, "start", "-p", String(PORT), "-H", "127.0.0.1"], {
-    cwd: root,
-    stdio: ["ignore", "pipe", "pipe"],
-    env: {
-      ...process.env,
-      NODE_ENV: "production",
-      // Force honest demo mode for QA so no real email is ever sent.
-      RESEND_API_KEY: "",
-      CONTACT_TO_EMAIL: "",
-      CONTACT_FROM_EMAIL: "",
-      CONTACT_WEBHOOK_URL: "",
-      // Deterministic local credentials so the studio desk can be exercised.
-      ADMIN_PASSWORD: "qa-desk-password",
-      ADMIN_SESSION_SECRET: "qa-desk-session-secret-not-for-production-use",
-    },
-  });
-  let logs = "";
-  serverProcess.stdout.on("data", (chunk) => (logs += chunk.toString()));
-  serverProcess.stderr.on("data", (chunk) => (logs += chunk.toString()));
-  try {
-    await waitForServer(`${baseURL}/`);
-  } catch (error) {
-    console.error(logs);
-    throw error;
-  }
+  serverProcess = await startNextServer(PORT);
 }
 
 const routes = [
@@ -605,6 +616,55 @@ async function testAdminDesk(browser) {
   await mobile.close();
 }
 
+async function testAdminPreview(browser) {
+  console.log("\n== Studio desk (Vercel read-only preview) ==");
+  const previewPort = PORT + 1;
+  const previewBase = `http://127.0.0.1:${previewPort}`;
+  const proc = await startNextServer(previewPort, { VERCEL: "1", VERCEL_ENV: "preview" });
+  try {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    const res = await page.goto(`${previewBase}/ulxcodesadmin`, { waitUntil: "networkidle", timeout: 45_000 });
+    assert(res?.status() === 200, "admin-preview", "Vercel preview serves /ulxcodesadmin", String(res?.status()));
+    assert((await page.locator(".desk-login__card").count()) === 0, "admin-preview", "preview bypasses login (Vercel SSO gates the deployment)");
+    assert(await page.locator(".desk-tabs").isVisible(), "admin-preview", "preview renders the studio desk dashboard");
+    assert(await page.locator(".desk__banner--preview").isVisible(), "admin-preview", "read-only preview banner is visible");
+    assert((await page.locator(".desk-tabs__tab").count()) === 11, "admin-preview", "preview renders all 11 tabs");
+    assert((await page.locator('button:has-text("Sign out")').count()) === 0, "admin-preview", "preview hides Sign out");
+
+    const saveBtn = page.locator('button:has-text("Save brand & overview")');
+    assert(await saveBtn.isDisabled(), "admin-preview", "save buttons are disabled in preview");
+    const brandInput = page.locator('input[name="brand-founder-name"]');
+    assert(await brandInput.isDisabled(), "admin-preview", "fields are disabled in preview");
+    assert((await brandInput.inputValue()).length > 0, "admin-preview", "preview still shows current content values");
+
+    await page.locator(".desk-tabs__tab", { hasText: "Works" }).first().click();
+    await page.waitForTimeout(200);
+    assert(await page.locator('.desk__section[aria-labelledby="tab-works"]').isVisible(), "admin-preview", "preview tabs remain switchable");
+    assert(await page.locator('button:has-text("Add work")').isDisabled(), "admin-preview", "Works admin actions are disabled in preview");
+
+    const axe = await runAxe(page);
+    assert(axe.length === 0, "admin-preview", "axe: 0 violations on read-only preview", axe.map((v) => `${v.id}×${v.nodeCount}`).join(", "));
+    await page.screenshot({ path: path.join(shotsDir, "admin-preview-1280.png") });
+
+    await page.evaluate(() => localStorage.setItem("rivet-theme", "dark"));
+    await page.reload({ waitUntil: "networkidle" });
+    assert((await page.evaluate(() => document.documentElement.dataset.theme)) === "dark", "admin-preview", "preview renders in dark theme");
+    const darkAxe = await runAxe(page);
+    assert(darkAxe.length === 0, "admin-preview", "axe: 0 violations on read-only preview in dark theme", darkAxe.map((v) => `${v.id}×${v.nodeCount}`).join(", "));
+    await context.close();
+
+    const mobile = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const mpage = await mobile.newPage();
+    await mpage.goto(`${previewBase}/ulxcodesadmin`, { waitUntil: "networkidle", timeout: 45_000 });
+    const overflow = await mpage.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - window.innerWidth);
+    assert(overflow <= 1, "admin-preview", "preview has no horizontal overflow at 390px", String(overflow));
+    await mobile.close();
+  } finally {
+    if (!proc.killed) proc.kill();
+  }
+}
+
 async function testThemeToggle(browser) {
   console.log("\n== Interaction: Theme toggle, persistence, dark-theme contrast ==");
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -944,6 +1004,7 @@ async function main() {
       await context.close();
 
       if (!externalBase) await testAdminDesk(browser);
+      if (!externalBase) await testAdminPreview(browser);
       await testThemeToggle(browser);
       await testMobileMenu(browser);
       await testContact(browser);

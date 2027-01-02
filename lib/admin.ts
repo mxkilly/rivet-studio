@@ -95,6 +95,22 @@ export async function isLockedOut(): Promise<{ locked: boolean; retryAfterMs: nu
   return { locked: retryAfterMs > 0, retryAfterMs: Math.max(0, retryAfterMs) };
 }
 
+/**
+ * Read-only studio desk preview for Vercel deployments.
+ *
+ * The phase-one content store is a JSON file, which is not durable on Vercel,
+ * so saving stays disabled there. Pre-launch deployments (NEXT_PUBLIC_SITE_LIVE
+ * not "true") and all tagged preview deployments render the desk read-only so
+ * the panel can be reviewed on Vercel. Once the site is live, production hides
+ * the desk (404) until a durable store + production auth replace the JSON gate.
+ * Vercel Deployment Protection is expected to sit in front of these previews.
+ */
+export function isDeskPreview(): boolean {
+  if (!process.env.VERCEL) return false;
+  if (process.env.VERCEL_ENV === "preview") return true;
+  return process.env.NEXT_PUBLIC_SITE_LIVE !== "true";
+}
+
 export function checkPassword(input: string): boolean {
   // JSON-file writes and per-instance lockouts cannot back an admin on Vercel.
   if (process.env.VERCEL || (process.env.NODE_ENV === "production" && !process.env.ADMIN_SESSION_SECRET)) return false;

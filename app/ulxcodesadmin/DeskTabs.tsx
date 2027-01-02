@@ -18,9 +18,11 @@ export function DeskTab({ children }: DeskTabProps) {
 export function DeskTabs({
   children,
   defaultActive,
+  readOnly = false,
 }: {
   children: React.ReactNode;
   defaultActive: string;
+  readOnly?: boolean;
 }) {
   const [active, setActive] = useState(defaultActive);
   const tabs = Children.toArray(children) as Array<React.ReactElement<DeskTabProps>>;
@@ -46,7 +48,13 @@ export function DeskTabs({
           className="desk-tabs__panel"
           hidden={active !== tab.props.id}
         >
-          {tab.props.children}
+          {readOnly ? (
+            <fieldset className="desk__form-fieldset" disabled>
+              {tab.props.children}
+            </fieldset>
+          ) : (
+            tab.props.children
+          )}
         </section>
       ))}
     </div>

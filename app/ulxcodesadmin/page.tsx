@@ -1,13 +1,13 @@
 import "@/styles/light/admin.css";
 import "@/styles/dark/admin.css";
 
-import { Save } from "lucide-react";
+import { Info, Save } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import type { Metadata } from "next";
 
-import { ADMIN_PATH, isAdminAuthenticated } from "@/lib/admin";
+import { ADMIN_PATH, isAdminAuthenticated, isDeskPreview } from "@/lib/admin";
 import { getContent, type AdminContent } from "@/lib/content";
 import { services as serviceCatalog } from "@/lib/services";
 
@@ -40,9 +40,18 @@ type DeskPageProps = {
 };
 
 export default async function DeskPage({ searchParams }: DeskPageProps) {
-  // The phase-one JSON store is read-only and non-durable on Vercel.
-  if (process.env.VERCEL) notFound();
   const params = await searchParams;
+
+  // Vercel previews render the desk read-only; the JSON store cannot persist
+  // writes there, so every control is disabled and the actions reject saves.
+  if (isDeskPreview()) {
+    const content = await getContent();
+    return <DeskDashboard content={content} params={params} readOnly />;
+  }
+
+  // Once the site is marked live on Vercel, production hides the desk until a
+  // durable store and production-grade authentication replace the JSON gate.
+  if (process.env.VERCEL) notFound();
 
   if (!(await isAdminAuthenticated())) {
     return <DeskLogin loginError={params.error === "1"} locked={params.locked === "1"} />;
@@ -104,9 +113,11 @@ function DeskLogin({ loginError, locked }: { loginError: boolean; locked: boolea
 function DeskDashboard({
   content,
   params,
+  readOnly = false,
 }: {
   content: AdminContent;
-  params: { saved?: string; error?: string; locked?: string; retry?: string };
+  params: { saved?: string; error?: string; locked?: string; retry?: string; readonly?: string };
+  readOnly?: boolean;
 }) {
   const saved = params.saved === "1";
   const saveError = params.saved === "error";
@@ -116,26 +127,36 @@ function DeskDashboard({
       <header className="desk__head">
         <div>
           <p className="desk__kicker">
-            <span aria-hidden="true">⚙️</span> Rivet Studio · private
+            <span aria-hidden="true">⚙️</span> Rivet Studio · {readOnly ? "preview" : "private"}
           </p>
           <h1 className="desk__title">Studio desk</h1>
           <p className="desk__note">
-            Edits save to the content store and appear on the live site on the next request. Empty
-            fields keep their current value. Each tab is its own form — save the tab you&apos;re on.
+            {readOnly
+              ? "Read-only preview of the studio desk on Vercel. Every tab and field renders from the current content store; editing is disabled until durable storage and production authentication are connected."
+              : "Edits save to the content store and appear on the live site on the next request. Empty fields keep their current value. Each tab is its own form — save the tab you're on."}
           </p>
         </div>
         <div className="desk__head-actions">
           <Link href="/" className="btn btn-outline">
             View site
           </Link>
-          <form action={logoutAction}>
-            <button type="submit" className="btn btn-ghost">
-              Sign out
-            </button>
-          </form>
+          {readOnly ? null : (
+            <form action={logoutAction}>
+              <button type="submit" className="btn btn-ghost">
+                Sign out
+              </button>
+            </form>
+          )}
         </div>
       </header>
 
+      {readOnly ? (
+        <p className="desk__banner desk__banner--preview" role="status">
+          <Info size={14} aria-hidden="true" strokeWidth={2} /> Read-only preview — saves are
+          disabled on Vercel. Sign in on localhost or self-host to edit; durable storage and
+          production auth are required before editing can be enabled on Vercel.
+        </p>
+      ) : null}
       {saved ? (
         <p className="desk__banner" role="status">
           <Save size={14} aria-hidden="true" strokeWidth={2} /> Saved — the site picks this up on
@@ -149,7 +170,7 @@ function DeskDashboard({
         </p>
       ) : null}
 
-      <DeskTabs defaultActive="overview">
+      <DeskTabs defaultActive="overview" readOnly={readOnly}>
         {/* Brand */}
         <DeskTab key="overview" id="overview" label="Brand &amp; overview">
           <section className="desk__section" aria-labelledby="tab-brand">
@@ -502,8 +523,8 @@ function DeskDashboard({
       </DeskTabs>
 
       <p className="desk__footnote">
-        Path: {ADMIN_PATH} · Phase 1 storage: data/content.json · Production auth (Auth.js /
-        Clerk) and Neon Postgres land in the next phases.
+        Path: {ADMIN_PATH} · {readOnly ? "Vercel read-only preview" : "Phase 1 storage: data/content.json"} ·
+        Production auth (Auth.js / Clerk) and Neon Postgres land in the next phases.
       </p>
     </main>
   );
