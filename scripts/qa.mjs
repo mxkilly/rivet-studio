@@ -113,6 +113,9 @@ async function ensureServer() {
       CONTACT_TO_EMAIL: "",
       CONTACT_FROM_EMAIL: "",
       CONTACT_WEBHOOK_URL: "",
+      // Deterministic local credentials so the studio desk can be exercised.
+      ADMIN_PASSWORD: "qa-desk-password",
+      ADMIN_SESSION_SECRET: "qa-desk-session-secret-not-for-production-use",
     },
   });
   let logs = "";
@@ -553,6 +556,55 @@ async function testProcessExplorer(page) {
   assert((await page.locator('[role="tabpanel"]:visible').getAttribute("id")) === "phase-panel-01", "process", "Home returns to Discover");
 }
 
+async function testAdminDesk(browser) {
+  console.log("\n== Studio desk (admin) ==");
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  await page.goto(`${baseURL}/ulxcodesadmin`, { waitUntil: "networkidle" });
+  const loginCard = page.locator(".desk-login__card");
+  assert(await loginCard.isVisible(), "admin", "login card renders at /ulxcodesadmin");
+  const cardRadius = await loginCard.evaluate((el) => getComputedStyle(el).borderRadius);
+  assert(cardRadius !== "0px", "admin", "admin stylesheet is loaded (login card styled)", cardRadius);
+  const loginAxe = await runAxe(page);
+  assert(loginAxe.length === 0, "admin", "axe: 0 violations on desk login", loginAxe.map((v) => `${v.id}×${v.nodeCount}`).join(", "));
+
+  await page.fill('input[name="password"]', "wrong-password");
+  await page.click('.desk-login__form button[type="submit"]');
+  await page.waitForURL(/error=1/, { timeout: 15_000 });
+  assert(await page.locator(".desk__banner--error").isVisible(), "admin", "wrong password shows an error banner");
+
+  await page.fill('input[name="password"]', "qa-desk-password");
+  await page.click('.desk-login__form button[type="submit"]');
+  await page.waitForSelector(".desk-tabs", { timeout: 15_000 });
+  const tabCount = await page.locator(".desk-tabs__tab").count();
+  assert(tabCount === 11, "admin", "dashboard renders all 11 tabs", String(tabCount));
+  const dashAxe = await runAxe(page);
+  assert(dashAxe.length === 0, "admin", "axe: 0 violations on dashboard", dashAxe.map((v) => `${v.id}×${v.nodeCount}`).join(", "));
+
+  await page.locator(".desk-tabs__tab", { hasText: "Works" }).first().click();
+  await page.waitForTimeout(200);
+  assert(await page.locator('.desk__section[aria-labelledby="tab-works"]').isVisible(), "admin", "Works tab opens its panel");
+  const editLabel = await page.locator(".desk__table--right button").first().getAttribute("aria-label");
+  assert(Boolean(editLabel?.startsWith("Edit ")), "admin", "icon-only Works actions carry accessible names", String(editLabel));
+  const worksAxe = await runAxe(page);
+  assert(worksAxe.length === 0, "admin", "axe: 0 violations on Works tab", worksAxe.map((v) => `${v.id}×${v.nodeCount}`).join(", "));
+  await page.screenshot({ path: path.join(shotsDir, "admin-desk-1280.png") });
+
+  await page.evaluate(() => localStorage.setItem("rivet-theme", "dark"));
+  await page.reload({ waitUntil: "networkidle" });
+  assert((await page.evaluate(() => document.documentElement.dataset.theme)) === "dark", "admin", "desk renders in dark theme");
+  const darkAxe = await runAxe(page);
+  assert(darkAxe.length === 0, "admin", "axe: 0 violations on desk in dark theme", darkAxe.map((v) => `${v.id}×${v.nodeCount}`).join(", "));
+  await context.close();
+
+  const mobile = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const mpage = await mobile.newPage();
+  await mpage.goto(`${baseURL}/ulxcodesadmin`, { waitUntil: "networkidle" });
+  const mobileOverflow = await mpage.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - window.innerWidth);
+  assert(mobileOverflow <= 1, "admin", "desk login has no horizontal overflow at 390px", String(mobileOverflow));
+  await mobile.close();
+}
+
 async function testThemeToggle(browser) {
   console.log("\n== Interaction: Theme toggle, persistence, dark-theme contrast ==");
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -891,6 +943,7 @@ async function main() {
       await testProcessExplorer(page);
       await context.close();
 
+      if (!externalBase) await testAdminDesk(browser);
       await testThemeToggle(browser);
       await testMobileMenu(browser);
       await testContact(browser);

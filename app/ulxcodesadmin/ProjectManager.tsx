@@ -212,6 +212,8 @@ export function ProjectManager({ initialProjects }: { initialProjects: ProjectDr
                       type="submit"
                       className={`btn btn-ghost btn-sm ${project.featured ? "is-active" : ""}`}
                       title={project.featured ? "Unfeature" : "Feature on homepage"}
+                      aria-label={`${project.featured ? "Unfeature" : "Feature"} ${project.client}`}
+                      aria-pressed={project.featured}
                     >
                       {project.featured ? (
                         <Check size={14} aria-hidden="true" strokeWidth={2} />
@@ -225,6 +227,7 @@ export function ProjectManager({ initialProjects }: { initialProjects: ProjectDr
                   <button
                     type="button"
                     className="btn btn-ghost btn-sm"
+                    aria-label={`Edit ${project.client}`}
                     onClick={() => openEdit(project, index)}
                   >
                     <Edit3 size={14} aria-hidden="true" strokeWidth={2} />
@@ -232,6 +235,7 @@ export function ProjectManager({ initialProjects }: { initialProjects: ProjectDr
                   <button
                     type="button"
                     className="btn btn-ghost btn-sm desk__btn--danger"
+                    aria-label={`Delete ${project.client}`}
                     onClick={() => handleDelete(project.slug)}
                   >
                     <Trash2 size={14} aria-hidden="true" strokeWidth={2} />

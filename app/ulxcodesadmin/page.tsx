@@ -1,3 +1,6 @@
+import "@/styles/light/admin.css";
+import "@/styles/dark/admin.css";
+
 import { Save } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -56,7 +59,7 @@ export default async function DeskPage({ searchParams }: DeskPageProps) {
 
 function DeskLogin({ loginError, locked }: { loginError: boolean; locked: boolean }) {
   return (
-    <div className="desk desk-login" id="main-content">
+    <main className="desk desk-login" id="main-content">
       <div className="desk-login__card">
         <p className="desk__kicker">
           <span aria-hidden="true">🔒</span> Private studio area
@@ -92,7 +95,7 @@ function DeskLogin({ loginError, locked }: { loginError: boolean; locked: boolea
           ← Back to the site
         </Link>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -109,7 +112,7 @@ function DeskDashboard({
   const saveError = params.saved === "error";
 
   return (
-    <div className="desk">
+    <main className="desk">
       <header className="desk__head">
         <div>
           <p className="desk__kicker">
@@ -502,6 +505,6 @@ function DeskDashboard({
         Path: {ADMIN_PATH} · Phase 1 storage: data/content.json · Production auth (Auth.js /
         Clerk) and Neon Postgres land in the next phases.
       </p>
-    </div>
+    </main>
   );
 }
